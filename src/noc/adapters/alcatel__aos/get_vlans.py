@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -22,7 +23,7 @@ rx_vlan1_line = re.compile(r"^\s*(?P<vlan_id>\d{1,4})(\s+\S+){9}\s+(?P<name>\S+(
 class Script(BaseGetVlans[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_vlans"
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
         r = []
         for l in vlans.split("\n"):

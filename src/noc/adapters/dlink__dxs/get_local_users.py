@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -20,7 +21,7 @@ class Script(BaseGetLocalUsers[DLinkDxSProfile]):
         r"^\s*(?P<username>\S+)\s+(?P<privilege>Admin|Operator|User|Power_User)\s*$", re.MULTILINE
     )
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         return [
             {
                 "username": match.group("username"),

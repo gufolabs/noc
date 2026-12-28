@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -27,7 +28,7 @@ class Script(BaseGetVersion[Alstec7200Profile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.ensure_search(self.rx_ver, v)
         r = {"vendor": "Alstec", "platform": "7200", "version": match.group("version")}

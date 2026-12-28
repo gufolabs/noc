@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -25,7 +26,9 @@ class Script(BasePing[EltexESRProfile]):
         r"^rtt min/avg/max/mdev = (?P<min>.+)/(?P<avg>.+)/(?P<max>.+)/(\S+) ms", re.MULTILINE
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, **kwargs: Any
+    ) -> Ping:
         cmd = f"ping ip {address}"
         if count:
             cmd += f" packets {int(count)}"

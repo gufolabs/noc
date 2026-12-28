@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 
@@ -14,7 +17,9 @@ from .profile import MikroTikSwOSProfile
 class Script(BaseGetMACAddressTable[MikroTikSwOSProfile]):
     name = "MikroTik.SwOS.get_mac_address_table"
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         r = []
         links = self.profile.parseBrokenJson(self.http.get("/link.b", cached=True, eof_mark=b"}"))
         macs = self.profile.parseBrokenJson(self.http.get("/!dhost.b", cached=True, eof_mark=b"}"))

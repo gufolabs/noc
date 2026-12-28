@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -57,7 +58,7 @@ class Script(BaseGetLLDPNeighbors[AlliedTelesisAT8100Profile]):
         "Interface name": LLDP_PORT_SUBTYPE_NAME,
     }
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         v = self.cli("show lldp neighbors detail")
         for match in self.rx_lldp.finditer(v):

@@ -51,7 +51,7 @@ class Script(BaseGetInterfaces[CarelinkSWGProfile]):
         except self.CLISyntaxError:
             return []
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         lldp = self.get_lldp()
         ctp = self.get_ctp()

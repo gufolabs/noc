@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
 
@@ -15,5 +18,5 @@ class Script(BaseGetChassisID[ZhoneMXKProfile]):
     name = "Zhone.MXK.get_chassis_id"
     cache = True
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         return []

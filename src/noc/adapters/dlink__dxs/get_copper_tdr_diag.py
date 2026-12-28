@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import DES3200
@@ -59,7 +60,7 @@ class Script(BaseGetCopperTDRDiag[DLinkDxSProfile]):
             }
         return {"pair": pair, "status": st, "distance_cm": 0}
 
-    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetCopperTDRDiagItem]:
         r = []
         if self.match_version(DES3200, version__lte="1.33-B009"):
             self.variance = 3000

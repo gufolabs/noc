@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -23,7 +24,7 @@ rx_interface_status = re.compile(
 class Script(BaseGetInterfaceStatus[Force10FTOSProfile]):
     name = "Force10.FTOS.get_interface_status"
 
-    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         if self.has_snmp():
             with suppress(TimeoutError):
                 r = []

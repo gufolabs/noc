@@ -9,6 +9,7 @@
 import datetime as dt
 import re
 import time
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dhcp_binding import BaseGetDHCPBinding, GetDHCPBindingItem
@@ -25,7 +26,7 @@ class Script(BaseGetDHCPBinding[JuniperJUNOSProfile]):
         re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute(self) -> list[GetDHCPBindingItem]:
+    def execute(self, **kwargs: Any) -> list[GetDHCPBindingItem]:
         if not self.profile.command_exist(self, "dhcp server"):
             return []
         r = []

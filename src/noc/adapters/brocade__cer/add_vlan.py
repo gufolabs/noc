@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.add_vlan import BaseAddVlan
 
@@ -18,7 +21,7 @@ class Script(BaseAddVlan[BrocadeCERProfile]):
 
     name = "Brocade.CER.add_vlan"
 
-    def execute(self, vlan_id, name, tagged_ports) -> bool:
+    def execute(self, vlan_id, name, tagged_ports=None, **kwargs: Any) -> bool:
         with self.configure():
             self.cli(f"vlan {int(vlan_id)} name {name}")
             if tagged_ports:

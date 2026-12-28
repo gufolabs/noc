@@ -7,6 +7,7 @@
 
 # Python modules
 import operator
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -18,7 +19,7 @@ from .profile import Force10FTOSProfile
 class Script(BaseGetVlans[Force10FTOSProfile]):
     name = "Force10.FTOS.get_vlans"
 
-    def execute_snmp(self) -> list[GetVlansItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetVlansItem]:
         oids = {}
         # Get OID -> VLAN ID mapping
         for oid, v in self.snmp.getnext("1.3.6.1.2.1.17.7.1.4.2.1.3", bulk=True):  # dot1qVlanFdbId
@@ -32,5 +33,5 @@ class Script(BaseGetVlans[Force10FTOSProfile]):
             result.append({"vlan_id": int(oids[o]), "name": v.strip()})
         return sorted(result, key=operator.itemgetter("vlan_id"))
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         return [{"vlan_id": x[0], "name": x[1]} for x in parse_table(self.cli("show vlan brief"))]

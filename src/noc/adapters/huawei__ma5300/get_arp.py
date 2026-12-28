@@ -8,6 +8,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -22,7 +23,7 @@ class Script(BaseGetARP[HuaweiMA5300Profile]):
         r"^(?P<ip>\d+\S+)\s+(?P<mac>\S+)\s+(?P<vlan>\d+)\s+(?P<interface>\S+)\s+(?P<type>\S+)$"
     )
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         s = self.cli("show arp all")
         r = []
         for l in s.split("\n"):

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -20,7 +21,7 @@ class Script(BaseGetFQDN[Rubytechl2msProfile]):
 
     rx_hostname = re.compile(r"Device Name\s+:\s(?P<hostname>\S+)\n", re.MULTILINE)
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         self.cli("system")
         v = self.cli("show")
 

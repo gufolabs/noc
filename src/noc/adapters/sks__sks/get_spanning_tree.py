@@ -98,7 +98,7 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
     PORT_STATE = {"Forwarding": "forwarding", "Blocking": "blocking"}
     PORT_ROLE = {"DesignatedPort": "designated", "RootPort": "root"}
 
-    def execute_cli(self) -> GetSpanningTree:
+    def execute_cli(self, **kwargs: Any) -> GetSpanningTree:
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:

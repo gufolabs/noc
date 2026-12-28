@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
@@ -55,7 +58,7 @@ class Script(BaseGetInterfaces[BewardDoorphoneProfile]):
             result[index] = mac
         return result
 
-    def execute_snmp(self) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
         names = self.get_correct_result(mib["IF-MIB::ifDescr"])
         types = self.get_correct_result(mib["IF-MIB::ifType"], mapper=self.iftype_map)
         mac_address = self.get_correct_mac(mib["IF-MIB::ifPhysAddress"])

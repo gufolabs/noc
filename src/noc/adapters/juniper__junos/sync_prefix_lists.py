@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.sync_prefix_lists import BaseSyncPrefixLists, SyncPrefixListsItem
@@ -21,7 +22,7 @@ rx_pl = re.compile(
 class Script(BaseSyncPrefixLists[JuniperJUNOSProfile]):
     name = "Juniper.JUNOS.sync_prefix_lists"
 
-    def execute(self, changed_prefix_lists) -> list[SyncPrefixListsItem]:
+    def execute(self, changed_prefix_lists, **kwargs: Any) -> list[SyncPrefixListsItem]:
         actions = []
         result = []
         for l in changed_prefix_lists:

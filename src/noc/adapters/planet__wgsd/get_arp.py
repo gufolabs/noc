@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,7 +24,7 @@ class Script(BaseGetARP[PlanetWGSDProfile]):
         re.MULTILINE,
     )
 
-    def execute_snmp(self) -> list[GetARPItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         for v in self.snmp.get_tables(
             ["1.3.6.1.2.1.4.22.1.1", "1.3.6.1.2.1.4.22.1.2", "1.3.6.1.2.1.4.22.1.3"], bulk=True
@@ -35,7 +36,7 @@ class Script(BaseGetARP[PlanetWGSDProfile]):
             r.append({"ip": v[3], "mac": mac, "interface": iface})
         return r
 
-    def execute_cli(self) -> list[GetARPItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         # Fallback to CLI
         for match in self.rx_line.finditer(self.cli("show arp", cached=True)):

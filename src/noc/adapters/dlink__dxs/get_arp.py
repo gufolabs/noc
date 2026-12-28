@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -22,7 +23,7 @@ class Script(BaseGetARP[DLinkDxSProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None) -> list[GetARPItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetARPItem]:
         r = []
         iface_old = ""
         for match in self.rx_line.finditer(self.cli("show arpentry")):

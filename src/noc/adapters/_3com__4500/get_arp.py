@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,7 +24,7 @@ class Script(BaseGetARP[_3Com4500Profile]):
         r"^(?P<ip>\S+)\s+(?P<mac>\S+)\s+\d+\s+(?P<interface>\S+)\s+\d+\s+\S$", re.MULTILINE
     )
 
-    def execute_snmp(self) -> list[GetARPItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         # working but give vlan interface instead port name
         for v in self.snmp.get_tables(
@@ -36,7 +37,7 @@ class Script(BaseGetARP[_3Com4500Profile]):
             r.append({"ip": IPv4(ip), "mac": MAC(mac), "interface": iface})
         return r
 
-    def execute_cli(self) -> list[GetARPItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("display arp", cached=True)):
             mac = match.group("mac")

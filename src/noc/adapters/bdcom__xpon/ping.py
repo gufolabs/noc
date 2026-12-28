@@ -30,7 +30,7 @@ class Script(BasePing[BDCOMxPONProfile]):
     )
 
     def execute_cli(
-        self, address, count=None, source_address=None, size=None, df=None, *args, **kwargs
+        self, address=None, count=None, source_address=None, size=None, df=None, *args, **kwargs
     ) -> Ping:
         cmd = f"ping {address}"
         if count is not None:

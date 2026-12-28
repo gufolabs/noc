@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -19,10 +20,12 @@ class Script(BasePing[UpvelUPProfile]):
     name = "Upvel.UP.ping"
     rx_result = re.compile(r"Sent (?P<count>\d+) packets, received (?P<success>\d+) OK, \d+ bad")
 
-    def execute_cli(self, address, count=None, source_address=None, size=None) -> Ping:
-        if is_ipv4(address):
+    def execute_cli(
+        self, address=None, count=None, source_address=None, size=None, **kwargs: Any
+    ) -> Ping:
+        if is_ipv4(address or ""):
             cmd = f"ping ip {address}"
-        elif is_ipv6(address):
+        elif is_ipv6(address or ""):
             cmd = f"ping ipv6 {address}"
         if count:
             cmd += f" repeat {int(count)}"

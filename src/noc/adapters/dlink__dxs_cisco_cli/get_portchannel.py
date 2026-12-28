@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -23,7 +24,7 @@ class Script(BaseGetPortchannel[DLinkDxSCiscoCLIProfile]):
         r"^\s+(?P<interface>\S+\s*\d+\/\d+)\s+Link Status: (Down|Up)$", re.MULTILINE
     )
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         data = self.cli("show interfaces status | i AggregatePort")
         for match in self.rx_line.finditer(data):

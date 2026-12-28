@@ -77,7 +77,7 @@ class Script(BaseGetInterfaces[EltexLTEProfile]):
             iface["subinterfaces"][0]["tagged_vlans"] = tagged
         return iface
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         macs = {}
         tagged_vlans = {}

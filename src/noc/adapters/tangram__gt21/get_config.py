@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 # Python modules
 import re
+from typing import Any
 from xml.dom.minidom import parseString
 
 # NOC modules
@@ -22,7 +23,7 @@ class Script(BaseGetConfig[TangramGT21Profile]):
         r"""<?xml.+><settings.+></settings>""", re.VERBOSE | re.MULTILINE | re.DOTALL
     )
 
-    def execute(self) -> list[GetConfigItem] | str:
+    def execute(self, **kwargs: Any) -> list[GetConfigItem] | str:
         config = self.http.get("/um/backup.binc")
         match_xml = self.rx_xml.search(config)
         if match_xml:

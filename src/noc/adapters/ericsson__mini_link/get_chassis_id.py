@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[EricssonMINILINKProfile]):
     rx_mac_begin = re.compile(r"Primary/First MAC Address:\s+(?P<mac>\S+)")
     rx_mac_end = re.compile(r"Last MAC Address:\s+(?P<mac>\S+)")
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         r = []
         for i in [0, 1, 2, 3]:  # XXX: need more examples
             c = self.cli_clean(f"show board 1/{i}")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[SikluEHProfile]):
     rx_sys = re.compile(r"^system description\s+: (?P<platform>.+?)$", re.MULTILINE)
     rx_ver = re.compile(r"^\d+\s+(?P<version>\S+)\s+(\S+\s+\S+\s+)?yes\s+\S+\s+\S+", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show sw")
         match_ver = self.ensure_search(self.rx_ver, v)
 

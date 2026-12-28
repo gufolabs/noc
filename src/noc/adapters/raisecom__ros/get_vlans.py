@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -19,7 +20,7 @@ class Script(BaseGetVlans[RaisecomROSProfile]):
 
     rx_vlan = re.compile(r"^\s*(?P<vlan_id>\d+)\s+(?P<name>\S+).+\n", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         for match in self.rx_vlan.finditer(self.cli("show vlan")):
             if match.group("vlan_id") == "1":

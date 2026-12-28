@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory
@@ -27,7 +28,7 @@ class Script(BaseGetInventory[MaipuOSProfile]):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.scripts.get_version()
         serial = self.capabilities.get("Chassis | Serial Number")
         revision = self.capabilities.get("Chassis | HW Version")

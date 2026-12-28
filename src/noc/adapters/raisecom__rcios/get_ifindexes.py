@@ -19,7 +19,7 @@ class Script(BaseGetIfindexes[RaisecomRCIOSProfile]):
     name = "Raisecom.RCIOS.get_ifindexes"
     requires = []
 
-    def execute(self) -> dict[str, Any]:
+    def execute(self, **kwargs: Any) -> dict[str, Any]:
         r = {}
         unknown_interfaces = []
         if self.has_snmp():

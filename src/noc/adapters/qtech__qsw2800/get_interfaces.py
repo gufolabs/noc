@@ -93,7 +93,7 @@ class Script(BaseGetInterfaces[QtechQSW2800Profile]):
                         r[ifname]["tagged"].append(tag)
         return r
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         # get switchports
         swports = self.get_port_vlans()
 

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # Third-party modules
 import orjson
@@ -62,7 +63,7 @@ class Script(BaseGetSLAProbes[JuniperJUNOSProfile]):
                         r[-1]["tos"] = int(t["dscp-code-points"], 2)
         return r
 
-    def execute_cli(self) -> list[GetSLAProbes]:
+    def execute_cli(self, **kwargs: Any) -> list[GetSLAProbes]:
         r = []
         try:
             v = self.cli("show configuration services rpm | display json")

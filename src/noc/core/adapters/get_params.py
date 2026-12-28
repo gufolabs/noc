@@ -29,4 +29,8 @@ class BaseGetDict[Q: BaseProfile = BaseProfile](BaseScript[dict[str, Any], Q]):
     def execute(self, **kwargs: Any) -> dict[str, Any]:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> dict[str, Any]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetDict

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -22,7 +23,7 @@ class Script(BaseGetVersion[DLinkDES21xxProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         match = self.ensure_search(self.rx_ver, self.cli("show switch"))
         return {
             "vendor": "DLink",

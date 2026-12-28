@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -87,7 +88,7 @@ class Script(BaseGetInventory[NSNTIMOSProfile]):
         y = match.group("y")
         return f"{y}-{m}-{d}"
 
-    def execute_snmp(self) -> list[GetInventory]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInventory]:
         r = []
         with suppress(TimeoutError):
             for v in self.snmp.get_tables(
@@ -116,7 +117,7 @@ class Script(BaseGetInventory[NSNTIMOSProfile]):
                     r.append(p)
         return r
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         r = []
         try:
             v = self.cli("show chassis detail ")

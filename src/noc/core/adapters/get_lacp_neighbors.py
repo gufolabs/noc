@@ -64,4 +64,12 @@ class BaseGetLACPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[list[GetLACP
     def execute(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> list[GetLACPNeighbors]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> list[GetLACPNeighbors]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetLACPNeighbors

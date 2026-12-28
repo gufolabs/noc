@@ -363,7 +363,7 @@ class Script(BaseGetInterfaces[CiscoIOSProfile]):
                     vrrps[ifname] = [match.group("virtual_ip") + "/32"]
         return vrrps
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get port-to-vlan mappings
         pvm = {}
         switchports = {}  # interface -> (untagged, tagged)

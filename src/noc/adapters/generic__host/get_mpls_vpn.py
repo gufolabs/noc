@@ -24,7 +24,7 @@ class Script(BaseGetMPLSVPN[GenericHostProfile]):
     # rt_type: import(1), export(2), both(3)
     VRF_TYPE_MAP = {"rt_export": {"2", "3"}, "rt_import": {"1", "3"}}
 
-    def execute_snmp(self) -> list[GetMPLSVPNItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetMPLSVPNItem]:
         names = {
             x["ifindex"]: x["interface"]
             for x in self.scripts.get_interface_properties(enable_ifindex=True)

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
@@ -15,7 +18,7 @@ from .profile import UpvelUPProfile
 class Script(BaseGetVlans[UpvelUPProfile]):
     name = "Upvel.UP.get_vlans"
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         v = self.cli("show vlan")
         t = parse_table(v, allow_wrap=True)

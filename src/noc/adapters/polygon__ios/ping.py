@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -23,7 +24,7 @@ class Script(BasePing[PolygonIOSProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self, address) -> Ping:
+    def execute_cli(self, address=None, **kwargs: Any) -> Ping:
         cmd = f"ping {address}"
         pr = self.cli(cmd)
         match = self.ensure_search(self.rx_result, pr)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -27,7 +28,7 @@ class Script(BaseGetVersion[AlstecALSProfile]):
     rx_platform = re.compile(r"^\s*System Description:\s+(?P<platform>.+)\n", re.MULTILINE)
     rx_serial = re.compile(r"^\s*Serial number : (?P<serial>\S+)")
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.ensure_search(self.rx_ver, v)
         r = {

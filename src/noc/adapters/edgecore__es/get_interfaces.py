@@ -60,7 +60,7 @@ class Script(BaseGetInterfaces[EdgeCoreESProfile]):
         re.MULTILINE | re.IGNORECASE | re.DOTALL,
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         ifaces: dict[str, Any] = {}
         current = None
         is_bundle = False

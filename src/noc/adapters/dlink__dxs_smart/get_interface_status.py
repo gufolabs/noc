@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
 
@@ -15,7 +18,7 @@ class Script(BaseGetInterfaceStatus[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_interface_status"
     always_prefer = "S"
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         for n, s in self.snmp.join_tables(
             "1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"
@@ -31,7 +34,7 @@ class Script(BaseGetInterfaceStatus[DLinkDxSSmartProfile]):
                 r.append({"interface": n, "status": int(s) == 1})
         return r
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         ports = self.profile.get_ports(self, interface)
         for p in ports:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -25,7 +26,7 @@ class Script(BaseGetVersion[AlcatelOS62xxProfile]):
     rx_boot = re.compile(r"^Boot version\s+(?P<boot>\S+)", re.MULTILINE)
     rx_hw = re.compile(r"^HW version\s+(?P<hw>\S+)", re.MULTILINE)
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.7.68420352", cached=True)  # Platform
         hwver = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.8.67108992", cached=True)  # HW Version
         fwver = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.10.67108992", cached=True)  # FW version
@@ -38,7 +39,7 @@ class Script(BaseGetVersion[AlcatelOS62xxProfile]):
             "attributes": {"Boot PROM": bprom, "HW version": hwver, "Serial Number": serial},
         }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show system", cached=True)
         match_sys = self.ensure_search(self.rx_sys, v)
         match_ser = self.rx_ser.search(v)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -45,7 +46,7 @@ class Script(BaseGetVersion[IREPolusHorizonProfile]):
             "attributes": {"Serial Number": r["SrNumber"].value, "HW version": r["HwNumber"].value},
         }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         if self.credentials.get("http_protocol") == "https":
             return self.execute_http()
         v = self.cli("show params cu")

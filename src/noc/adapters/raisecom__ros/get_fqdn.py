@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -19,7 +20,7 @@ class Script(BaseGetFQDN[RaisecomROSProfile]):
 
     rx_hostname = re.compile(r"^hostname (?P<hostname>\S+)$", re.MULTILINE)
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         fqdn = ""
         # v = self.cli("show lldp local system-data")
         v = self.cli("show running-config | i hostname")

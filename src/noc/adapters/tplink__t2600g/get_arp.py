@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -19,7 +20,7 @@ class Script(BaseGetARP[TPLinkT2600GProfile]):
 
     rx_line = re.compile(r"^(?P<iface>\S+)\s+(?P<ip>[0-9\.]+)\s+(?P<mac>[0-9a-f\:]+)", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetARPItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         cmd = self.cli("show arp")
         r.extend(

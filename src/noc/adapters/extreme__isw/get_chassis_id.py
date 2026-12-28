@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -19,7 +20,7 @@ rx_mac = re.compile(r"^MAC Address\s+:\s+(?P<mac>\S+)$", re.MULTILINE)
 class Script(BaseGetChassisID[ExtremeISWProfile]):
     name = "Extreme.ISW.get_chassis_id"
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         # Fallback to CLI
         match = rx_mac.search(self.cli("show version", cached=True))
         if match:

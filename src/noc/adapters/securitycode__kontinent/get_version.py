@@ -4,6 +4,9 @@
 # Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
@@ -13,5 +16,5 @@ from .profile import SecurityCodeKontinentProfile
 class Script(BaseGetVersion[SecurityCodeKontinentProfile]):
     name = "SecurityCode.Kontinent.get_version"
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         return {"vendor": "SecurityCode", "version": None, "platform": "Kontinent"}

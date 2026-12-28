@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -92,7 +93,7 @@ class Script(BaseGetInterfaces[VitesseVSCProfile]):
             return []
         return []
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         gvrp = self.get_gvrp()
         stp = self.get_stp()

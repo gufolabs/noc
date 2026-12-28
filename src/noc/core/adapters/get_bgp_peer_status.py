@@ -61,4 +61,10 @@ class BaseGetBGPPeerStatus[Q: BaseProfile = BaseProfile](BaseScript[list[GetBGPP
     ) -> list[GetBGPPeerStatus]:
         return super().execute(peers=peers, **kwargs)
 
+    def execute_snmp(
+        self, *, peers: list[dict[str, Any]] | None = None, **kwargs: Any
+    ) -> list[GetBGPPeerStatus]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetBGPPeerStatus

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -21,7 +22,7 @@ class Script(BaseGetVlans[BrocadeIronWareProfile]):
         r"^\S+\s(?P<vlan_id>\d+)\,\sName\s(?P<name>[A-Za-z0-9\-\_]+?),.+$", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("show vlans")
         r = []
         for match in self.rx_vlan_line.finditer(vlans):

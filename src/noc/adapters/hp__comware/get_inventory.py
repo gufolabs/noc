@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -28,7 +29,7 @@ class Script(BaseGetInventory[HPComwareProfile]):
     )
     rx_name = re.compile(r"^(?P<name>.+) (?P<part_no>\S+)?")
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         objects = []
         try:
             v = self.cli("display device manuinfo", cached=True)

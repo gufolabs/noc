@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.set_switchport import BaseSetSwitchport, SetSwitchport
 from noc.core.text import list_to_ranges
@@ -16,7 +19,7 @@ class Script(BaseSetSwitchport[CiscoIOSProfile]):
     name = "Cisco.IOS.set_switchport"
 
     def execute(
-        self, configs, protect_switchport=True, protect_type=True, debug=False
+        self, configs, protect_switchport=True, protect_type=True, debug=False, **kwargs: Any
     ) -> SetSwitchport:
         def is_access(c) -> SetSwitchport:
             return "untagged" in c and ("tagged" not in c or not c["tagged"])

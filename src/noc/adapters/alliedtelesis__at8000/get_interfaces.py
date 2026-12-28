@@ -41,7 +41,7 @@ class Script(BaseGetInterfaces[AlliedTelesisAT8000Profile]):
         r"^\s+IP Address\s*.+ (?P<ip>\S+)\s*\n^\s+Net Mask\s*.+ (?P<mask>\S+)\n", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         ifaces: list[dict[str, Any]] = []
         v = self.cli("show switch port")
         for match in self.rx_port.finditer(v):

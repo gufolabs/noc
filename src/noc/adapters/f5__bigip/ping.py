@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -24,7 +25,9 @@ class Script(BasePing[f5BIGIPProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, **kwargs: Any
+    ) -> Ping:
         cmd = ["run /util ping"]
         cmd.append(f"-c {int(count or 5)}")
         if size:

@@ -26,7 +26,7 @@ class Script(BaseGetPortchannel[QtechQSW2800Profile]):
         r"^\s+(?P<interface>\S+) is LAG member port, LAG port:(?P<pc>\S+)", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r: list[dict[str, Any]] = []
 
         cmd = self.cli("show port-group brief", cached=True)

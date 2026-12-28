@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -20,7 +21,7 @@ class Script(BasePing[VitesseVSCProfile]):
     rx_result = re.compile(r"Sent (?P<count>\d+) packets, received (?P<success>\d+) OK, \d+ bad")
 
     def execute(
-        self, address, count=None, source_address=None, size=None, df=None, vrf=None
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None, **kwargs: Any
     ) -> Ping:
         if is_ipv4(address):
             cmd = f"ping ip {address}"

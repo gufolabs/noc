@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -32,7 +33,7 @@ class Script(BaseGetInventory[IskratelMBANProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         r = []
         c = self.cli("show board", cached=True)
         match = self.rx_inv1.search(c)

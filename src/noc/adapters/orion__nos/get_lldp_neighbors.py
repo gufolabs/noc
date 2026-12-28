@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -71,7 +72,7 @@ class Script(BaseGetLLDPNeighbors[OrionNOSProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         result = []
         if self.is_a26:
             v = self.cli("show lldp neighbors interface")

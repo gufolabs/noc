@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
 from noc.core.mib import mib
@@ -114,7 +117,7 @@ class Script(BaseGetInterfaceStatusEx[EltexDSLAMProfile]):
                 ri["out_speed"] = s
         return list(r.values())
 
-    def execute_snmp(self, interfaces=None) -> list[GetInterfaceStatusEx]:
+    def execute_snmp(self, interfaces=None, **kwargs: Any) -> list[GetInterfaceStatusEx]:
         if self.is_platform_MXA24:
             o = "1.3.6.1.4.1.34300.1.6"
         elif self.is_platform_MXA32:

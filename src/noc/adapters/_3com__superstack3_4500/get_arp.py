@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -22,7 +23,7 @@ class Script(BaseGetARP[_3ComSuperStack34500Profile]):
         r"^(?P<ip>\S+)\s+(?P<mac>\S+)\s+\d+\s+(?P<interface>\S+)\s+\d+\s+\S$", re.MULTILINE
     )
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("display arp")):
             mac = match.group("mac")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -30,7 +31,7 @@ class Script(BaseGetLACPNeighbors[CiscoIOSXRProfile]):
         re.IGNORECASE | re.DOTALL,
     )
 
-    def execute_cli(self) -> list[GetLACPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         r = []
         v = self.cli("show lacp system-id")
         sys_id = self.ensure_search(self.rx_sys_id, v)

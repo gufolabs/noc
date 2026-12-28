@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_uptime import BaseGetUptime
@@ -27,7 +28,7 @@ class Script(BaseGetUptime[GenericHostProfile]):
 
     UPTIME_MULTIPLIER: float = 100.0
 
-    def execute(self) -> float | None:
+    def execute(self, **kwargs: Any) -> float | None:
         if self.has_snmp():
             with suppress(TimeoutError, SNMPError):
                 su = self.snmp.get(mib["SNMPv2-MIB::sysUpTime", 0])

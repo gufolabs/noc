@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -22,7 +23,7 @@ class Script(BaseGetInterfaceStatus[CiscoSMBProfile]):
     )
     rx_digit = re.compile(r"^\d+$")
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         if interface:
             cmd = f"show interfaces status {interface}"
@@ -40,7 +41,7 @@ class Script(BaseGetInterfaceStatus[CiscoSMBProfile]):
                 )
         return r
 
-    def execute_snmp(self) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus

@@ -20,7 +20,7 @@ from .profile import DLinkDxSSmartProfile
 class Script(BaseGetSwitchport[DLinkDxSSmartProfile]):
     name = "DLink.DxS_Smart.get_switchport"
 
-    def execute_snmp(self) -> list[GetSwitchportItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetSwitchportItem]:
         r = []
 
         # Get interafces status

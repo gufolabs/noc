@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -28,7 +29,7 @@ class Script(BaseGetVersion[AlcatelAOSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show ni")
         match_sys = self.ensure_search(self.rx_sys, v)
         match_serial = self.ensure_search(self.rx_ser, v)

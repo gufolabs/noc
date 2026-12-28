@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -48,7 +49,7 @@ class Script(BaseGetARP[HuaweiVRPProfile]):
             for match in self.rx_arp_line_vrp3.finditer(arp)
         ]
 
-    def execute_cli(self, vrf=None) -> list[GetARPItem]:
+    def execute_cli(self, vrf=None, **kwargs: Any) -> list[GetARPItem] | None:
         if self.is_kernel_3:
             return self.execute_vrp3(vrf)
         if self.is_kernelgte_5:

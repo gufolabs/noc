@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -66,7 +67,7 @@ class Script(BaseGetSwitchport[ExtremeXOSProfile]):
             )
         return r
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         r = []
         # Get portchannel members
         portchannels = {}  # portchannel name -> [members]

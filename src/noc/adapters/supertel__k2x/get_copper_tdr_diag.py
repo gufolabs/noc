@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_copper_tdr_diag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
@@ -26,7 +27,7 @@ class Script(BaseGetCopperTDRDiag[SupertelK2XProfile]):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetCopperTDRDiagItem]:
         r = []
         if interface is None:
             for i in self.scripts.get_interface_status():

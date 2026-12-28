@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -20,7 +21,7 @@ class Script(BaseGetPortchannel[NSNTIMOSProfile]):
     rx_lag = re.compile(r"^(?P<number>\d+)\s+up\s+(?P<opr>up|down)\s+", re.MULTILINE)
     rx_port = re.compile(r"^(\d+\(e\))?\s+(?P<port>\d+/\d+/\d+)\s+(?P<adm>up|down)", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         try:
             v = self.cli("show lag")
         except self.CLISyntaxError as e:

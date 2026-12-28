@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -30,7 +31,9 @@ class Script(BaseGetMACAddressTable[BrocadeIronWareProfile]):
                 r.append([parts[0], parts[1], parts[3]])
         return r
 
-    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         if vlan:
             vlans = [vlan]
         else:

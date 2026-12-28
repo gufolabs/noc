@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -23,7 +24,7 @@ class Script(BaseGetPortchannel[AristaEOSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         v = self.cli("show port-channel")
         for match in self.rx_portchannel.finditer(v):

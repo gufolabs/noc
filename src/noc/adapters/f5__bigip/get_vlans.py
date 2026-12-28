@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -20,7 +21,7 @@ class Script(BaseGetVlans[f5BIGIPProfile]):
 
     rx_tag = re.compile(r"Tag\s+(?P<tag>\d+)", re.MULTILINE)
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         v = self.cli("show /net vlan -hidden")
         for h, data in self.parse_blocks(v):

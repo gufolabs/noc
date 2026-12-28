@@ -9,6 +9,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -54,7 +55,7 @@ class Script(BaseGetChassisID[GenericHostProfile]):
                 continue
         return r
 
-    def execute_snmp(self):
+    def execute_snmp(self, **kwargs: Any):
         macs = set()
         # Process SNMP GET
         oids = self.get_snmp_get_oids()

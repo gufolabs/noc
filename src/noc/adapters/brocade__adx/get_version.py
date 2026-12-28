@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -31,7 +32,7 @@ class Script(BaseGetVersion[BrocadeADXProfile]):
         r"TrafficWork Version (?P<version>[^,]+)"
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         if self.snmp and self.access_profile.snmp_ro:
             with suppress(TimeoutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)

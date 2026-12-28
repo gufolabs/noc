@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
+from typing import Any
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -19,7 +20,7 @@ from .profile import HikvisionDSKV8Profile
 class Script(BaseGetInterfaces[HikvisionDSKV8Profile]):
     name = "Hikvision.DSKV8.get_interfaces"
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         r = []
         ns = {
             "isapi": "http://www.isapi.org/ver20/XMLSchema",

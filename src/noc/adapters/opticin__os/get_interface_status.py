@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -28,7 +29,7 @@ class Script(BaseGetInterfaceStatus[OpticinOSProfile]):
     )
     rx_snmp_name_eth = re.compile(r"(?P<port>\d{1,2})", re.MULTILINE | re.IGNORECASE | re.DOTALL)
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         # IF-MIB::ifName, IF-MIB::ifOperStatus, IF-MIB::ifAdminStatus, IF-MIB::ifPhysAddress
@@ -55,7 +56,7 @@ class Script(BaseGetInterfaceStatus[OpticinOSProfile]):
             )  # ifOperStatus up(1)
         return r
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         cmd = "sh port state"
         buf = self.cli(cmd).lstrip("\n")

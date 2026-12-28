@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -24,7 +25,7 @@ class Script(BaseGetPortchannel[PlanetWGSDProfile]):
 
     rx_lacp = re.compile(r"^\s+Attached Lag id:$", re.MULTILINE)
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         """ Detect only active links
         # Try SNMP first

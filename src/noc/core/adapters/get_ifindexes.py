@@ -29,4 +29,8 @@ class BaseGetIfindexes[Q: BaseProfile = BaseProfile](BaseScript[dict[str, Any], 
     def execute(self, **kwargs: Any) -> dict[str, Any]:
         return super().execute(**kwargs)
 
+    def execute_snmp(self, **kwargs: Any) -> dict[str, Any]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetIfindexes

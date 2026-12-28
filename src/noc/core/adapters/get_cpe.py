@@ -114,7 +114,15 @@ class BaseGetCPE[Q: BaseProfile = BaseProfile](BaseScript[list[GetCPE], Q]):
     Discovery syncs the CPE CMDB (inv.Cpe) from the result.
     """
 
-    def execute(self, **kwargs: Any) -> list[GetCPE]:
+    def execute(self, **kwargs: Any) -> list[GetCPE] | None:
         return super().execute(**kwargs)
+
+    def execute_cli(self, **kwargs: Any) -> list[GetCPE] | None:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> list[GetCPE] | None:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
 
     interface = IGetCPE

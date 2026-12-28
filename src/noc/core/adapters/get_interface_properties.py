@@ -74,4 +74,17 @@ class BaseGetInterfaceProperties[Q: BaseProfile = BaseProfile](
             **kwargs,
         )
 
+    def execute_snmp(
+        self,
+        *,
+        interface: str | None = None,
+        enable_ifindex: bool | None = None,
+        enable_interface_mac: bool | None = None,
+        enable_admin_status: bool | None = None,
+        enable_oper_status: bool | None = None,
+        **kwargs: Any,
+    ) -> list[GetInterfaceProperties]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetInterfaceProperties

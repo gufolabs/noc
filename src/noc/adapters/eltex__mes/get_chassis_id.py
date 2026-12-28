@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -31,7 +32,7 @@ class Script(BaseGetChassisID[EltexMESProfile]):
     }
     SNMP_GETNEXT_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress"]]}
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         r = []
         if self.has_capability("Stack | Members"):
             for unit in self.capabilities["Stack | Member Ids"].split(" | "):

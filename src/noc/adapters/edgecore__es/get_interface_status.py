@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -50,7 +51,7 @@ class Script(BaseGetInterfaceStatus[EdgeCoreESProfile]):
         re.MULTILINE | re.IGNORECASE | re.DOTALL,
     )
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Get interface status
         r = []
         for i, n, s, d, m in self.snmp.join(
@@ -94,7 +95,7 @@ class Script(BaseGetInterfaceStatus[EdgeCoreESProfile]):
             )
         return r
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         if self.is_platform_4626:
             try:

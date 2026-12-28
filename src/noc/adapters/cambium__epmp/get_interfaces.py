@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -29,7 +30,7 @@ class Script(BaseGetInterfaces[CambiumePMPProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         r = []
         subs = defaultdict(list)
         v = self.cli("show ip", cached=True).strip()

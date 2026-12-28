@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[HikvisionDSKV8Profile]):
 
     rx_date = re.compile(r"(?P<yy>\d\d)(?P<mm>\d\d)(?P<dd>\d\d)")
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         ns = {
             "isapi": "http://www.isapi.org/ver20/XMLSchema",
             "std-cgi": "http://www.std-cgi.com/ver20/XMLSchema",

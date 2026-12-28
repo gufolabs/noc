@@ -83,7 +83,7 @@ class Script(BaseGetInterfaces[MikroTikRouterOSProfile]):
             return int(r["actual-mtu"])
         return None
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         ifaces: dict[str, Any] = {}
         misc = {}
         # Get ifIndex

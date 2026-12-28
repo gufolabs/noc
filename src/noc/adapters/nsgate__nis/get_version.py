@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -26,7 +27,7 @@ class Script(BaseGetVersion[NSGATENISProfile]):
     rx_platform = re.compile(r"^(?P<platform>NIS-\S+),")
     rx_version = re.compile(r"Version\s+(?P<version>\S+)")
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         match_p = self.rx_platform.search(v)
         if not match_p:

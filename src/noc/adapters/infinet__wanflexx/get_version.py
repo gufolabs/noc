@@ -8,6 +8,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[InfiNetWANFlexXProfile]):
     rx_ver = re.compile(r"^.*WANFleX\s+(?P<version>\S+).+SN:(?P<sn>\d+)", re.MULTILINE)
     rx_platform = re.compile(r"PN:(?P<platform>.+)\/(?P<hardware>.+)$", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("system version", cached=True)
         v_match = self.ensure_search(self.rx_ver, v)
         version = v_match.group("version")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -152,7 +153,7 @@ class Script(BaseGetDOMStatus[HuaweiVRPProfile]):
 
         return r
 
-    def execute(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         if self.is_ne_platform or self.is_cx600:
             return self.execute_ne(interface=interface)
         if self.is_ar:

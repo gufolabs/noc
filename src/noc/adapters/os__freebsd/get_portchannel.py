@@ -25,7 +25,7 @@ class Script(BaseGetPortchannel[OSFreeBSDProfile]):
     rx_if_lagg_p = re.compile(r"^\tlaggproto lacp")
     rx_if_lagg_m = re.compile(r"^\tlaggport: (?P<ifname>\S+) flags=[0-9a-f]+<.*>")
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         self.interfaces = []
         self.iface: dict[str, Any] = {}
         for s in self.cli("ifconfig -v", cached=True).splitlines():

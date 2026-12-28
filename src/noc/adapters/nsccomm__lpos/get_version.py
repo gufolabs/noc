@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -37,7 +38,7 @@ class Script(BaseGetVersion[NSCCommLPOSProfile]):
             "attributes": {"HW version": hw_version},
         }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         try:
             v = self.cli("stats", cached=True)
         except self.CLISyntaxError as e:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -22,7 +23,9 @@ class Script(BaseGetMACAddressTable[AlliedTelesisAT8000Profile]):
         r"\S+\s+(?P<vlan_id>[1-9][0-9]*)\s+(?P<type>.+)$"
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "show switch fdb"
         if mac is not None:
             cmd += f" address {mac}"

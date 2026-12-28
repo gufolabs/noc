@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[UTSTONUProfile]):
     rx_ver = re.compile(r"SW\s+software\sVer\s:\s(?P<version>\S+)?", re.MULTILINE)
     rx_ver2 = re.compile(r"^(?P<version>\S+\s\S+\s\S+)", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         cmd = self.cli("show system")
         match = self.rx_platform.search(cmd)
         if not match:

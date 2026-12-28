@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import (
@@ -34,7 +35,9 @@ class Script(BaseGetMACAddressTable[DLinkDxSProfile]):
         re.MULTILINE,
     )
 
-    def execute_snmp(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_snmp(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         if mac is not None:
             mac = mac.lower()
         iface_name = self.scripts.get_ifindexes()
@@ -89,7 +92,9 @@ class Script(BaseGetMACAddressTable[DLinkDxSProfile]):
             )
         return r
 
-    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "show fdb"
         if mac is not None:
             cmd += f" mac_address {mac}"

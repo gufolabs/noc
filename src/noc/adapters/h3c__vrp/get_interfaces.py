@@ -75,7 +75,7 @@ class Script(BaseGetInterfaces[H3CVRPProfile]):
                 ospfs.append(match.group("name"))
         return ospfs
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get switchports and fill tagged/untagged lists if they are not empty
         switchports = {}
         for sp in self.scripts.get_switchport():

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
 from noc.core.mib import mib
@@ -15,7 +18,7 @@ from .profile import NAGSNReNOSProfile
 class Script(BaseGetInterfaceStatus[NAGSNReNOSProfile]):
     name = "NAG.SNR_eNOS.get_interface_status"
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         for n, s in self.snmp.join_tables(mib["IF-MIB::ifName"], mib["IF-MIB::ifOperStatus"]):
             if n[:2] == "xe" or n[:2] == "ge":

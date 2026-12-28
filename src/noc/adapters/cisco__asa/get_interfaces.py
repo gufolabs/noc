@@ -46,7 +46,7 @@ class Script(BaseGetInterfaces[CiscoASAProfile]):
                 ospfs.append(match.group("name"))
         return ospfs
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         ospfs = self.get_ospfint()
         if self.capabilities.get("Cisco | ASA | Security | Context | Mode"):

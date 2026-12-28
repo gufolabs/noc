@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 
@@ -15,7 +18,7 @@ class Script(BaseGetInterfaces[QtechBFCPBICSProfile]):
     name = "Qtech.BFC_PBIC_S.get_interfaces"
     cache = True
 
-    def execute_snmp(self) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
         mac = self.snmp.get("1.3.6.1.3.55.1.2.2.0")
 
         return [

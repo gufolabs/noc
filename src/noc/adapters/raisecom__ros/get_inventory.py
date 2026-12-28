@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -65,7 +66,7 @@ class Script(BaseGetInventory[RaisecomROSProfile]):
                 r.append(xcvr)
         return r
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         if self.is_iscom2624g:
             return self.execute_iscom2624g()
         v = self.scripts.get_version()

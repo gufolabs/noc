@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 
@@ -14,7 +17,7 @@ from .profile import _3ComSuperStack3Profile
 class Script(BaseGetInventory[_3ComSuperStack3Profile]):
     name = "3Com.SuperStack3.get_inventory"
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         v = self.profile.get_hardware(self)
         return [
             {

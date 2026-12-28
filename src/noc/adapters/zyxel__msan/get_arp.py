@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -28,7 +29,7 @@ class Script(BaseGetARP[ZyxelMSANProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
         try:
             v = self.cli("ip arp show")

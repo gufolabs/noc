@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -55,7 +56,7 @@ class Script(BaseGetVlans[HuaweiVRPProfile]):
             return sorted(result, key=lambda x: x["vlan_id"])
         raise self.NotSupportedError
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         # Try CLI
         if self.is_kernelgte_5:
             vlans = self.cli("display vlan", cached=True)

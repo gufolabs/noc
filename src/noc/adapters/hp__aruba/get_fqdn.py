@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
 from noc.core.text import parse_kv
@@ -21,7 +24,7 @@ class Script(BaseGetFQDN[HPArubaProfile]):
         "hostname": "hostname",
     }
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         v = self.cli("show system", cached=True)
         v = parse_kv(self.parse_map, v)
         return v["hostname"]

@@ -5,6 +5,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -22,7 +23,7 @@ class Script(BaseGetVersion[ProteiMediaGatewayProfile]):
     name = "Protei.MediaGateway.get_version"
     cache = True
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("_version full")
         match = ensure_search(rx_ver, v)
         return {

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -58,7 +59,7 @@ class Script(BaseGetInterfaces[DLinkDxSCiscoCLIProfile]):
         "Vl": "SVI",
     }
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         try:
             c_proto = self.cli("show ip protocols")
         except self.CLISyntaxError:

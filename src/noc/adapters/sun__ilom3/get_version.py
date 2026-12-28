@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[SuniLOM3Profile]):
     name = "Sun.iLOM3.get_version"
     cache = True
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("version")
         match = ensure_search(rx_ver, v)
         return {"vendor": "Sun", "platform": "iLOM3", "version": match.group("version")}

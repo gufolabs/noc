@@ -7,6 +7,9 @@
 
 # Python modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.snmp.render import render_mac
@@ -41,7 +44,7 @@ class Script(BaseGetLLDPNeighbors[RotekRTBSProfile]):
 
         return macs, ports
 
-    def execute_snmp(self) -> list[GetLLDPNeighbors]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         result, neighbors = (
             {
                 "local_interface": self.snmp.get("1.3.6.1.4.1.41752.3.5.1.2.1.1.4.8"),

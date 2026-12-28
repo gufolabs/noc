@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -37,7 +38,7 @@ class Script(BaseGetDOMStatus[JuniperJUNOSProfile]):
         ("TxPower", 7),
     ]
 
-    def execute_cli(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         r = []
         v = self.cli("show interfaces diagnostics optics")
         for I in self.rx_phy_split.split(v)[1:]:
@@ -71,7 +72,7 @@ class Script(BaseGetDOMStatus[JuniperJUNOSProfile]):
             )
         return r
 
-    def execute_snmp(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         r = []
         for oid, _ in self.snmp.getnext(mib["JUNIPER-DOM-MIB::jnxDomLaneIndex"]):
             ifindex = oid.split(".")[-2]

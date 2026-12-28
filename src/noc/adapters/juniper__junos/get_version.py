@@ -6,6 +6,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -28,7 +29,7 @@ class Script(BaseGetVersion[JuniperJUNOSProfile]):
     )
     rx_serial = re.compile(r"Chassis\s+(?P<serial>\w+)\s", re.MULTILINE)
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         match = self.rx_snmp_ver.search(v)
         if match:
@@ -55,7 +56,7 @@ class Script(BaseGetVersion[JuniperJUNOSProfile]):
             r["attributes"]["HW version"] = hw
         return r
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version")
         match = self.rx_ver.search(v)
         if not match:

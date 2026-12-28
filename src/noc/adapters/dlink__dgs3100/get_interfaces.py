@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -52,7 +53,7 @@ class Script(BaseGetInterfaces[DLinkDGS3100Profile]):
         re.IGNORECASE | re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get portchannels
         portchannel_members = {}
         portchannel_interface = []

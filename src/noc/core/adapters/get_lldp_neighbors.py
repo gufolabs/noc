@@ -113,4 +113,12 @@ class BaseGetLLDPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[list[GetLLDP
     def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetLLDPNeighbors

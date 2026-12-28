@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,14 +24,14 @@ class Script(BaseGetVersion[VyOSVyOSProfile]):
     rx_platform = re.compile(r"^Architecture:\s+(?P<platform>\S+)", re.MULTILINE)
     rx_snmp_ver = re.compile(r"^VyOS\s+(?P<version>\d+\S+)$")
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0])
         match = self.ensure_search(self.rx_snmp_ver, v)
         version = match.group("version")
         # Temporary hardcode `platform`
         return {"vendor": "VyOS", "platform": "x86_64", "version": version}
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version")
         match = self.ensure_search(self.rx_ver, v)
         version = match.group("version")

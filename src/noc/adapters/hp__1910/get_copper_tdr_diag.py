@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_copper_tdr_diag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
@@ -40,7 +41,7 @@ class Script(BaseGetCopperTDRDiag[HP1910Profile]):
             "variance_cm": self.variance,
         }
 
-    def execute(self, interface=None) -> list[GetCopperTDRDiagItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetCopperTDRDiagItem]:
         r = []
         with self.configure():
             if interface is None:

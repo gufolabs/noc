@@ -29,7 +29,7 @@ class Script(BaseGetInterfaces[VyattaVyattaProfile]):
     rx_inet6 = re.compile(r"^\s+inet6\s+(?P<inet6>\S+)")
     rx_mac = re.compile(r"\s+link/ether\s+(?P<mac>\S+)")
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         ifaces: dict[str | None, Any] = {}
         last_if = None
         il = []

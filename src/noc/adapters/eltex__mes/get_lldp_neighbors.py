@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -54,7 +55,7 @@ class Script(BaseGetLLDPNeighbors[EltexMESProfile]):
     rx_header_start = re.compile(r"^\s*[-=]+[\s\+]+[-=]+")
     rx_col = re.compile(r"^([\s\+]*)([\-]+|[=]+)")
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         # Fallback to CLI
         lldp = self.cli("show lldp neighbors")

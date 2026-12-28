@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -28,7 +29,7 @@ class Script(BaseGetInventory[DLinkDGS3100Profile]):
     )
     rx_des = re.compile(r"Device Type\s+:\s+(?P<descr>.+?)\n")
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         s = self.cli("show switch", cached=True)
         match = self.ensure_search(self.rx_dev, s)
         part_no = match.group("part_no")

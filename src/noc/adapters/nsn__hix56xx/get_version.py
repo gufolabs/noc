@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -20,7 +21,7 @@ class Script(BaseGetVersion[NSNhiX56xxProfile]):
 
     rx_ver = re.compile(r"System version\s+:\s+(?P<platform>\S+)/(?P<version>\S+)")
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show system-version", cached=True)
         match = self.ensure_search(self.rx_ver, v)
         return {

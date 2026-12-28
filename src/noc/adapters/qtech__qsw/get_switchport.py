@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -27,7 +28,7 @@ class Script(BaseGetSwitchport[QtechQSWProfile]):
     rx_vlan_au = re.compile(r"^\s*Untagged\s+VLAN\s+ID\s*:\s*(?P<vlans>\S+)$")
     rx_description = re.compile(r"^\s*(?P<interface>e\S+)(?P<description>.*)\n", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetSwitchportItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetSwitchportItem]:
         # TODO
         # Get portchannels
         # portchannels = self.scripts.get_portchannel()

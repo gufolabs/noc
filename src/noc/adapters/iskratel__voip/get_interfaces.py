@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -27,7 +28,7 @@ class Script(BaseGetInterfaces[IskratelVOIPProfile]):
         r"^\s*IP address (?P<ip>\S+) \(primary\), mask (?P<mask>\S+\d+)?", re.MULTILINE
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         for iface in self.cli("show interface").split("Network device "):
             match = self.rx_iface.search(iface)

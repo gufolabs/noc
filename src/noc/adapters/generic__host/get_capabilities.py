@@ -394,7 +394,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
             return section in self.requested
         return True
 
-    def execute(self, only=None) -> dict[str, Any]:
+    def execute(self, only=None, **kwargs: Any) -> dict[str, Any]:
         # Requested capabilities
         if only:
             self.requested = set(only)

@@ -76,7 +76,7 @@ class Script(BaseGetInterfaces[QtechQSW8200Profile]):
             pid_ifindex_mappings[int(oid.split(".")[-1])] = v
         return pid_ifindex_mappings
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         r = []
         for ll in self.cli("show interface").split("\n\n"):
             match = self.rx_interface.search(ll)

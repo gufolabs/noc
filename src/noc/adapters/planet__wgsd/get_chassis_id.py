@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -24,7 +25,7 @@ class Script(BaseGetChassisID[PlanetWGSDProfile]):
     rx_mac = re.compile(r"^System MAC Address:\s+(?P<mac>\S+)$", re.MULTILINE)
     rx_mac2 = re.compile(r"^OOB MAC Address:\s+(?P<mac>\S+)$", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         # Try SNMP first
         if self.has_snmp():
             with suppress(TimeoutError):

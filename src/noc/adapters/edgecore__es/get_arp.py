@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -25,7 +26,7 @@ class Script(BaseGetARP[EdgeCoreESProfile]):
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetARPItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         if self.is_platform_4612:
             # return self.cli("show arp",list_re=self.rx_line_4612)
             arp = self.cli("show arp")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -19,7 +20,7 @@ class Script(BaseGetSwitchport[AristaEOSProfile]):
 
     rx_line = re.compile(r"^(?P<port>\S\S\d+)\s+(?P<untagged>\d+|None)\s+(?P<tagged>.+)$")
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         r = []
         port_channel_members = {}  # portchannel -> [interfaces]
         interface_status = {}  # Interface -> stauts

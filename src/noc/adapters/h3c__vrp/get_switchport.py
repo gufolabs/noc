@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -44,7 +45,7 @@ class Script(BaseGetSwitchport[H3CVRPProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         rx_line = self.rx_port_vlan
 
         # Get descriptions

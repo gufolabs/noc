@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -21,7 +22,7 @@ class Script(BaseGetARP[BDCOMIOSProfile]):
         r"IP\s+(?P<ip>\S+)\s+(?:\-|\d+)\s+(?P<mac>\S+)\s+ARPA\s+(?P<interface>\S+)"
     )
 
-    def execute(self, vrf=None) -> list[GetARPItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show arp")):
             if "(" in match.group("interface"):

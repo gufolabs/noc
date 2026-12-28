@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
 
@@ -19,7 +22,7 @@ class Script(BaseGetConfig[AudiocodesMediant2000Profile]):
             return self.execute_http()
         return self.execute_cli()
 
-    def execute_cli(self) -> list[GetConfigItem] | str:
+    def execute_cli(self, **kwargs: Any) -> list[GetConfigItem] | str:
         self.cli("conf")
         config = self.cli("cf get")
         return self.cleaned_config(config)

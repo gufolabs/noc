@@ -332,7 +332,7 @@ class Script(BaseGetInterfaces[RaisecomROSProfile]):
 
         return [{"interfaces": list(interfaces.values())}]
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         if self.is_iscom2624g:
             return self.execute_iscom2624g()
         if self.is_iscom2924g:

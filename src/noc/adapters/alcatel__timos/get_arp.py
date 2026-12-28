@@ -5,6 +5,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -19,7 +20,7 @@ class Script(BaseGetARP[AlcatelTIMOSProfile]):
     )
     rx_vrfs = re.compile(r"^(\d+)\s+VPRN\s+Up\s+Up", re.MULTILINE)
 
-    def execute(self, vrf=None) -> list[GetARPItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         if vrf:
             s = self.cli(f"show router {vrf} arp")
         else:

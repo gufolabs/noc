@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -42,7 +43,7 @@ class Script(BaseGetARP[Alstec24xxProfile]):
         r"^\s*Management\sVLAN\sID\s*\.+\s*(?P<MAC_address>\d+)\s*\n", re.MULTILINE
     )
 
-    def execute(self, interface=None) -> list[GetARPItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetARPItem]:
         r = []
         v = self.cli("show network")
 

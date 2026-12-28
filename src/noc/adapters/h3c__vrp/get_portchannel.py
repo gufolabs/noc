@@ -8,6 +8,7 @@
 # PYTHON modules
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -25,7 +26,7 @@ class Script(BaseGetPortchannel[H3CVRPProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r, s = [], ""
         try:
             s = self.cli("display link-aggregation member-port")

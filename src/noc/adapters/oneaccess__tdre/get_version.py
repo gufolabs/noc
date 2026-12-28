@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -22,7 +23,7 @@ class Script(BaseGetVersion[OneAccessTDREProfile]):
         r'sysDescr = "(?P<platform>\S+).+?(?P<version>\S+)\s\S+\s\S+"$', re.MULTILINE
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         self.cli("SELGRP Status")
         match = self.ensure_search(self.rx_ver, self.cli("GET /"))
         return {

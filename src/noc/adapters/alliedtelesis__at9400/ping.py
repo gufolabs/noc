@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -18,7 +19,7 @@ class Script(BasePing[AlliedTelesisAT9400Profile]):
     name = "AlliedTelesis.AT9400.ping"
     rx_result = re.compile(r"^Reply from [\d\.]+ time=(?P<resp>\d+)ms$", re.MULTILINE | re.DOTALL)
 
-    def execute(self, address, size=None, count=None, timeout=None) -> Ping:
+    def execute(self, address, size=None, count=None, timeout=None, **kwargs: Any) -> Ping:
         cmd = f"ping {address}"
         pr = self.cli(cmd)
         r = []

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[_3ComSuperStackProfile]):
     rx_version = re.compile(r"Operational Version\s+(?P<version>\S+)", re.MULTILINE | re.DOTALL)
     rx_platform = re.compile(r"\-+3Com\s(?P<platform>[A-Za-z\d\s]+)\-+.*", re.MULTILINE | re.DOTALL)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         p = self.motd
         platform = self.ensure_search(self.rx_platform, p).group("platform")
         v = self.cli("system display")

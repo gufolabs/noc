@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -24,7 +25,7 @@ class Script(BaseGetInterfaceStatus[SupertelK2XProfile]):
         re.MULTILINE,
     )
 
-    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         # Try SNMP first
         if self.has_snmp():

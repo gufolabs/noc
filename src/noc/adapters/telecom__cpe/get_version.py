@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -42,7 +43,7 @@ class Script(BaseGetVersion[TelecomCPEProfile]):
                 attributes["kernel"] = kernel
         return platform, version, attributes
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         oid = self.snmp.get("1.3.6.1.2.1.1.1.0")
         platform, version, attributes = self.normalize_param(oid)
         return {

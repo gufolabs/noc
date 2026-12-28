@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -53,7 +54,7 @@ class Script(BaseGetVersion[Force10FTOSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         if self.has_snmp():
             with suppress(TimeoutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)

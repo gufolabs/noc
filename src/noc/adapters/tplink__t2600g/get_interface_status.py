@@ -4,6 +4,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
 
@@ -13,7 +16,7 @@ from .profile import TPLinkT2600GProfile
 class Script(BaseGetInterfaceStatus[TPLinkT2600GProfile]):
     name = "TPLink.T2600G.get_interface_status"
 
-    def execute_snmp(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         for n, s in self.snmp.join_tables(
             "1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"

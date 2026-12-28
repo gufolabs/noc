@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -26,7 +27,7 @@ class Script(BaseGetVersion[EricssonSEOSProfile]):
         re.MULTILINE,
     )
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion | None:
         platform = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
         active_rev = self.snmp.get("1.3.6.1.4.1.193.81.2.7.1.3.0", cached=True)
         version = self.snmp.get(f"1.3.6.1.4.1.193.81.2.7.1.2.1.3.{active_rev}", cached=True)
@@ -38,7 +39,7 @@ class Script(BaseGetVersion[EricssonSEOSProfile]):
             "attributes": {"Serial Number": serial},
         }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion | None:
         ver = self.cli("show version", cached=True)
         for match in self.rx_ver.finditer(ver):
             version = match.group("version")

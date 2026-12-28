@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -19,7 +20,7 @@ class Script(BaseGetLocalUsers[SupertelK2XProfile]):
 
     rx_users = re.compile(r"(?P<name>\S+)\s+(?P<privilege>\d+)", re.MULTILINE)
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         cmd = "show users accounts"
         r = []
         for match in self.rx_users.finditer(self.cli(cmd)):

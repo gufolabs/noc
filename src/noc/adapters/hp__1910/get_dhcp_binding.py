@@ -8,6 +8,7 @@
 # Python modules
 import datetime as dt
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dhcp_binding import BaseGetDHCPBinding, GetDHCPBindingItem
@@ -24,7 +25,7 @@ class Script(BaseGetDHCPBinding[HP1910Profile]):
         re.IGNORECASE,
     )
 
-    def execute(self) -> list[GetDHCPBindingItem]:
+    def execute(self, **kwargs: Any) -> list[GetDHCPBindingItem]:
         data = self.cli("display dhcp client")
         r = []
         for l in data.split("\n"):

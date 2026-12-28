@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -19,7 +20,9 @@ rx_line = re.compile(r"^(?P<mac>\S+)\s+(?P<interface>\S+ \d\/\d+)\s+(?P<type>\S+
 class Script(BaseGetMACAddressTable[Cisco1900Profile]):
     name = "Cisco.1900.get_mac_address_table"
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "show mac-address-table"
         if mac is not None:
             cmd += f" address {self.profile.convert_mac(mac)}"

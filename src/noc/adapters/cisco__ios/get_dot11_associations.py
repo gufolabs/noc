@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dot11_associations import (
@@ -24,7 +25,7 @@ class Script(BaseGetDot11Associations[CiscoIOSProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetDot11AssociationsItem]:
+    def execute(self, **kwargs: Any) -> list[GetDot11AssociationsItem]:
         try:
             assoc = self.cli("show dot11 associations")
         except self.CLISyntaxError as e:

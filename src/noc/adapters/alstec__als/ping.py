@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing
@@ -26,7 +27,9 @@ class Script(BasePing[AlstecALSProfile]):
         r"(?P<count>\d+) packets transmitted, (?P<success>\d+) packets received, \d+% packet loss"
     )
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None, vrf=None):
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, vrf=None, **kwargs: Any
+    ):
         if is_ipv4(address):
             cmd = f"ping ip {address}"
         elif is_ipv6(address):

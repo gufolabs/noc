@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[TerayonBWProfile]):
     rx_platform = re.compile(r"^Terayon (?P<platform>\S+)\s+System", re.MULTILINE)
     rx_version = re.compile(r"^\s*BW Software Version: (?P<version>\S+)", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version", cached=True)
         platform = self.ensure_search(self.rx_platform, v).group("platform")
         version = self.ensure_search(self.rx_version, v).group("version")

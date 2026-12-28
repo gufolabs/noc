@@ -5,6 +5,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[TFortisPSWProfile]):
     rx_html_platform = re.compile(r"^TFortis (?P<platform>.*)\x00")
     rx_html_platform2 = re.compile(r"(?P<platform>PSW-\S+)")
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.http.get("/header_name.shtml", eof_mark=b"</html>")
         v = strip_html_tags(v)
         platform = self.rx_html_platform.search(v)

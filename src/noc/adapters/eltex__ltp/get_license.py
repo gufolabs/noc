@@ -20,7 +20,7 @@ class Script(BaseGetLicense[EltexLTPProfile]):
 
     rx_line = re.compile(r"^\s+(?P<name>.+\S):\s+(?P<inst>\S+)", re.MULTILINE)
 
-    def execute(self) -> dict[str, Any]:
+    def execute(self, **kwargs: Any) -> dict[str, Any]:
         r = {}
         for match in self.rx_line.finditer(self.cli("show license")):
             inst = match.group("inst")

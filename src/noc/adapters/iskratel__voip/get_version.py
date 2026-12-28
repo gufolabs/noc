@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -20,6 +21,6 @@ class Script(BaseGetVersion[IskratelVOIPProfile]):
 
     rx_ver = re.compile(r"^\s*MAIN: (?P<version>\S+)\s*\n", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         match = self.ensure_search(self.rx_ver, self.cli("show version"))
         return {"vendor": "Iskratel", "platform": "VOIP", "version": match.group("version")}

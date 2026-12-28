@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 
@@ -14,7 +17,7 @@ from .profile import SumavisionIPQAMProfile
 class Script(BaseGetVersion[SumavisionIPQAMProfile]):
     name = "Sumavision.IPQAM.get_version"
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         platform = self.snmp.get("1.3.6.1.4.1.32285.2.2.10.1.4.0")
         version = self.snmp.get("1.3.6.1.4.1.32285.2.2.10.2.1.1.0")
         bspversion = self.snmp.get("1.3.6.1.4.1.32285.2.2.10.2.1.2.0")

@@ -63,7 +63,7 @@ class Script(BaseGetInterfaces[AlstecMSPUProfile]):
         iface["subinterfaces"].append(sub)
         return iface
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         try:
             v = self.cli("port adsl ", command_submit=b"\t")

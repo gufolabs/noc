@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.mac import MAC
@@ -17,7 +20,9 @@ class Script(BaseGetMACAddressTable[HP1905Profile]):
     name = "HP.1905.get_mac_address_table"
     cached = True
 
-    def execute_snmp(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_snmp(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         r = []
         vlan_oid = []
         if mac is not None:

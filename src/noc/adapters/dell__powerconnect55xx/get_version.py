@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[DellPowerconnect55xxProfile]):
     )
     rx_55xx_ser = re.compile(r"^\s+\d\s+(?P<serial>\S+)", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         s = self.cli("show system unit 1", cached=True)
         match = self.ensure_search(self.rx_55xx_hw, s)
         platform = match.group("platform")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[NateksFlexGainProfile]):
 
     rx_mac = re.compile(r"MAC Address\s+:\s*(?P<mac>\S+)")
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         v = self.cli("show system information", cached=True)
         macs = sorted(self.rx_mac.findall(v))
         return [

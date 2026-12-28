@@ -9,6 +9,7 @@
 import re
 from collections import defaultdict
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -68,7 +69,7 @@ class Script(BaseGetLLDPNeighbors[ExtremeXOSProfile]):
         "Locally assigned (7)": LLDP_PORT_SUBTYPE_LOCAL,
     }
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = defaultdict(list)  # local_iface -> neighbors
         try:
             lldp = self.cli("show lldp neighbors")

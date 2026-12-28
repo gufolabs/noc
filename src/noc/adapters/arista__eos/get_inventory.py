@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -21,7 +22,7 @@ class Script(BaseGetInventory[AristaEOSProfile]):
 
     rx_section = re.compile(r"System has (\d+) (.+?)$", re.MULTILINE)
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         objects = []
         v = self.cli("show inventory")
         sections = self.rx_section.split(v)

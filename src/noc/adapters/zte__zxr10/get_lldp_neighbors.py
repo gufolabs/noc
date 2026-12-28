@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -48,7 +49,7 @@ class Script(BaseGetLLDPNeighbors[ZTEZXR10Profile]):
 
     rx_splitter = re.compile("^-+")
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         result = []
         v = self.cli("show lldp entry")
         for entry in self.rx_splitter.split(v):

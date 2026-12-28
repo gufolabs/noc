@@ -8,6 +8,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -27,7 +28,7 @@ class Script(BasePing[AlliedTelesisAT8000SProfile]):
         r"^round-trip \(ms\) min/avg/max = (?P<min>\d+)/(?P<avg>\d+)/(?P<max>\d+)?", re.MULTILINE
     )
 
-    def execute(self, address, size=None, count=None, timeout=None) -> Ping:
+    def execute(self, address, size=None, count=None, timeout=None, **kwargs: Any) -> Ping:
         cmd = f"ping {address}"
         if size:
             cmd += f" size {int(size)}"

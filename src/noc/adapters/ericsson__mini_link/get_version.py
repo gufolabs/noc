@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -22,7 +23,7 @@ class Script(BaseGetVersion[EricssonMINILINKProfile]):
         r"^Active SBL\s+: CXP: \S+ MINI-LINK (?P<platform>\S+) (?P<version>\S+)", re.MULTILINE
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         ver = self.cli_clean("show version", cached=True)
         match = self.ensure_search(self.rx_ver, ver)
         return {

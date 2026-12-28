@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_index import BaseGetIfIndex
@@ -26,7 +27,7 @@ class Script(BaseGetIfIndex[ExtremeXOSProfile]):
 
     requires = []
 
-    def execute(self, interface):
+    def execute(self, interface, **kwargs: Any):
         try:
             # 1.3.6.1.2.1.2.2.1.1 - IF-MIB::ifDescr
             for oid, v in self.snmp.getnext("1.3.6.1.2.1.2.2.1.2"):

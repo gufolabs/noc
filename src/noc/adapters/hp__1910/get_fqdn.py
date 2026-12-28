@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -20,7 +21,7 @@ class Script(BaseGetFQDN[HP1910Profile]):
     rx_hostname = re.compile(r"^\s*sysname (?P<hostname>\S+)$", re.MULTILINE)
     rx_domain_name = re.compile(r"^domain (?P<domain>\S+)$", re.MULTILINE)
 
-    def execute(self) -> str:
+    def execute(self, **kwargs: Any) -> str:
         fqdn = ""
         v = self.cli("display current-configuration")
         match = self.rx_hostname.search(v)

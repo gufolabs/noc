@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
@@ -50,7 +53,7 @@ class Script(BaseGetInterfaces[TelecomCPEProfile]):
             result[index] = v
         return result
 
-    def execute_snmp(self) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
         name = self.get_res_by_oid(mib["IF-MIB::ifDescr"])
         ifType = self.get_res_by_oid(mib["IF-MIB::ifType"], self.type_map)
         # ifSpeed = self.get_res_by_oid(mib["IF-MIB::ifSpeed"])

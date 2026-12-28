@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -20,7 +21,7 @@ class Script(BaseGetDOMStatus[CiscoIOSProfile]):
         r"^(?P<interface>\S+)\s+(?P<temp_c>\S+)(?:\s+(?P<voltage_v>\S+))?\s+(?P<current_ma>\S+)\s+(?P<optical_rx_dbm>\S+)\s+(?P<optical_tx_dbm>\S+)$"
     )
 
-    def execute(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         cmd = "show interfaces transceiver | i /"
         if interface is not None:
             cmd = f"show interfaces {interface} transceiver | i /"

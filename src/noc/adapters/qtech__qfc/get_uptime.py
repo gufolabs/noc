@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_uptime import BaseGetUptime
@@ -29,7 +30,7 @@ class Script(BaseGetUptime[QtechQFCProfile]):
             return "103.0.12.0"
         return "102.0.19.0"
 
-    def execute(self) -> float | None:
+    def execute(self, **kwargs: Any) -> float | None:
         if self.has_snmp():
             with suppress(TimeoutError, SNMPError):
                 su = self.snmp.get(f"1.3.6.1.4.1.27514.{self.check_oid()}")

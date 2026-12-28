@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -149,7 +150,7 @@ class Script(BaseGetLLDPNeighbors[IskratelESCOMProfile]):
             r.append({"local_interface": i[0], "neighbors": [neighbor]})
         return r
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         try:
             v = self.cli("show lldp neighbors")
         except self.CLISyntaxError as e:

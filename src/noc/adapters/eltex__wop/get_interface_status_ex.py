@@ -7,6 +7,7 @@
 
 # Python modules
 import codecs
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
@@ -65,7 +66,7 @@ class Script(BaseGetInterfaceStatusEx[EltexWOPProfile]):
                 "name": value["beacon-interface"],
             }
 
-    def execute_cli(self, interfaces=None) -> list[GetInterfaceStatusEx]:
+    def execute_cli(self, interfaces=None, **kwargs: Any) -> list[GetInterfaceStatusEx]:
         r = {}
         wres = self.get_radio_status()
         c = self.cli("get interface all detail")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[OSESXiProfile]):
     rx_ver = re.compile(r"(?P<version>\S+)\s+(?P<platform>\S+)")
     rx_ver_snmp = re.compile(r"VMware (?P<platform>\S+)\s+(?P<version>.*) V")
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         match = self.ensure_search(self.rx_ver, self.cli("uname -m -r"))
         return {
             "vendor": "VmWare",

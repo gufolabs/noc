@@ -350,6 +350,7 @@ class Script(BaseScript, metaclass=MetricScriptBase):
         self,
         metrics: list[dict[str, Any]] | None = None,
         collected: list[dict[str, Any]] | None = None,
+        **kwargs: Any,
     ) -> list[GetMetrics]:
         """
         Metrics is a list of:

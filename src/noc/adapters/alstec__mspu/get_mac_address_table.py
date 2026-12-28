@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -22,7 +23,9 @@ class Script(BaseGetMACAddressTable[AlstecMSPUProfile]):
         r"^\s*(?P<port_no>\d+)\s+(?P<mac>\S+)\s+(?P<cpu>yes|no)\s+\d+\.\d+", re.MULTILINE
     )
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         r = []
         v = self.scripts.get_arp()
         if not v:

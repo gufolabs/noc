@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[ZyxelZyNOSProfile]):
 
     rx_chassis_id = re.compile(r"Ethernet Address\s+:\s*(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         v = self.cli("show system-information")
         match = self.ensure_search(self.rx_chassis_id, v)
         mac = match.group("id")

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -21,7 +22,7 @@ class Script(BaseGetInterfaceStatus[AlliedTelesisAT9400Profile]):
     rx_if = re.compile(r"(?P<interface>\d+)", re.IGNORECASE | re.MULTILINE)
     rx_oper = re.compile(r"ifOperStatus\.+ (?P<status>Up|Down)", re.IGNORECASE | re.MULTILINE)
 
-    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Not tested. Must be identical in different vendors
         if self.has_snmp():
             with suppress(TimeoutError):

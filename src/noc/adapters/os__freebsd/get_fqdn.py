@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -18,6 +19,6 @@ class Script(BaseGetFQDN[OSFreeBSDProfile]):
     name = "OS.FreeBSD.get_fqdn"
     rx_hostname = re.compile(r"^(?P<hostname>\S+)")
 
-    def execute(self) -> str:
+    def execute(self, **kwargs: Any) -> str:
         match = self.ensure_search(self.rx_hostname, self.cli("hostname"))
         return match.group("hostname")

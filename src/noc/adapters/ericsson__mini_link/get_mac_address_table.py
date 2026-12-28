@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.text import parse_table
@@ -15,7 +18,9 @@ from .profile import EricssonMINILINKProfile
 class Script(BaseGetMACAddressTable[EricssonMINILINKProfile]):
     name = "Ericsson.MINI_LINK.get_mac_address_table"
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "show mac-address-table"
         # if mac is not None:
         #    cmd += " address %s" % mac

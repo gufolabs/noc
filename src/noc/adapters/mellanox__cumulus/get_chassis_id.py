@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
 from noc.core.mac import MAC
@@ -19,7 +22,7 @@ class Script(BaseGetChassisID[MellanoxCumulusProfile]):
     name = "Mellanox.Cumulus.get_chassis_id"
     cache = True
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.cli("decode-syseeprom", cached=True)
         for i in parse_table(v, max_width=250):
             if i[0] == "Base MAC Address":

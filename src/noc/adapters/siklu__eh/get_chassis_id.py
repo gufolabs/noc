@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -20,7 +21,7 @@ class Script(BaseGetChassisID[SikluEHProfile]):
 
     rx_id = re.compile(r"^eth \S+ mac-addr\s+:\s*(\S+)\s*$", re.IGNORECASE | re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         v = self.cli("show eth all")
         macs = self.rx_id.findall(v)
         return [

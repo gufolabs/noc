@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -28,7 +29,9 @@ class Script(BasePing[DCNDCWLProfile]):
     )
     rx_count = re.compile(r"^\d+ bytes from \d\S+\d+: seq=(\d+) ttl=\d+ time=\S+ ms", re.MULTILINE)
 
-    def execute(self, address, count=None, source_address=None, size=None, df=None) -> Ping:
+    def execute(
+        self, address, count=None, source_address=None, size=None, df=None, **kwargs: Any
+    ) -> Ping:
         if count is None:
             count = 5
         cmd = f"ping {address} -c {int(count)}"

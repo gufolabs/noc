@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -24,7 +25,7 @@ class Script(BaseGetInventory[SupertelK2XProfile]):
     rx_serial = re.compile(r"^Serial number\s*:\s*(?P<serial>\S+)$", re.MULTILINE)
     rx_platform = re.compile(r"^System Object ID:\s+(?P<platform>\S+)$", re.MULTILINE)
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         # Try SNMP first
         if self.has_snmp():
             with suppress(TimeoutError):

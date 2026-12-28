@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -24,7 +25,7 @@ class Script(BaseGetVersion[f5BIGIPProfile]):
         r"Product\s+(?P<platform>\S+).+Version\s+(?P<version>\S+)", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show /sys version")
         match = self.ensure_search(self.rx_version, v)
         return {

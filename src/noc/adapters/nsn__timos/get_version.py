@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -40,7 +41,7 @@ class Script(BaseGetVersion[NSNTIMOSProfile]):
         47: "7750 SR-2s",
     }
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         try:
             v = self.snmp.get(mib["SNMPv2-MIB::sysDescr.0"], cached=True)
         except (TimeoutError, SNMPError) as e:
@@ -56,7 +57,7 @@ class Script(BaseGetVersion[NSNTIMOSProfile]):
             "version": version,
         }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show system information")
         match_sys = self.ensure_search(self.rx_sys, v)
         match_ver = self.ensure_search(self.rx_ver, v)

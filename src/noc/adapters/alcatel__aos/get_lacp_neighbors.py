@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
 
@@ -14,7 +17,7 @@ from .profile import AlcatelAOSProfile
 class Script(BaseGetLACPNeighbors[AlcatelAOSProfile]):
     name = "Alcatel.AOS.get_lacp_neighbors"
 
-    def execute(self) -> list[GetLACPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         r = []
         d = {}
         for lag in self.scripts.get_portchannel():

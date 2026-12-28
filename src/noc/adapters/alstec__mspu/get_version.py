@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -24,7 +25,7 @@ class Script(BaseGetVersion[AlstecMSPUProfile]):
     rx_ver2 = re.compile(r"^software v\.(?P<version>\S+) ", re.MULTILINE)
     rx_ver3 = re.compile(r"Build:\s+MKC-IP\s+(?P<platform>\S+)\s+(?P<version>\S+\s+\(\S+\))")
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         platform = "MSPU"
         try:
             c = self.cli("context dslam version ", cached=True)

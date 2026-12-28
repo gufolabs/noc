@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -26,7 +27,7 @@ class Script(BaseGetInterfaces[CiscoSMBProfile]):
         re.IGNORECASE,
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         reply = [{"forwarding_instance": "default", "type": "ip", "interfaces": []}]
         interfaces = []
 

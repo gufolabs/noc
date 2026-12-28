@@ -56,7 +56,7 @@ class Script(BaseGetInterfaces[OSFreeBSDProfile]):
         self.subiface: dict[str, Any] = {}
         self.parent = ""
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         self.portchannel = self.scripts.get_portchannel()
         self.if_stp = []
         self.interfaces = []

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 from xml.dom.minidom import parseString
 
 # NOC modules
@@ -21,7 +22,7 @@ class Script(BaseGetConfig[HarmonicDiviComElectraProfile]):
     postfix = "cgi-bin/fullxml?addLicense=yes&addFilelist=yes&addImagelist=yes&addAlarmsCurrent=yes&addAlarmsHistory=yes&addErrors=yes&"
     rx_sub = re.compile("\n\t+\n+", re.DOTALL | re.MULTILINE)
 
-    def execute(self) -> list[GetConfigItem] | str:
+    def execute(self, **kwargs: Any) -> list[GetConfigItem] | str:
         data = self.http.get("/" + self.postfix)
         parsing = parseString(data)
         data = parsing.toprettyxml()

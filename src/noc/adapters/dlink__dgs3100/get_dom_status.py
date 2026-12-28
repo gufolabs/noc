@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -21,7 +22,7 @@ class Script(BaseGetDOMStatus[DLinkDGS3100Profile]):
         re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         if interface is None:
             interface = "9-24"
         try:

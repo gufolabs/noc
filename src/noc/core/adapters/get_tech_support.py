@@ -43,4 +43,8 @@ class BaseGetTechSupport[Q: BaseProfile = BaseProfile](
     def execute(self, **kwargs: Any) -> list[GetTechSupportItem] | str:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> list[GetTechSupportItem] | str:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetTechSupport

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -27,7 +28,7 @@ class Script(BaseGetVersion[EltexPONProfile]):
     rx_version = re.compile(r"^Eltex PON software version\s+(?P<version>\S+\s+build\s+\d+)")
     platforms = {"10": "PON-8X"}
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         """
         # Try SNMP first
         if self.has_snmp():

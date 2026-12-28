@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -26,7 +27,7 @@ class Script(BaseGetChassisID[EltexTAUProfile]):
     rx_shell_mac = re.compile(r"^(?:Factory|LAN) MAC: (?P<mac>\S+)", re.MULTILINE)
     rx_shell_mac_tau8 = re.compile(r"^(?P<mac>\S+)$")
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         if self.is_tau4:
             c = self.cli("cat /tmp/.board_desc", cached=True)
             match = self.rx_shell_mac.search(c)

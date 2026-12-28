@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -41,7 +42,7 @@ class Script(BaseGetInterfaces[OpticinOSProfile]):
         r"System MAC[^:]*?:\s*(?P<mac>\S+)$", re.MULTILINE | re.IGNORECASE | re.DOTALL
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         ifaces = {}
         mac_svi = ""
         name_ = {}

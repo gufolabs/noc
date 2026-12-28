@@ -9,6 +9,7 @@
 import datetime as dt
 import re
 import time
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dhcp_binding import BaseGetDHCPBinding, GetDHCPBindingItem
@@ -23,7 +24,7 @@ class Script(BaseGetDHCPBinding[DLinkDxSProfile]):
         re.IGNORECASE | re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetDHCPBindingItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetDHCPBindingItem]:
         try:
             data = self.cli("show dhcp_binding")
         except self.CLISyntaxError as e:

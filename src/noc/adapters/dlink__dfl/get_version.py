@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -22,7 +23,7 @@ class Script(BaseGetVersion[DLinkDFLProfile]):
     )
     rx_dev = re.compile(r"^\s+Name:\s+(?P<platform>\S+)", re.MULTILINE | re.DOTALL | re.IGNORECASE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("about", cached=True)
         match = self.ensure_search(self.rx_ver, v)
         version = match.group("version")

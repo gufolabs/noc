@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 
@@ -14,7 +17,7 @@ from .profile import ElectronRKO01MProfile
 class Script(BaseGetInterfaces[ElectronRKO01MProfile]):
     name = "ElectronR.KO01M.get_interfaces"
 
-    def execute_snmp(self) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
         return [
             {
                 "interfaces": [

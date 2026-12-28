@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -21,7 +22,7 @@ class Script(BaseGetChassisID[UTSTONUProfile]):
     rx_mac1 = re.compile(r"^(?P<mac>\S+)\s+\d+\s+(dynamic|static)\s+cpu", re.MULTILINE)
     rx_mac2 = re.compile(r"^\s+Ethernet address is\s(?P<mac>\S+)", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         if self.is_platform_onu208:
             cmd = self.cli("show mac")
             match = self.ensure_search(self.rx_mac1, cmd)

@@ -21,7 +21,7 @@ class Script(BaseGetLLDPNeighbors[VyattaVyattaProfile]):
 
     PORT_SUBTYPE = {"mac": 3, "ifalias": 5, "ifname": 5}
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         i: dict[str, Any] = {}
         # @todo: Check LLDP is not enabled

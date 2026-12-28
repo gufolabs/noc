@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -23,7 +24,7 @@ class Script(BaseGetChassisID[EltexESRProfile]):
 
     rx_mac = re.compile(r"^\s*System MAC address:\s+(?P<mac>\S+)", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         c = self.scripts.get_system()
         match = self.ensure_search(self.rx_mac, c)
         return {"first_chassis_mac": match.group("mac"), "last_chassis_mac": match.group("mac")}

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
 from noc.core.text import parse_table
@@ -16,7 +19,7 @@ from .profile import MellanoxCumulusProfile
 class Script(BaseGetVlans[MellanoxCumulusProfile]):
     name = "Mellanox.Cumulus.get_vlans"
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         a = []
         v = self.cli("net show bridge vlan", cached=True)
         for i in parse_table(v):

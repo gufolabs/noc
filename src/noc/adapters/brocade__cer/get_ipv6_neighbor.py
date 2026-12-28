@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_ipv6_neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
@@ -28,7 +29,7 @@ class Script(BaseGetIPv6Neighbor[BrocadeCERProfile]):
         "PROBE": "probe",
     }
 
-    def execute(self, vrf=None) -> list[GetIPv6NeighborItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetIPv6NeighborItem]:
         cmd = "show ipv6 neighbor"
         r = self.cli(cmd, list_re=self.rx_line)
         for n in r:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -20,7 +21,7 @@ class Script(BaseGetVlans[_3ComSuperStackProfile]):
         r"^\s*(?P<vlan_id>\d+)[\s\t]+\d+[\s\t]+(?P<name>.*?)\s*$", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("bridge vlan summary all")
         return [
             {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}

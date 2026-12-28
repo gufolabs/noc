@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -19,7 +20,7 @@ class Script(BaseGetVersion[HarmonicProStream1000Profile]):
 
     rx_version = re.compile(r" SwVersion=\"(?P<ver>.*?)\"", re.DOTALL | re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         version = ""
         data = self.scripts.get_config()
         match = self.rx_version.search(data)

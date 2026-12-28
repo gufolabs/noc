@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -21,7 +22,7 @@ class Script(BaseGetFQDN[QtechQSW2800Profile]):
 
     rx_hostname = re.compile(r"^hostname (?P<hostname>\S+)$", re.MULTILINE)
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         # Getting pattern prompt
         v = self.get_cli_stream()
         pattern = smart_text(v.patterns["prompt"].pattern)

@@ -71,7 +71,7 @@ class Script(BaseGetLLDPNeighbors[VyOSVyOSProfile]):
     )
     rx_line = re.compile(r"^(?P<tlv>\S+)\_\d+\=\'(?P<value>\S*)\'", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         neighbors: list[dict[str, Any]] = []
 
         v = self.cli("show lldp neighbors detail")

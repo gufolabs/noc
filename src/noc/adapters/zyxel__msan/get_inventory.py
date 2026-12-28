@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -128,7 +129,7 @@ class Script(BaseGetInventory[ZyxelMSANProfile]):
 
         return r
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         r = []
         slots = self.profile.get_slots_n(self)
         version = self.scripts.get_version()

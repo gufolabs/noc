@@ -67,7 +67,7 @@ class Script(BaseGetInterfaces[PlanetWGSDProfile]):
         r"(?P<vlan>\S+)\s+(?P<vdesc>\S+)\s+(?P<vtype>Tagged|Untagged)\s+", re.MULTILINE
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         d = {}
 
         if self.has_snmp():

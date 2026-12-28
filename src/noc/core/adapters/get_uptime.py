@@ -28,4 +28,8 @@ class BaseGetUptime[Q: BaseProfile = BaseProfile](BaseScript[None | float, Q]):
     def execute(self, **kwargs: Any) -> float | None:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> float | None:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetUptime

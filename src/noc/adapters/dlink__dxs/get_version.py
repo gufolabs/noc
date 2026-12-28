@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import get_platform
@@ -47,7 +48,7 @@ class Script(BaseGetVersion[DLinkDxSProfile]):
     rx_platform = re.compile(r"^(?:D-Link )?(?P<platform>\S+)(\s+(?P<version>\d+\.\d+.B\d+))?")
     rx_motd = re.compile(r"(?P<platform>DES-\d+\S+) Fast Ethernet Switch")
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         """
         AGENT-MIB and AGENT-GENERAL-MIB - D-Link private MIBs
         """
@@ -119,7 +120,7 @@ class Script(BaseGetVersion[DLinkDxSProfile]):
             r["attributes"]["Firmware Type"] = fwt
         return r
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         s = self.scripts.get_switch()
         match = self.rx_ver.search(s)
         if match and match.group("platform"):

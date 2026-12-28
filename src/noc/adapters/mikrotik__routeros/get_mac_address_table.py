@@ -8,6 +8,9 @@
 # NOC Modules
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 
@@ -18,7 +21,9 @@ class Script(BaseGetMACAddressTable[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_mac_address_table"
     always_prefer = "S"
 
-    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "/interface ethernet switch host print detail without-paging where dynamic"
         out = []
         if mac is not None:

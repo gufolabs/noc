@@ -41,7 +41,7 @@ class Script(BaseGetInterfaces[InfiNetWANFlexXProfile]):
         "sv": "SVI",
     }
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         # collect interfaces basic information
         ifaces: list[dict[str, Any]] = []
         cmd = self.cli("ifconfig -a")

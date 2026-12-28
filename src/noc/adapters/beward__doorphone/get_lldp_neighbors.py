@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.snmp.render import render_mac
@@ -27,7 +30,7 @@ class Script(BaseGetLLDPNeighbors[BewardDoorphoneProfile]):
         value = self.snmp.get(timetick_oid)
         return value or None
 
-    def execute_snmp(self) -> list[GetLLDPNeighbors]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         result = {"local_interface": "eth0", "local_interface_id": 1}
 
         index = self.check_timeticks()

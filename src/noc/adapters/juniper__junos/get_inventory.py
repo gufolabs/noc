@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -229,7 +230,7 @@ class Script(BaseGetInventory[JuniperJUNOSProfile]):
 
         return res
 
-    def execute_cli(self) -> list[GetInventory]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         fpc_number = 0
         pic_number = 0
         has_show_pic = True
@@ -512,7 +513,7 @@ class Script(BaseGetInventory[JuniperJUNOSProfile]):
                 transceivers.append({"num_in_inv": place_in_inv, "obj": obj})
         return transceivers
 
-    def execute_snmp(self) -> list[GetInventory]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInventory]:
         self.chassis_no = None
         self.virtual_chassis = None
         objects = []

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -22,7 +23,7 @@ class Script(BaseGetChassisID[EltexDSLAMProfile]):
     rx_mac2 = re.compile(r"(?P<mac>\S{17}) \[(?P<interface>.{4})\]")
     rx_mac3 = re.compile(r"MAC address: (?P<mac>\S{17})")
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         try:
             cmd = self.cli("switch show mac table cpu", cached=True)
         except self.CLISyntaxError:

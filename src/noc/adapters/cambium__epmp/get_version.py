@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -38,7 +39,7 @@ class Script(BaseGetVersion[CambiumePMPProfile]):
             },
         }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         # Replace # with @ to prevent prompt matching
         r = {}
         v = self.cli("show dashboard", cached=True).strip()

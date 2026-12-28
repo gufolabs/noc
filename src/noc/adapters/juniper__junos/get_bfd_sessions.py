@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_bfd_sessions import BaseGetBFDSessions, GetBFDSessions
@@ -33,7 +34,7 @@ class Script(BaseGetBFDSessions[JuniperJUNOSProfile]):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self) -> list[GetBFDSessions]:
+    def execute(self, **kwargs: Any) -> list[GetBFDSessions]:
         r = []
         s = self.cli("show bfd session extensive")
         for bs in find_indented(s):

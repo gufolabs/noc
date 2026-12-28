@@ -52,7 +52,7 @@ class Script(BaseGetInterfaces[CiscoIOSXRProfile]):
 
     rx_ifindex = re.compile(r"^ifName : (?P<name>\S+)\s+ifIndex : (?P<ifindex>\d+)")
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         ifaces: dict[str, Any] = {}
         ifindex = self.get_ifindex_map()
         current = None

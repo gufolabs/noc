@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -23,7 +24,7 @@ class Script(BaseGetChassisID[EdgeCoreESProfile]):
     )
     rx_mac = re.compile(r"MAC Address[^:]*?:\s*(?P<id>\S+)", re.IGNORECASE | re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         if self.is_platform_4626:
             v = self.cli("show mac-address-table static")
             match = self.ensure_search(self.rx_mac_4626, v)

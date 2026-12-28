@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fdp_neighbors import BaseGetFDPNeighbors, GetFDPNeighbors
@@ -23,7 +24,7 @@ class Script(BaseGetFDPNeighbors[HPProCurve9xxxProfile]):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self) -> GetFDPNeighbors:
+    def execute(self, **kwargs: Any) -> GetFDPNeighbors:
         device_id = self.scripts.get_fqdn()
         # Get neighbors
         neighbors = [

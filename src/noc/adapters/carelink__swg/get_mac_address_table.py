@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
 from noc.core.text import parse_table
@@ -15,7 +18,9 @@ from .profile import CarelinkSWGProfile
 class Script(BaseGetMACAddressTable[CarelinkSWGProfile]):
     name = "Carelink.SWG.get_mac_address_table"
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         r = []
         c = self.cli("show mac-address-table")
         for i in parse_table(c, max_width=80):

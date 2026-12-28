@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -47,7 +48,7 @@ class Script(BaseGetInventory[CiscoSANOSProfile]):
             return None, None, None
         return None, None, None
 
-    def execute(self) -> list[GetInventory]:
+    def execute(self, **kwargs: Any) -> list[GetInventory]:
         objects = []
         try:
             v = self.cli("show inventory")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -24,7 +25,7 @@ class Script(BaseGetInterfaces[DLinkDES21xxProfile]):
     )
     rx_mv = re.compile(r"MANAGEMENT VLAN:\s+(?P<mv>\d+)", re.IGNORECASE)
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         sw = self.scripts.get_switchport()
         ports = self.scripts.get_interface_status()
         mv = self.rx_mv.search(self.cli("show vlan", cached=True))

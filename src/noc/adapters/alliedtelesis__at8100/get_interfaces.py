@@ -33,7 +33,7 @@ class Script(BaseGetInterfaces[AlliedTelesisAT8100Profile]):
         r"^(?P<ifname>vlan\d+)\s+(?P<ip>\S+)\s+admin (?P<admin_status>up|down).+\n", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         v = self.cli("show interface")
         ifaces: list[dict[str, Any]] = []
         for match in self.rx_interface.finditer(v):

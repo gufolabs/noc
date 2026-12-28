@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -21,7 +22,9 @@ class Script(BaseGetMACAddressTable[IBMNOSProfile]):
         r"^\s+(?P<mac>\S+)\s+(?P<vlan_id>\d+)\s+(?P<port>\S+)\s+(?P<state>\S+)\s*$", re.MULTILINE
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "show mac-address-table"
         if mac is not None:
             cmd += f" address {self.profile.convert_mac(mac)}"

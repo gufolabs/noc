@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,7 +24,7 @@ class Script(BaseGetARP[NAGSNReNOSProfile]):
         r"^(?P<ip>\d+\S+)\s+(?P<mac>\S+)\s+\d+\s+(?P<interface>\S+\d+)", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetARPItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         if self.is_foxgate_cli:
             v = self.cli("show arp all")
             r = [match.groupdict() for match in self.rx_arp2.finditer(v)]

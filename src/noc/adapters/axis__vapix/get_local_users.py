@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
 
@@ -23,7 +26,7 @@ class Script(BaseGetLocalUsers[AxisVAPIXProfile]):
                 self.userlist.append(user)
                 self.r.append({"username": user, "class": userclass})
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         self.r = []
         self.userlist = []
 

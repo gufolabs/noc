@@ -21,7 +21,7 @@ class Script(BaseGetLicense[DLinkDxSProfile]):
     cache = True
     rx_lic = re.compile(r"Device Default License : (?P<license>\S+)", re.MULTILINE)
 
-    def execute_cli(self) -> dict[str, Any]:
+    def execute_cli(self, **kwargs: Any) -> dict[str, Any]:
         try:
             c = self.cli("show dlms license")
         except self.CLISyntaxError as e:

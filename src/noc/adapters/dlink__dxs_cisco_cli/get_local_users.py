@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -22,7 +23,7 @@ class Script(BaseGetLocalUsers[DLinkDxSCiscoCLIProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         r = []
         for match in self.rx_line.finditer(self.cli("show run | i username")):
             privilege = match.group("privilege")

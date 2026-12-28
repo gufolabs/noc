@@ -9,6 +9,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -24,7 +25,7 @@ class Script(BaseGetVersion[AlliedTelesisAT8500Profile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         if self.has_snmp():
             with suppress(TimeoutError):
                 pl = self.snmp.get("1.3.6.1.4.1.207.8.17.1.3.1.6.1")

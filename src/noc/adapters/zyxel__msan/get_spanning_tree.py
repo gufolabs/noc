@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -114,7 +115,7 @@ class Script(BaseGetSpanningTree[ZyxelMSANProfile]):
         i["vlans"] = vlans
         return i
 
-    def execute(self) -> GetSpanningTree:
+    def execute(self, **kwargs: Any) -> GetSpanningTree:
         try:
             v = self.cli("switch mstp show", cached=True)
             mode = "mstp"

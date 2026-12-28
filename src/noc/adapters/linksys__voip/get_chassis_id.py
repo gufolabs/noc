@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -21,7 +22,7 @@ class Script(BaseGetChassisID[LinksysVoIPProfile]):
 
     rx_mac = re.compile(r"^MAC Address:(?P<mac>\S+)Client Certificate:", re.MULTILINE)
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         mac = self.http.get("/")
         mac = strip_html_tags(mac)
         mac = self.ensure_search(self.rx_mac, mac)

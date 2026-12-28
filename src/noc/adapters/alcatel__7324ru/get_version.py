@@ -8,6 +8,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -25,7 +26,7 @@ class Script(BaseGetVersion[Alcatel7324RUProfile]):
     rx_hw_ver = re.compile(r"Hardware version: (?P<hw_version>\S+)")
     rx_serial = re.compile(r"Serial number: (?P<serial>\S+)")
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("sys info show", cached=True)
         match_sys = self.ensure_search(self.rx_sys, v)
         match_ver = self.ensure_search(self.rx_ver, v)

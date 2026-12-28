@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -68,7 +69,7 @@ class Script(BaseGetInterfaces[QtechQSWProfile]):
     def get_bgpint(self):
         return []
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         # TODO
         # Get portchannes
         portchannel_members = {}  # member -> (portchannel, type)

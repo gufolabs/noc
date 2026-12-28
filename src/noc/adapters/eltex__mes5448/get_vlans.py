@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -18,7 +19,7 @@ from .profile import EltexMES5448Profile
 class Script(BaseGetVlans[EltexMES5448Profile]):
     name = "Eltex.MES5448.get_vlans"
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         # Try snmp first
         if self.has_snmp():

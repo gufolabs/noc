@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,7 +24,7 @@ class Script(BaseGetARP[ZhoneBitstormProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None) -> list[GetARPItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetARPItem]:
         r = []
         with suppress(self.CLISyntaxError):
             v = self.cli("show management arp")

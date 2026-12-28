@@ -57,7 +57,7 @@ class Script(BaseGetSpanningTree[AngtelTopazProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> GetSpanningTree:
+    def execute_cli(self, **kwargs: Any) -> GetSpanningTree:
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:

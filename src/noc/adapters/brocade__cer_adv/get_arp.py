@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -20,7 +21,7 @@ class Script(BaseGetARP[BrocadeCERADVProfile]):
         "^\\d+\\s+(?P<ip>\\S+)\\s+(?P<mac>\\S+)\\s+(?P<type>\\S+)\\s+\\d+\\s+(?P<interface>\\S+)"
     )
 
-    def execute(self, vrf=None) -> list[GetARPItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         if vrf:
             s = self.cli(f"show arp vrf {vrf}")
         else:

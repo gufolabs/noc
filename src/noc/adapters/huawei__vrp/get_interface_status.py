@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -40,7 +41,7 @@ class Script(BaseGetInterfaceStatus[HuaweiVRPProfile]):
             r.append({"interface": iface, "status": int(s) == 1})
         return r
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Fallback to CLI
         r = []
         #

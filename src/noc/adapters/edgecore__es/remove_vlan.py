@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.remove_vlan import BaseRemoveVlan
 
@@ -14,7 +17,7 @@ from .profile import EdgeCoreESProfile
 class Script(BaseRemoveVlan[EdgeCoreESProfile]):
     name = "EdgeCore.ES.remove_vlan"
 
-    def execute(self, vlan_id, tagged_ports) -> bool:
+    def execute(self, vlan_id, tagged_ports=None, **kwargs: Any) -> bool:
         if not self.scripts.has_vlan(vlan_id=vlan_id):
             return False
         with self.configure():

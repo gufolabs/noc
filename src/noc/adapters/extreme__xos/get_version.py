@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -22,7 +23,7 @@ class Script(BaseGetVersion[ExtremeXOSProfile]):
     rx_version = re.compile(r"^(?:EXOS )?[Vv]ersion:\s+(?P<version>\S+)", re.MULTILINE)
     rx_active_slot = re.compile(r"^\*\S+\s[\d-]+\s(?P<slot_num>[\d-])", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         try:
             v = self.cli("debug hal show version")
         except self.CLISyntaxError:

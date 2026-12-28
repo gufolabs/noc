@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -31,7 +32,7 @@ class Script(BaseGetLACPNeighbors[IskratelESCOMProfile]):
         r"\s*(?P<partner_port>\d+)\s*\d+\s*([aldpseg]+)\s*(?P<partner>\d+-\S+)"
     )
 
-    def execute_cli(self) -> list[GetLACPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLACPNeighbors]:
         """
 
         # Exmple output:

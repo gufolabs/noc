@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -23,7 +24,7 @@ class Script(BaseGetChassisID[HuaweiVRPProfile]):
         r"(CIST Bridge|Bridge ID)\s+:\d+\s*\.(?P<id>\S+)", re.IGNORECASE | re.MULTILINE
     )
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.cli("display stp", cached=True)
         match = self.rx_mac.search(v)
         if match:

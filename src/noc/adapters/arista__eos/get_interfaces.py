@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -31,7 +32,7 @@ class Script(BaseGetInterfaces[AristaEOSProfile]):
     rx_member = re.compile(r"^\s+Member of (?P<agg>\S+)")
     rx_ip = re.compile(r"^\s+Internet address is (?P<ip>\S+)")
 
-    def execute(self, interface=None) -> list[GetInterfaces]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         # Prepare switchports
         sw = {}  # Name -> untagged, tagged

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
 
@@ -14,7 +17,7 @@ from .profile import AlliedTelesisAT8000Profile
 class Script(BaseGetVlans[AlliedTelesisAT8000Profile]):
     name = "AlliedTelesis.AT8000.get_vlans"
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         v = self.cli("show vlan", cached=True)
         r.extend(

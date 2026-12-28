@@ -140,7 +140,7 @@ class Script(BaseGetInterfaces[EltexMESProfile]):
                 name_ifindex[sname] = {"sifindex": ifindex[1], "smac": smac}
         return name_ifindex
 
-    def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs) -> list[GetInterfaces] | None:
         # Stack numbers for filter
         self._chassis_filter = None
         if self.is_3124:
@@ -153,6 +153,8 @@ class Script(BaseGetInterfaces[EltexMESProfile]):
         self.vlan_filter = self.get_ip_ifindex()
         self.logger.info("Use Vlan filter: %s", self.vlan_filter)
         interfaces = super().execute_snmp()
+        if interfaces is None:
+            return interfaces
         d = self.get_stack_ifindex()
         for name in d:
             sub = {
@@ -173,16 +175,16 @@ class Script(BaseGetInterfaces[EltexMESProfile]):
                 "mac": d[name]["smac"],
                 "subinterfaces": [sub],
             }
-            interfaces[0]["interfaces"].append(iface)
+            interfaces[0]["interfaces"].append(iface)  # ty: ignore[invalid-argument-type]
         return interfaces
 
-    def execute(self, **kwargs) -> list[GetInterfaces]:
+    def execute(self, **kwargs) -> list[GetInterfaces] | None:
         if self.is_3124:
             # Model 3124/3124F high CPU utilization if use CLI
             self.always_prefer = "S"
         return super().execute()
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         d = {}
         if self.has_snmp():
             with suppress(TimeoutError):

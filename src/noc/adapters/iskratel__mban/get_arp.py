@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,5 +24,5 @@ class Script(BaseGetARP[IskratelMBANProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         return [match.groupdict() for match in self.rx_line.finditer(self.cli("show arp"))]

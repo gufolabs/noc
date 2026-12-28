@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
 from noc.core.mib import mib
@@ -16,7 +19,7 @@ class Script(BaseGetInterfaceStatusEx[RotekBTProfile]):
     name = "Rotek.BT.get_interface_status_ex"
     requires = []
 
-    def execute_snmp(self, interfaces=None) -> list[GetInterfaceStatusEx]:
+    def execute_snmp(self, interfaces=None, **kwargs: Any) -> list[GetInterfaceStatusEx]:
         result = []
         try:
             ifindex = self.snmp.get("1.3.6.1.2.1.2.2.1.1.1")

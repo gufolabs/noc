@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -29,7 +30,7 @@ class Script(BaseGetPortchannel[DLinkDGS3100Profile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         try:
             c = self.cli("show link_aggregation")
         except self.CLISyntaxError as e:

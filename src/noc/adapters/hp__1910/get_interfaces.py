@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -62,7 +63,7 @@ class Script(BaseGetInterfaces[HP1910Profile]):
     def get_bgpint(self):
         return []
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get portchannels
         portchannel_members = {}
         for pc in self.scripts.get_portchannel():

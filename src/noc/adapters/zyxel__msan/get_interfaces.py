@@ -91,7 +91,7 @@ class Script(BaseGetInterfaces[ZyxelMSANProfile]):
             return []
         return [match.group("port") for match in self.rx_stp.finditer(v)]
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         slots = self.profile.get_slots_n(self)
         interfaces: list[dict[str, Any]] = []
         iface_mac = []

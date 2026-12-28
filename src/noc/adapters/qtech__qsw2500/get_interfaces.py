@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -43,7 +44,7 @@ class Script(BaseGetInterfaces[QtechQSW2500Profile]):
         r"^\s*(?P<iface>\d+)\s+(?P<ip>\d\S+)\s+(?P<mask>\d\S+)\s+(?P<vlan_id>\d+)", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interface port")
         for match in self.rx_port.finditer(v):

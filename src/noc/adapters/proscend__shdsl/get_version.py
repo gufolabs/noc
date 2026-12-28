@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[ProscendSHDSLProfile]):
     rx_hver = re.compile(r"^\s*Software Version\s+:(?P<hversion>\S+)\n", re.MULTILINE)
     rx_serial = re.compile(r"^\s*Serial No\s+:(?P<serial>\S+)\n", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         ver = self.cli("show system", cached=True)
         match = self.ensure_search(self.rx_platform, ver)
         vmatch = self.ensure_search(self.rx_ver, ver)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_rep_topology import BaseGetREPTopology, GetREPTopology
@@ -28,7 +29,7 @@ class Script(BaseGetREPTopology[CiscoIOSProfile]):
 
     s_map = {"open": "OPEN", "alternate": "ALT", "failed": "FAIL"}
 
-    def execute(self) -> list[GetREPTopology]:
+    def execute(self, **kwargs: Any) -> list[GetREPTopology]:
         try:
             s = self.cli("show rep topology detail")
         except self.CLISyntaxError as e:

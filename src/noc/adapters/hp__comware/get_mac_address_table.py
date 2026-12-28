@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -23,7 +24,9 @@ class Script(BaseGetMACAddressTable[HPComwareProfile]):
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute_cli(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "display mac-address"
         if mac is not None:
             cmd += f" {self.profile.convert_mac(mac)}"

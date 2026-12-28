@@ -20,7 +20,7 @@ class Script(BaseGetPortchannel[EltexMES5448Profile]):
 
     TYPES = {"Dyn.": "L", "Stat": "S"}
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
         interface: dict[str, Any] = {}
         for i in parse_table(self.cli("show port-channel all")):

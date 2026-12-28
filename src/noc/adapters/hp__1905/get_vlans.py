@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -17,7 +18,7 @@ from .profile import HP1905Profile
 class Script(BaseGetVlans[HP1905Profile]):
     name = "HP.1905.get_vlans"
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         # Try snmp first
         if self.has_snmp():

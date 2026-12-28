@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -19,7 +20,7 @@ class Script(BaseGetVlans[ExtremeSummit200Profile]):
 
     rx_vlan = re.compile(r"^(?P<name>\S+)\s+(?P<vlan_id>\d{1,4})\s", re.MULTILINE)
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         v = self.cli("show vlan", cached=True)
         r.extend(match.groupdict() for match in self.rx_vlan.finditer(v))

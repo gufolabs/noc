@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -26,7 +27,7 @@ class Script(BaseGetVersion[MeinbergLANTIMEProfile]):
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         version = None
         codename = ""
         distr = ""

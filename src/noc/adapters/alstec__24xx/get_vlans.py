@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -25,7 +26,7 @@ class Script(BaseGetVlans[Alstec24xxProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         match = self.ensure_search(self.rx_vlan, self.scripts.get_config())
         r.extend({"vlan_id": vlan_id} for vlan_id in self.expand_rangelist(match.group("vlans")))

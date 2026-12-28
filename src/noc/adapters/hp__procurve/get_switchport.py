@@ -52,7 +52,7 @@ class Script(BaseGetSwitchport[HPProCurveProfile]):
                     tag[i].append(j)
         return untag, tag
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         port = self.cli("walkMIB dot1dBaseNumPorts").split("=")[1]
         portsnum = int(self.rx_portsnum.sub("", port))
         untagged, tagged = self.getVlanPort()

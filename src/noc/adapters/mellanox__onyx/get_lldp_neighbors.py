@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -46,7 +47,7 @@ class Script(BaseGetLLDPNeighbors[MellanoxOnyxProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         c = self.cli("show lldp interfaces ethernet remote")
         for match in self.rx_lldp.finditer(c):

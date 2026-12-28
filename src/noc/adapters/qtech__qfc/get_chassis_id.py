@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
 
@@ -15,7 +18,7 @@ class Script(BaseGetChassisID[QtechQFCProfile]):
     name = "Qtech.QFC.get_chassis_id"
     cache = True
 
-    def execute_snmp(self):
+    def execute_snmp(self, **kwargs: Any):
         if self.is_lite:
             base = self.snmp.get("1.3.6.1.4.1.27514.103.0.4.0")
         else:

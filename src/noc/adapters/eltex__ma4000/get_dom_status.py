@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
 from noc.core.text import parse_table
@@ -15,7 +18,7 @@ from .profile import EltexMA4000Profile
 class Script(BaseGetDOMStatus[EltexMA4000Profile]):
     name = "Eltex.MA4000.get_dom_status"
 
-    def execute(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         r = []
         if interface is None:
             interface = "all"

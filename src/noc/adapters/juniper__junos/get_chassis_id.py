@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -32,7 +33,7 @@ class Script(BaseGetChassisID[JuniperJUNOSProfile]):
     )
     rx_lldp = re.compile(r"^\s+Chassis ID\s+:\s+(?P<mac>\S+)\s*\n", re.MULTILINE)
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.cli("show chassis mac-addresses")
         macs = []
         for _, mac, count in self.rx_range.findall(v):

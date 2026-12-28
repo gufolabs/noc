@@ -58,7 +58,7 @@ class Script(BaseGetInterfaces[DLinkDASProfile]):
         "ATM": "unknown",
     }
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         v = self.cli("get interface stats")
         for match in self.rx_stats.finditer(v):

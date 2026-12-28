@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -28,7 +29,7 @@ class Script(BaseGetLLDPNeighbors[CiscoSMBProfile]):
     rx_system_name = re.compile(r"^System Name:(?P<system_name>.*)\n", re.MULTILINE)
     rx_port_descr = re.compile(r"^Port description:(?P<port_descr>.*)\n", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         try:
             v = self.cli("show lldp neighbors")

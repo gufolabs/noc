@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
 from noc.core.text import parse_table
@@ -18,7 +21,7 @@ class Script(BaseGetPortchannel[IskratelESCOMProfile]):
     name = "Iskratel.ESCOM.get_portchannel"
     cache = True
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         if not self.is_escom_l:
             self.logger.info("ESCOM L only supported Aggregator Group")
             return []

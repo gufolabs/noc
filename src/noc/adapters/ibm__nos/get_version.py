@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -27,7 +28,7 @@ class Script(BaseGetVersion[IBMNOSProfile]):
 
     rx_pla = re.compile(r"^IBM\s.*(?P<platform>(EN|CN|SI|G)\d{4}\w?)\s+", re.MULTILINE)
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion | None:
         with suppress(TimeoutError):
             p = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)  # sysDescr.0
             match = self.ensure_search(self.rx_pla, p)
@@ -47,7 +48,7 @@ class Script(BaseGetVersion[IBMNOSProfile]):
                 "attributes": {"Serial Number": serial},
             }
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version | exclude Temp", cached=True)
         match1 = self.ensure_search(self.rx_pla, v)
         match2 = self.ensure_search(self.rx_ver, v)

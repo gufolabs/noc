@@ -46,7 +46,15 @@ class BaseGetPortchannel[Q: BaseProfile = BaseProfile](BaseScript[list[GetPortch
     and aggregation type.
     """
 
-    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem] | None:
         return super().execute(**kwargs)
+
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem] | None:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> list[GetPortchannelItem] | None:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
 
     interface = IGetPortchannel

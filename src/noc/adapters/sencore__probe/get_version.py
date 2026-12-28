@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -22,7 +23,7 @@ class Script(BaseGetVersion[SencoreProbeProfile]):
     )
     rx_platform = re.compile(r"<product>(?P<data>.*?)</product>", re.MULTILINE | re.DOTALL)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         platform = "Probe"
         version = "---"
 

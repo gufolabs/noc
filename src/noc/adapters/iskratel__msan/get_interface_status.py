@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -27,7 +28,7 @@ class Script(BaseGetInterfaceStatus[IskratelMSANProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         for match in self.rx_port.finditer(self.cli("show port all")):
             if (interface is not None) and (interface == match.group("port")):

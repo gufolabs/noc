@@ -101,7 +101,7 @@ class Script(BaseGetLLDPNeighbors[JuniperJUNOSProfile]):
             r[v[0]] = {"local_interface": iface_name, "local_interface_subtype": v[2]}
         return r
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         if self.is_has_lldp:
             return self.execute_switch()
         raise self.NotSupportedError

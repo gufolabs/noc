@@ -39,7 +39,7 @@ class Script(BaseGetInterfaces[EltexMES24xxProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         v = self.cli("show interfaces")
         for match in self.rx_iface.finditer(v):
@@ -102,7 +102,7 @@ class Script(BaseGetInterfaces[EltexMES24xxProfile]):
                     break
         return [{"interfaces": interfaces}]
 
-    def execute(self, **kwargs) -> list[GetInterfaces]:
+    def execute(self, **kwargs) -> list[GetInterfaces] | None:
         if self.is_mes14_24:
             # Model 14XX/24XX
             self.always_prefer = "S"

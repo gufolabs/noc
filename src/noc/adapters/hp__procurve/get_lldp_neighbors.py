@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -53,7 +54,7 @@ class Script(BaseGetLLDPNeighbors[HPProCurveProfile]):
     rx_port_descr = re.compile(r"^\s*PortDescr\s*:\s*(?P<port_descr>.+)\s*\n", re.MULTILINE)
     rx_cap = re.compile(r"^\s*System Capabilities Enabled\s*:(.*?)$", re.MULTILINE)
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         # HP.ProCurve advertises local(7) port sub-type, so local_interface_id parameter required
         # Collect data

@@ -22,7 +22,7 @@ class Script(BaseGetPortchannel[HPComwareProfile]):
         r"^(?P<interface>\S+):\s*\n^Aggregation Interface: (?P<agg_interface>\S+)", re.MULTILINE
     )
 
-    def execute(self) -> list[GetPortchannelItem]:
+    def execute(self, **kwargs: Any) -> list[GetPortchannelItem]:
         try:
             v = self.cli("display link-aggregation member-port")
         except self.CLISyntaxError:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -27,7 +28,7 @@ class Script(BaseGetVersion[CiscoASAProfile]):
         r".+System image file is \".+?:/(?P<image>.+?)\"", re.MULTILINE | re.DOTALL
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         if self.capabilities.get("Cisco | ASA | Security | Context | Mode"):
             if self.capabilities["Cisco | ASA | Security | Context | Mode"] == "multiple":
                 self.cli("changeto system")

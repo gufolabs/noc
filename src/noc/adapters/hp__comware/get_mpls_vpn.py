@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -20,7 +21,7 @@ class Script(BaseGetMPLSVPN[HPComwareProfile]):
     rx_line = re.compile(r"^\s+(?P<vrf>\S+)\s+(?P<rd>\S+:\S+|<not set>)\s+", re.MULTILINE)
     rx_if = re.compile(r"^\s+Interfaces : (?P<ifaces>.+)", re.MULTILINE | re.DOTALL)
 
-    def execute_cli(self) -> list[GetMPLSVPNItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetMPLSVPNItem]:
         vpns = []
         try:
             v = self.cli("display ip vpn-instance")

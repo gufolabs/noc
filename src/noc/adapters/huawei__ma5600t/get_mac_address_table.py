@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -27,7 +28,9 @@ class Script(BaseGetMACAddressTable[HuaweiMA5600TProfile]):
         re.MULTILINE,
     )
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         r = []
         if not self.has_cli_display_mac:
             self.logger.warning("display mac-address is not supported")

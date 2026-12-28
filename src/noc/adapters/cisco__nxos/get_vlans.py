@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -19,7 +20,7 @@ rx_vlan_line = re.compile(r"^(?P<vlan_id>\d{1,4})\s+(?P<name>\S+)\s+active")
 class Script(BaseGetVlans[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_vlans"
 
-    def execute(self) -> list[GetVlansItem]:
+    def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("show vlan brief | no-more")
         r = []
         for l in vlans.split("\n"):

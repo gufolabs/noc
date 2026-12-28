@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_ntp_status import BaseGetNTPStatus, GetNTPStatus
@@ -22,7 +23,7 @@ class Script(BaseGetNTPStatus[JuniperJUNOSProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetNTPStatus]:
+    def execute_cli(self, **kwargs: Any) -> list[GetNTPStatus]:
         r = []
         for match in self.rx_line.finditer(self.cli("show ntp associations")):
             assoc_status = match.group("status")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -18,7 +19,7 @@ class Script(BaseGetLocalUsers[AlliedTelesisAT8000SProfile]):
     name = "AlliedTelesis.AT8000S.get_local_users"
     rx_line = re.compile(r"^(?P<username>\S+)\s+(?P<privilege>1|15)$")
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         data = self.cli("show users accounts")
         r = []
         for l in data.split("\n"):

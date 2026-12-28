@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -30,7 +31,7 @@ class Script(BaseGetVersion[AlliedTelesisAT8000Profile]):
         r"^\s*Bootloader Version\s*\.+ \S+ v(?P<bootprom>\S+)\s*\n", re.MULTILINE
     )
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show system")
         match = self.ensure_search(self.rx_platform, v)
         return {

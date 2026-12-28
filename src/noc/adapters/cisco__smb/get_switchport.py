@@ -8,6 +8,7 @@
 # Python modules
 import re
 from time import sleep
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -60,7 +61,7 @@ class Script(BaseGetSwitchport[CiscoSMBProfile]):
             )
         return r
 
-    def execute_cli(self) -> list[GetSwitchportItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetSwitchportItem]:
         # Get portchannel members
         portchannels = {}  # portchannel name -> [members]
         for p in self.scripts.get_portchannel():

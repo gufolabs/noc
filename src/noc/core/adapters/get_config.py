@@ -56,4 +56,8 @@ class BaseGetConfig[Q: BaseProfile = BaseProfile](BaseScript[list[GetConfigItem]
     def execute(self, *, policy: str | None = None, **kwargs: Any) -> list[GetConfigItem] | str:
         return super().execute(policy=policy, **kwargs)
 
+    def execute_cli(self, *, policy: str | None = None, **kwargs: Any) -> list[GetConfigItem] | str:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetConfig

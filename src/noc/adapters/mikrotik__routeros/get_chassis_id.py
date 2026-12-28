@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
 
@@ -15,7 +18,7 @@ class Script(BaseGetChassisID[MikroTikRouterOSProfile]):
     name = "MikroTik.RouterOS.get_chassis_id"
     cache = True
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         macs = []
         macs += [
             d["mac-address"]

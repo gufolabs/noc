@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import (
@@ -34,7 +35,9 @@ class Script(BaseGetMACAddressTable[OpticinOSProfile]):
         "cpu": "S",
     }
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cmd = "sh port mac-learning"
         if interface is not None:
             cmd += f" {int(interface.replace('Port', ''))}"

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[ExtremeISWProfile]):
     rx_image = re.compile(r"Image\s+:\s+(?P<image>\S+)\s\(primary\)", re.MULTILINE)
     rx_active_slot = re.compile(r"^\*\S+\s[\d-]+\s(?P<slot_num>[\d-])", re.MULTILINE)
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version", cached=True)
         platform = self.ensure_search(self.rx_platform, v).group("platform")
         version = self.ensure_search(self.rx_version, v).group("version")

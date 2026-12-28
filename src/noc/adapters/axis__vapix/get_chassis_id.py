@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
 
@@ -15,7 +18,7 @@ class Script(BaseGetChassisID[AxisVAPIXProfile]):
     name = "Axis.VAPIX.get_chassis_id"
     cache = True
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         macs = []
         c = self.profile.get_dict(self)
         for i in range(4):  # for future models

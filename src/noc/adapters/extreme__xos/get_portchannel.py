@@ -8,6 +8,7 @@
 # Python module
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -29,7 +30,7 @@ class Script(BaseGetPortchannel[ExtremeXOSProfile]):
     )
     rx_sh_member = re.compile(r"^\s+Members:\s+(?P<members>\S+).+", re.IGNORECASE | re.DOTALL)
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         try:
             t = self.cli("show sharing")
         except self.CLISyntaxError as e:

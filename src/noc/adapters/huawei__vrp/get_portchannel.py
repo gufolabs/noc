@@ -26,7 +26,7 @@ class Script(BaseGetPortchannel[HuaweiVRPProfile]):
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute_cli(self) -> list[GetPortchannelItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         """
         try:
             trunk = self.cli("display link-aggregation summary", cached=True)

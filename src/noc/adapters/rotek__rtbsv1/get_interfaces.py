@@ -34,7 +34,7 @@ class Script(BaseGetInterfaces[RotekRTBSv1Profile]):
     rx_status = re.compile(r"^(?P<status>UP|DOWN\S+)", re.MULTILINE)
     re_ath = re.compile(r"(?P<ath>ath\d)", re.MULTILINE)
 
-    def execute_snmp(self) -> list[GetInterfaces]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: dict[str, Any] = {}
         ss = {}
         ent_oid = self.profile.get_ent_oid(self)
@@ -135,7 +135,7 @@ class Script(BaseGetInterfaces[RotekRTBSv1Profile]):
                             interfaces[vname]["subinterfaces"][0]["mac"] = MAC(mac)
         return [{"interfaces": list(interfaces.values())}]
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         ssid = {}
         c = self.cli("show interface list")

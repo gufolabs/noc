@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
 
@@ -14,7 +17,7 @@ from .profile import CiscoNXOSProfile
 class Script(BaseGetLocalUsers[CiscoNXOSProfile]):
     name = "Cisco.NXOS.get_local_users"
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         data = self.cli("show user-account | no-more")
         r = []
         cu = {}

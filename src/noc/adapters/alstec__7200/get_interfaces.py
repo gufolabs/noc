@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -61,7 +62,7 @@ class Script(BaseGetInterfaces[Alstec7200Profile]):
         re.MULTILINE | re.IGNORECASE,
     )
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         c = self.scripts.get_config()
         interfaces = []
         snmp_ifindex = 1  # Dirty hack. I can anot found another way

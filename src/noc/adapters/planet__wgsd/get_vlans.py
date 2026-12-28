@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -22,7 +23,7 @@ class Script(BaseGetVlans[PlanetWGSDProfile]):
         r"^\s*(?P<vlan_id>\d+)\s+(?P<name>.+?)\s+(\S+|)\s+\S+\s+\S+\s*$", re.MULTILINE
     )
 
-    def execute_snmp(self) -> list[GetVlansItem]:
+    def execute_snmp(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         for vlan, name in self.snmp.join_tables(
             mib["Q-BRIDGE-MIB::dot1qVlanFdbId"], mib["Q-BRIDGE-MIB::dot1qVlanStaticName"]
@@ -30,7 +31,7 @@ class Script(BaseGetVlans[PlanetWGSDProfile]):
             r.append({"vlan_id": vlan, "name": name})
         return r
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         for match in self.rx_vlan.finditer(self.cli("show vlan")):
             if match.group("name") != "-":

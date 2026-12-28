@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_snmp_get import BaseGetSNMPGet
 
@@ -15,7 +18,7 @@ class Script(BaseGetSNMPGet[GenericHostProfile]):
     name = "Generic.Host.get_snmp_get"
     requires = []
 
-    def execute(self, oid):
+    def execute(self, oid, **kwargs: Any):
         try:
             return self.snmp.get(oid)
         except TimeoutError:

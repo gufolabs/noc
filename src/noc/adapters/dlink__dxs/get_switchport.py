@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
 
@@ -14,7 +17,7 @@ from .profile import DLinkDxSProfile
 class Script(BaseGetSwitchport[DLinkDxSProfile]):
     name = "DLink.DxS.get_switchport"
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         ports = self.profile.get_ports(self)
         vlans = self.profile.get_vlans(self)
         interfaces = []

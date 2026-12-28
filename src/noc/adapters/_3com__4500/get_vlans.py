@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -20,7 +21,7 @@ class Script(BaseGetVlans[_3Com4500Profile]):
     rx_vlan = re.compile(r"^\s*VLAN ID: (?P<vlan>\d+)$")
     rx_name = re.compile(r"^\s*Description: (?P<name>.+)$")
 
-    def execute_cli(self) -> list[GetVlansItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
 
         vlans = self.cli("display vlan all")

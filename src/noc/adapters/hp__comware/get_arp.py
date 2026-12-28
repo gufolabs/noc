@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -22,5 +23,5 @@ class Script(BaseGetARP[HPComwareProfile]):
         re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
 
-    def execute(self) -> list[GetARPItem]:
+    def execute(self, **kwargs: Any) -> list[GetARPItem]:
         return self.cli("display arp", list_re=self.rx_arp_line)

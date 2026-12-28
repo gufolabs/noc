@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -21,7 +22,7 @@ class Script(BaseGetFQDN[HuaweiMA5300Profile]):
 
     rx_hostname = re.compile(r"hostname\s+(?P<hostname>\S+)", re.MULTILINE)
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         v = self.cli("show all-config | include hostname")
         match = self.ensure_search(self.rx_hostname, v)
         if match:

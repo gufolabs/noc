@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[EnterasysEOSProfile]):
 
     rx_platform = re.compile(r"^Enterasys Networks, Inc. (?P<platform>\S+) Rev (?P<version>\S+)$")
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
         match = self.ensure_search(self.rx_platform, v)
         r = {

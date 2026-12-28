@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -23,7 +24,7 @@ class Script(BaseGetVersion[VyattaVyattaProfile]):
     rx_ver = re.compile(r"^Version:\s+(?P<version>(?:VyOS )?\S+)", re.MULTILINE)
     rx_snmp_ver = re.compile(r"^Vyatta\s+(?P<version>(?:VyOS )?\S+)$")
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         version = None
         if self.has_snmp():
             with suppress(TimeoutError):

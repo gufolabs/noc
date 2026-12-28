@@ -9,6 +9,7 @@
 import datetime as dt
 import re
 import time
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dhcp_binding import BaseGetDHCPBinding, GetDHCPBindingItem
@@ -23,7 +24,7 @@ class Script(BaseGetDHCPBinding[EdgeCoreESProfile]):
         re.IGNORECASE,
     )
 
-    def execute(self) -> list[GetDHCPBindingItem]:
+    def execute(self, **kwargs: Any) -> list[GetDHCPBindingItem]:
         try:
             data = self.cli("show ip dhcp snooping binding")
         except self.CLISyntaxError as e:

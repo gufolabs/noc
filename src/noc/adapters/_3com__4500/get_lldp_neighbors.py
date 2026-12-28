@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -31,7 +32,7 @@ class Script(BaseGetLLDPNeighbors[_3Com4500Profile]):
         r"^\s+System\scapabilities\senabled\s+:\s+(?P<capabilities>\S+)$", re.DOTALL | re.MULTILINE
     )
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         # Fallback to CLI
         lldp = self.cli("display lldp neighbor-information")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -31,7 +32,7 @@ class Script(BaseGetDOMStatus[DLinkDxSProfile]):
             return port, obj, s[match.end() :]
         return None
 
-    def execute_cli(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute_cli(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         cmd = "show ddm ports status"
         if interface is not None:
             cmd = f"show ddm ports {interface} status"

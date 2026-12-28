@@ -61,4 +61,12 @@ class BaseGetCDPNeighbors[Q: BaseProfile = BaseProfile](BaseScript[GetCDPNeighbo
     def execute(self, **kwargs: Any) -> GetCDPNeighbors:
         return super().execute(**kwargs)
 
+    def execute_cli(self, **kwargs: Any) -> GetCDPNeighbors:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
+    def execute_snmp(self, **kwargs: Any) -> GetCDPNeighbors:
+        msg = "execute_snmp() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetCDPNeighbors

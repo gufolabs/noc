@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 
@@ -14,7 +17,7 @@ from .profile import f5BIGIPProfile
 class Script(BaseGetLLDPNeighbors[f5BIGIPProfile]):
     name = "f5.BIGIP.get_lldp_neighbors"
 
-    def execute(self) -> list[GetLLDPNeighbors]:
+    def execute(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
         v = self.cli("show /net lldp-neighbors")
         for h, data in self.parse_blocks(v):

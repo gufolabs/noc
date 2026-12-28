@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -21,7 +22,7 @@ class Script(BaseGetVersion[EltexMA4000Profile]):
     rx_version = re.compile(r"^\s+Firmware version: (?P<version>\d+\S+)", re.MULTILINE)
     rx_serial = re.compile(r"^\s+Serial number: (?P<serial>\S+)", re.MULTILINE)
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         ver = self.cli("show system information 1", cached=True)
         if "Unit 1 is unavaible" in ver or "Failed to get factory information for unit 1" in ver:
             ver = self.cli("show system information 2", cached=True)

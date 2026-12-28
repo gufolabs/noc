@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -22,7 +23,9 @@ class Script(BaseGetMACAddressTable[IskratelMBANProfile]):
         re.MULTILINE,
     )
 
-    def execute(self, interface=None, vlan=None, mac=None) -> list[GetMACAddressTableItem]:
+    def execute(
+        self, interface=None, vlan=None, mac=None, **kwargs: Any
+    ) -> list[GetMACAddressTableItem]:
         cpu_mac = self.scripts.get_chassis_id()[0]["first_chassis_mac"]
         cmd = "show bridge mactable"
         if interface is not None:

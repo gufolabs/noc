@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -33,7 +34,7 @@ class Script(BaseGetInterfaces[ProscendSHDSLProfile]):
     def get_interface_type(cls, name):
         return cls.INTERFACE_TYPES.get(name[:3].lower())
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces] | None:
         interfaces = []
         mac = []
         # Try SNMP first

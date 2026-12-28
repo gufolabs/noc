@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -25,7 +26,7 @@ class Script(BaseGetChassisID[CiscoNXOSProfile]):
         re.IGNORECASE | re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         try:
             v = self.cli("show sprom backplane | include MAC")
         except self.CLISyntaxError:

@@ -48,7 +48,7 @@ class Script(BaseGetInterfaces[HuaweiMA5300Profile]):
     rx_mtu = re.compile(r"^\s*The Maximum Transmit Unit is (?P<mtu>\d+)", re.MULTILINE)
     rx_mac = re.compile(r"Hardware address is (?P<mac>\S+)")
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         vlan_table = []
         for vlan_entry in self.cli("show vlan all").split("\n\n"):

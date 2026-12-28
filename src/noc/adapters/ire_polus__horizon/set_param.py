@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 import orjson
 
@@ -33,7 +36,7 @@ class Script(BaseScript):
     name = "IRE-Polus.Horizon.set_param"
     interface = ISetParam
 
-    def execute_cli(self, chassis, card, name, value):
+    def execute_cli(self, chassis=None, card=None, name=None, value=None, **kwargs: Any):
         req_data = {
             "crateId": chassis,
             "slotNumber": card,

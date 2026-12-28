@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -20,7 +21,7 @@ class Script(BaseGetInterfaceStatus[EltexLTEProfile]):
 
     rx_port = re.compile(r"^(?P<interface>\d+)\s+(?P<status>up|down)\s+", re.MULTILINE)
 
-    def execute(self, interface=None) -> list[GetInterfaceStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
         with self.profile.switch(self):
             cmd = self.cli("show ports", cached=True)

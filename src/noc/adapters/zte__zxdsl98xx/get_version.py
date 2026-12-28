@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -36,7 +37,7 @@ class Script(BaseGetVersion[ZTEZXDSL98xxProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         r = {}
         v = self.cli("show version", cached=True)
         match = self.rx_ver.search(v)

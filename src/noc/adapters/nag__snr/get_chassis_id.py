@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -24,7 +25,7 @@ class Script(BaseGetChassisID[NAGSNRProfile]):
 
     SNMP_GET_OIDS = {"SNMP": [mib["IF-MIB::ifPhysAddress", 1]]}
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         if self.is_foxgate_cli:
             macs = sorted(self.rx_mac2.findall(self.cli("show ip", cached=True)))
         else:

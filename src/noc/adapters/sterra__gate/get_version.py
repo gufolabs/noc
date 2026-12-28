@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -22,7 +23,7 @@ class Script(BaseGetVersion[STerraGateProfile]):
         r"S-Terra\s(?P<platform>\S+\s\d.\d.\d+),\s.+, Version (?P<version>\S+), ", re.MULTILINE
     )
 
-    def execute_snmp(self) -> GetVersion:
+    def execute_snmp(self, **kwargs: Any) -> GetVersion:
         version = "Unknown"
         platform = "Gate"
         s = self.snmp.get("1.3.6.1.4.1.9.9.25.1.1.1.2.7")

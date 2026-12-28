@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -19,7 +20,7 @@ class Script(BaseGetARP[BrocadeADXProfile]):
 
     rx_line = re.compile(r"^\d+\s+(?P<ip>\S+)\s+(?P<mac>\S+)\s+\S+\s+\d+(?:\s+(?P<interface>\S+))")
 
-    def execute(self, vrf=None) -> list[GetARPItem]:
+    def execute(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         s = self.cli("show arp")
         r = []
         for l in s.split("\n"):

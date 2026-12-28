@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -32,7 +33,7 @@ class Script(BaseGetChassisID[ZhoneBitstormProfile]):
         re.MULTILINE,
     )
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.cli("show system information", cached=True)
         match = self.rx_ver.search(v)
         if match:

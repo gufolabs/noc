@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -29,10 +30,12 @@ class Script(BasePing[SKSSKSProfile]):
         r"(?P<success>\d+) packets received, \d+% packet loss"
     )
 
-    def execute_cli(self, address, count=None, source_address=None, size=None) -> Ping:
-        if is_ipv4(address):
+    def execute_cli(
+        self, address=None, count=None, source_address=None, size=None, **kwargs: Any
+    ) -> Ping:
+        if is_ipv4(address or ""):
             cmd = f"ping ip {address}"
-        elif is_ipv6(address):
+        elif is_ipv6(address or ""):
             cmd = f"ping ipv6 {address}"
         if count:
             cmd += f" count {int(count)}"
@@ -41,9 +44,9 @@ class Script(BasePing[SKSSKSProfile]):
         try:
             s = self.cli(cmd)
         except self.CLISyntaxError:
-            if is_ipv4(address):
+            if is_ipv4(address or ""):
                 cmd = "ping"
-            elif is_ipv6(address):
+            elif is_ipv6(address or ""):
                 cmd = "ping6 %s"
             if count:
                 cmd += f" -n {int(count)}"

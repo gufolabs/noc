@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -18,7 +19,7 @@ class Script(BaseGetLocalUsers[CiscoSMBProfile]):
     name = "Cisco.SMB.get_local_users"
     rx_line = re.compile(r"^\s*(?P<username>\S+)\s+(?P<privilege>\d+)")
 
-    def execute_cli(self) -> list[GetLocalUsersItem]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         data = self.cli("show user accounts")
         r = []
         for ll in data.split("\n"):

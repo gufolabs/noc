@@ -354,7 +354,7 @@ class Script(BaseGetInterfaces[HuaweiVRPProfile]):
                 vrrps[ifname] = [match.group("virtual_ip") + "/32"]
         return vrrps
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get switchports and fill tagged/untagged lists if they are not empty
         switchports = self.get_switchport_cli()
         # Get portchannels

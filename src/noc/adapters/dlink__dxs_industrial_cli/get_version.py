@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -26,7 +27,7 @@ class Script(BaseGetVersion[DLinkDxSIndustrialCLIProfile]):
     )
     rx_serial = re.compile(r"^\s*(?P<unit>\d+)\s+(?P<serial>\S+)\s+ok\s+\S+\s*\n", re.MULTILINE)
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version", cached=True)
         match = self.ensure_search(self.rx_ver, v)
         r = {

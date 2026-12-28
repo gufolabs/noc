@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -24,7 +25,7 @@ class Script(BaseGetSwitchport[DLinkDxSCiscoCLIProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         r = []
         c = self.cli("show interfaces switchport")
         c = self.rx_cont.sub(",", c)  # Unwind continuation lines

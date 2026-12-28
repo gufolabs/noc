@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
 
@@ -14,7 +17,7 @@ from .profile import DahuaDHProfile
 class Script(BaseGetLocalUsers[DahuaDHProfile]):
     name = "Dahua.DH.get_local_users"
 
-    def execute(self) -> list[GetLocalUsersItem]:
+    def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         r = {}
         users_info = self.http.get("/cgi-bin/userManager.cgi?action=getUserInfoAll")
         for line, value in self.profile.parse_tokens(users_info):

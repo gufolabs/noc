@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -35,7 +36,7 @@ class Script(BaseGetLLDPNeighbors[QtechQSW2500Profile]):
     CHASSIS_TYPE = {"macAddress": 4, "networkAddress": 5}
     PORT_TYPE = {"ifName": 1, "portComponent": 2, "macAddress": 3, "nterfaceName": 5, "local": 7}
 
-    def execute_cli(self) -> list[GetLLDPNeighbors]:
+    def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         result = []
         try:
             c = self.cli("show lldp remote detail")

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -24,7 +25,7 @@ class Script(BaseGetDOMStatus[SupertelK2XProfile]):
         r"(No|Yes|N/A|N/S)"
     )
 
-    def execute(self, interface=None) -> list[GetDOMStatusItem]:
+    def execute(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         cmd = "show fiber-ports optical-transceiver"
         if interface is not None:
             cmd = f"show fiber-ports optical-transceiver {interface}"

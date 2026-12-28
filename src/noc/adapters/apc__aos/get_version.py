@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -35,7 +36,7 @@ class Script(BaseGetVersion[APCAOSProfile]):
             raise self.NotSupportedError
         return {"vendor": "APC", "platform": platform, "version": firmware}
 
-    def execute_cli(self) -> GetVersion:
+    def execute_cli(self, **kwargs: Any) -> GetVersion:
         # Not worked for Menu CLI
         m = self.motd
         if m:

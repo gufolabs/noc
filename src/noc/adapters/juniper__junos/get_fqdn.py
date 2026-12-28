@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_fqdn import BaseGetFQDN
@@ -21,7 +22,7 @@ class Script(BaseGetFQDN[JuniperJUNOSProfile]):
         r"^host-name (?P<hostname>\S+);\s*\n(?:^domain-name (?P<dname>\S+);)?", re.MULTILINE
     )
 
-    def execute_cli(self) -> str:
+    def execute_cli(self, **kwargs: Any) -> str:
         v = self.cli("show configuration system | match -name", cached=True)
         match = self.rx_config.search(v)
         if match:

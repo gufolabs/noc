@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -25,7 +26,7 @@ class Script(BaseGetVersion[HPProCurve9xxxProfile]):
         r"ProCurve\s+\S+\s+\S+\s(?P<platform>\S+)\,\s+\S+\s+Version\s+(?P<version>\S+).+$"
     )
 
-    def execute(self) -> GetVersion:
+    def execute(self, **kwargs: Any) -> GetVersion:
         if self.has_snmp():
             with suppress(TimeoutError):
                 v = self.snmp.get("1.3.6.1.2.1.1.1.0")  # sysDescr.0

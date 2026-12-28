@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_chassis_id import BaseGetChassisID
@@ -27,7 +28,7 @@ class Script(BaseGetChassisID[JuniperJUNOSeProfile]):
         re.MULTILINE,
     )
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         macs = []
         slots = []
         v = self.cli("show hardware | begin Adapters")

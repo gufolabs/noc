@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import IGetVersion
 
@@ -16,7 +19,7 @@ class Script(VIMScript):
     cache = True
     interface = IGetVersion
 
-    def execute_cli(self):
+    def execute_cli(self, **kwargs: Any):
         v = self.vim.content.about
         return {
             "vendor": "VMWare",

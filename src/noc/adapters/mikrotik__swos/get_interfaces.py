@@ -7,6 +7,7 @@
 
 # Python modules
 import codecs
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -21,7 +22,7 @@ class Script(BaseGetInterfaces[MikroTikSwOSProfile]):
 
     PORT_RANGE = 33
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
         links = self.profile.parseBrokenJson(self.http.get("/link.b", cached=True, eof_mark=b"}"))
         vlans = self.profile.parseBrokenJson(self.http.get("/vlan.b", cached=True, eof_mark=b"}"))

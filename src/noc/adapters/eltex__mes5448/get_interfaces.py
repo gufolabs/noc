@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -45,7 +46,7 @@ class Script(BaseGetInterfaces[EltexMES5448Profile]):
     )
     rx_mac = re.compile(r"MAC Address used by Routing VLANs:\s+(?P<mac>\S+)")
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         # Get portchannels
         portchannel_members = {}
         for pc in self.scripts.get_portchannel():

@@ -26,4 +26,8 @@ class BaseRemoveVlan[Q: BaseProfile = BaseProfile](BaseScript[bool, Q]):
     def execute(self, *, vlan_id: int, **kwargs: Any) -> bool:
         return super().execute(vlan_id=vlan_id, **kwargs)
 
+    def execute_cli(self, *, vlan_id: int | None = None, **kwargs: Any) -> bool:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IRemoveVlan

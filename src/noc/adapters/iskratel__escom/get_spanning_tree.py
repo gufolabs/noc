@@ -66,7 +66,7 @@ class Script(BaseGetSpanningTree[IskratelESCOMProfile]):
         re.MULTILINE,
     )
 
-    def execute(self) -> GetSpanningTree:
+    def execute(self, **kwargs: Any) -> GetSpanningTree:
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:

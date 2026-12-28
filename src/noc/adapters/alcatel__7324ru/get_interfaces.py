@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -28,7 +29,7 @@ class Script(BaseGetInterfaces[Alcatel7324RUProfile]):
     )
     rx_mac = re.compile(r"MAC\saddress:\s(?P<mac>\S+)\s*", re.IGNORECASE)
 
-    def execute(self) -> list[GetInterfaces]:
+    def execute(self, **kwargs: Any) -> list[GetInterfaces]:
         # Management ip interface
         ipif = self.cli("ip show")
         mgmt_vlan = self.cli("switch vlan cpu show")

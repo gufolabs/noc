@@ -36,7 +36,7 @@ class Script(BaseGetInterfaces[ExtremeSummit200Profile]):
         r"^(?P<ip>\S+)\s+.+\d+\s+(?P<mac>\S+)\s+(?P<vlan_id>\d+)\s+CPU", re.MULTILINE
     )
 
-    def execute_cli(self) -> list[GetInterfaces]:
+    def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces: list[dict[str, Any]] = []
         v = self.cli("show ports info")
         for match in self.rx_port.finditer(v):

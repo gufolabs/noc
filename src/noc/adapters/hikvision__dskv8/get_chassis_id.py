@@ -6,6 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
+from typing import Any
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -18,7 +19,7 @@ class Script(BaseGetChassisID[HikvisionDSKV8Profile]):
     name = "Hikvision.DSKV8.get_chassis_id"
     cache = True
 
-    def execute(self):
+    def execute(self, **kwargs: Any):
         v = self.http.get("/ISAPI/System/deviceInfo", cached=True, use_basic=True)
         v = v.replace("\n", "")
         root = ET.fromstring(v)

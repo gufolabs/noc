@@ -69,4 +69,8 @@ class BaseGetIPv6Neighbor[Q: BaseProfile = BaseProfile](BaseScript[list[GetIPv6N
     def execute(self, *, vrf: str | None = None, **kwargs: Any) -> list[GetIPv6NeighborItem]:
         return super().execute(vrf=vrf, **kwargs)
 
+    def execute_cli(self, *, vrf: str | None = None, **kwargs: Any) -> list[GetIPv6NeighborItem]:
+        msg = "execute_cli() is not implemented"
+        raise NotImplementedError(msg)
+
     interface = IGetIPv6Neighbor

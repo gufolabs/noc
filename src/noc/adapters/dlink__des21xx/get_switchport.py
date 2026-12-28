@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -22,7 +23,7 @@ class Script(BaseGetSwitchport[DLinkDES21xxProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def execute(self) -> list[GetSwitchportItem]:
+    def execute(self, **kwargs: Any) -> list[GetSwitchportItem]:
         # Get interafces status
         interface_status = {}
         for s in self.scripts.get_interface_status():
