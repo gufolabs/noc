@@ -15,6 +15,7 @@ class SetEnvAction(BaseAction):
 
     name = "setenv"
 
+    # ty: ignore[incompatible-method-override]  # required inputs enforced by job validation
     async def execute(self, *, name: str, value: str, **kwargs: str) -> str:
         self.logger.info("Setting environment `%s` to `%s`", name, value)
         self.env[name] = value

@@ -185,7 +185,7 @@ class HttpClient(GufoHttpClient):
             )
         return payload
 
-    def request(
+    def request(  # ty: ignore[incompatible-method-override]
         self,
         method: str,
         url: str,
@@ -211,7 +211,7 @@ class HttpClient(GufoHttpClient):
             return ERR_TIMEOUT, {}, b"Timed out while sending request"
         return r.status, r.headers, r.content
 
-    def get(
+    def get(  # ty: ignore[incompatible-method-override]
         self, url: str, /, headers: dict[str, bytes] | None = None
     ) -> tuple[int, dict[str, Any], bytes]:
         metrics["httpclient_requests", ("method", "get")] += 1
@@ -228,7 +228,7 @@ class HttpClient(GufoHttpClient):
             return ERR_TIMEOUT, {}, b"Timed out while sending request"
         return r.status, r.headers, r.content
 
-    def post(
+    def post(  # ty: ignore[incompatible-method-override]
         self,
         url: str,
         body: bytes | None,
@@ -268,7 +268,7 @@ class HttpClient(GufoHttpClient):
             return ERR_TIMEOUT, {}, b"Timed out while sending request"
         return r.status, r.headers, r.content
 
-    def put(
+    def put(  # ty: ignore[incompatible-method-override]
         self,
         url: str,
         body: bytes,

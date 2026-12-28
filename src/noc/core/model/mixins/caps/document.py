@@ -60,6 +60,7 @@ class DocumentCapsMixin(CapsMixin):
             name = StringField(required=True)
     """
 
+    # ty: ignore[incompatible-method-override]  # self narrowed to store host protocol
     def iter_caps(
         self: DocumentCapsHost, scope: str | None = None, include_default: bool = False
     ) -> Iterable[CapsValue]:
@@ -99,6 +100,7 @@ class DocumentCapsMixin(CapsMixin):
                 config=cfg,
             )
 
+    # ty: ignore[incompatible-method-override]  # self narrowed to store host protocol
     def save_caps(
         self: DocumentCapsHost,
         caps: list[CapsValue],

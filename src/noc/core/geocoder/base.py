@@ -38,7 +38,7 @@ class BaseGeocoder:
     def __init__(self, *args, **kwargs) -> None:
         pass
 
-    def forward(self, query: str, bounds=None) -> GeoCoderResult:
+    def forward(self, query: str, bounds=None) -> GeoCoderResult | None:
         """
         Forward lookup
         Args:

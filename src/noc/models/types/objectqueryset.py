@@ -18,7 +18,7 @@ from noc.core.deprecations import RemovedInNOC2501Warning
 class ObjectQuerySet(QuerySet):
     """Fix Object.container usage"""
 
-    def __call__(self, q_obj=None, **query):
+    def __call__(self, *args, **query):
         legacy = [k for k in query if k.startswith("container")]
         if legacy:
             # Rewrite container queryes
@@ -30,4 +30,4 @@ class ObjectQuerySet(QuerySet):
             for q in legacy:
                 query[f"parent{q[9:]}"] = query.pop(q)
             query["parent_connection__exists"] = False
-        return super().__call__(q_obj, **query)
+        return super().__call__(*args, **query)

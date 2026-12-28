@@ -294,7 +294,7 @@ class BaseChecker:
         self.logger = PrefixLoggerAdapter(logger or logging.getLogger(self.name), self.name)
         self.address = address
 
-    async def iter_result(self, checks: list[Check]) -> AsyncIterable[CheckResult]:
+    def iter_result(self, checks: list[Check]) -> AsyncIterable[CheckResult]:
         """
         Iterate over result checks
         Args:

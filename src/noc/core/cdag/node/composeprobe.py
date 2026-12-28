@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ComposeProbeNode
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2024 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -9,6 +9,7 @@
 import logging
 from collections.abc import Callable
 from time import time_ns
+from typing import Any
 
 # Third-party modules
 from pydantic import BaseModel
@@ -50,7 +51,7 @@ class ComposeProbeNode(ProbeNode):
             get_vars(self.config.expression)
         )
 
-    def get_value(self, **kwargs) -> ValueType | None:
+    def get_value(self, *args: Any, **kwargs) -> ValueType | None:
         try:
             x = self.expression(**kwargs)
         except Exception as e:

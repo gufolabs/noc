@@ -2,7 +2,7 @@
 # Points overlay -
 # Displays points on map
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ class PointsOverlay(OverlayHandler):
         self.position = position
         self.text = text
 
-    def handle(self, bbox, **kwargs):
+    def handle(self, bbox=None, **kwargs):
         # Get collection
         collection = get_db()[self.collection]
         # Find points

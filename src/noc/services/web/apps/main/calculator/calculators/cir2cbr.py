@@ -120,6 +120,7 @@ class Calculator(BaseCalculator):
             ("Policer example", self.escape(self.template_junos_policy % {"value": value, "v": v})),
         ]
 
+    # ty: ignore[incompatible-method-override]  # form-driven calculator, dynamic dispatch
     def calculate(self, value, Tc, calculation):
         """Calculator"""
         v = int(value * Tc / 8)

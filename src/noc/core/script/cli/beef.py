@@ -23,7 +23,12 @@ class BeefStream(TelnetStream):
     def close(self) -> None:
         self.cli = None
 
-    async def connect(self, address: str, port: int | None = None):
+    async def connect(
+        self,
+        address: str,
+        port: int | None = None,
+        timeout: float | None = None,  # noqa: ASYNC109  # feeds socket I/O timeout for the whole session
+    ):
         assert self.cli is not None
         self.beef = self.cli.script.request_beef()
         if not self.beef:
@@ -94,8 +99,8 @@ class BeefCLI(CLI):
         for reply in beef.iter_fsm_state_reply(state):
             await self._require_stream().write(reply)
 
-    async def send(self, cmd: bytes) -> None:
-        self.logger.debug("Send: %r", cmd)
+    async def send(self, cmd: bytes, shadow: bool = False) -> None:
+        self.logger.debug("Send: %r", cmd if not shadow else "*******")
         if self.state != "prompt":
             return  # Will be replied via reply_state
         await self._require_stream().write(cmd[: -len(self.profile.command_submit)])

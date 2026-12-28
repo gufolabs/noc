@@ -59,6 +59,7 @@ class RTSPBase(BaseCLI):
             address += f":{port}"
         return f"rtsp://{address}{self.path}"
 
+    # ty: ignore[incompatible-method-override]  # RTSP dialect: sends requests, not CLI commands
     async def send(self, method: str | None = None, body: str | None = None):
         # @todo: Apply encoding
         self.error = None

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # dBm to mW conversion
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -27,6 +27,7 @@ class Calculator(BaseCalculator):
     title = "dBm to mW"
     form_class = CalculatorForm
 
+    # ty: ignore[incompatible-method-override]  # form-driven calculator, dynamic dispatch
     def calculate(self, value, measure):
         if measure == "dbm":
             r = [("dBm", value), ("mW", dbm2mw(value))]

@@ -77,7 +77,7 @@ class Firmware(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionM
     def __str__(self) -> str:
         return str(self.full_name or self.version)
 
-    def __eq__(self, other: Firmware) -> bool:
+    def __eq__(self, other: object) -> bool:
         if not other:
             return False
         if isinstance(other, Firmware):

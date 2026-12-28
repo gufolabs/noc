@@ -15,5 +15,6 @@ class EchoAction(BaseAction):
 
     name = "echo"
 
+    # ty: ignore[incompatible-method-override]  # required inputs enforced by job validation
     async def execute(self, *, x: str, **kwargs: str) -> str:
         return x

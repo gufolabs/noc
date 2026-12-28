@@ -12,7 +12,7 @@ from noc.models.area import Area
 
 
 class AreasOverlay(OverlayHandler):
-    def handle(self, **kwargs):
+    def handle(self, bbox=None, **kwargs):
         r = {"type": "GeometryCollection", "geometries": []}
 
         for area in Area.objects.filter(is_active=True):

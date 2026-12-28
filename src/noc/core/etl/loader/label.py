@@ -24,6 +24,7 @@ class LabelLoader(BaseLoader):
     model = LabelModel
     data_model = Label
 
+    # ty: ignore[incompatible-method-override]  # loader knows its own data model
     def clean(self, item: Label) -> dict[str, Any]:
         """
         Cleanup row and return a dict of field name -> value
