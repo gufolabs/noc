@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import Any
 
 # NOC modules
 from noc.adapters.generic__host.get_metrics import (
@@ -155,7 +156,7 @@ class Script(GetMetricsScript):
         volatile=False,
         access="C",  # CLI version
     )
-    def get_ip_sla_udp_jitter_metrics_cli(self, metrics):
+    def get_ip_sla_udp_jitter_metrics_cli(self, metrics) -> dict[str, Any] | None:
         """
         Returns collected ip sla metrics in form
         probe id -> {

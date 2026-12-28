@@ -513,7 +513,7 @@ class JsonDSAPI:
         self.logger.info("Tag Values Request: %s", req)
         return self.get_tag_values(req.key)
 
-    def get_tag_values(self, key: str):
+    def get_tag_values(self, key: str) -> list[str]:
         """
         Get Values by Requested key
         """

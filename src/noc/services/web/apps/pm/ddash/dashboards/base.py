@@ -6,9 +6,12 @@
 # ---------------------------------------------------------------------
 
 # Python modules
+
+# Python modules
 import logging
 from importlib.resources import files
 from importlib.resources.abc import Traversable
+from typing import Any
 
 # Third-party modules
 # Third-Party modules
@@ -38,7 +41,7 @@ class BaseDashboard:
         """
         return object
 
-    def resolve_object_data(self, object):
+    def resolve_object_data(self, object) -> dict[str, Any]:
         """
         Return Dictionary with data for grafana templating section
         """

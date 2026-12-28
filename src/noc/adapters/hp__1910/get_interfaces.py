@@ -54,13 +54,13 @@ class Script(BaseGetInterfaces[HP1910Profile]):
         "Po": "aggregated",  # Aggregated
     }
 
-    def get_ospfint(self):
+    def get_ospfint(self) -> list[str]:
         return []
 
-    def get_ripint(self):
+    def get_ripint(self) -> list[str]:
         return []
 
-    def get_bgpint(self):
+    def get_bgpint(self) -> list[str]:
         return []
 
     def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:

@@ -26,7 +26,7 @@ class Script(BaseGetInventory[GenericHostProfile]):
         """
         return {}
 
-    def get_chassis_sensors(self):
+    def get_chassis_sensors(self) -> list[dict[str, Any]]:
         """
         Return sensors on device chassis
         """

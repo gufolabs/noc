@@ -6,13 +6,17 @@
 # ---------------------------------------------------------------------
 
 
+# Python modules
+from typing import Any
+
+
 class EventPlugin:
     name = None
 
     def __init__(self, app) -> None:
         self.app = app
 
-    def get_data(self, event, config):
+    def get_data(self, event, config) -> dict[str, Any]:
         """
         Process event and return additional data
         to be added to the event data.

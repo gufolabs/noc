@@ -46,7 +46,7 @@ class Script(BaseGetInterfaces[VitesseVSCProfile]):
     rx_ipv4 = re.compile(r"^\s+IPv4:\s+(?P<ip>\S+)", re.MULTILINE)
     rx_ipv6 = re.compile(r"^\s+IPv6:\s+(?P<ip>\S+)", re.MULTILINE)
 
-    def get_gvrp(self):
+    def get_gvrp(self) -> list[str]:
         """
         Do not works !!! Need mor examples !!!
 

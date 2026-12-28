@@ -277,7 +277,7 @@ class IP:
         return IPv4.expand(addr)
 
     @property
-    def special_addresses(self):
+    def special_addresses(self) -> set[IPv4] | set[IPv6]:
         """Set of 'special' addresses for this prefix (e.g., network or broadcast)."""
         return set()
 
@@ -529,9 +529,9 @@ class IPv4(IP):
         """Set of 'special' addresses for this IPv4 prefix.
 
         Returns the first and last addresses (network and broadcast) when
-        the mask is less than /31; otherwise returns the parent result.
+        the mask is less than /31; otherwise returns an empty set (as the parent).
         """
-        sa = super().special_addresses
+        sa: set[IPv4] = set()
         if self.mask < 31:
             sa.add(self.first.set_mask())
             sa.add(self.last.set_mask())
