@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+import datetime as dt
 from typing import Any
 
 # NOC modules
@@ -83,6 +84,9 @@ class ObjectLoader(BaseLoader):
         object_id: str,
         v: dict[str, Any],
         inc_changes: dict[str, dict[str, list]] | None = None,
+        state: str | None = None,
+        state_changed: dt.datetime | None = None,
+        mappings: dict[Any, str] | None = None,
         **kwargs,
     ):
         self.logger.debug("Changed object: %s", v)

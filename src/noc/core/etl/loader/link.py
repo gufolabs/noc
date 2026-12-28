@@ -23,7 +23,16 @@ class LinkLoader(BaseLoader):
 
     discard_deferred = True
 
-    def change_object(self, object_id, v, inc_changes=None, **kwargs):
+    def change_object(
+        self,
+        object_id,
+        v,
+        inc_changes=None,
+        state=None,
+        state_changed=None,
+        mappings=None,
+        **kwargs,
+    ):
         v["link"] = None
         v["error"] = None
         v["warn"] = None

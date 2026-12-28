@@ -21,7 +21,7 @@ class NOCBoundField(BoundField):
         super().__init__(*args, **kwargs)
         self.is_checkbox = isinstance(self.field.widget, CheckboxInput)
 
-    def label_tag(self, contents=None, attrs=None):
+    def label_tag(self, contents=None, attrs=None, label_suffix=None, tag=None):
         if not contents:
             contents = escape(self.field.label or self.name) + (":" if not self.is_checkbox else "")
         classes = []
@@ -32,7 +32,7 @@ class NOCBoundField(BoundField):
         if classes:
             attrs = attrs.copy() if attrs else {}
             attrs["class"] = " ".join(classes)
-        return super().label_tag(contents=contents, attrs=attrs)
+        return super().label_tag(contents=contents, attrs=attrs, label_suffix=label_suffix, tag=tag)
 
 
 class NOCForm(Form):

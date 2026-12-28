@@ -32,6 +32,8 @@ class UsageItem(EmbeddedDocument):
     discriminator = StringField(required=False)
     direction = IntField(required=False)
 
+    # NOC convention: partial to_json() returns a dict, not a JSON string
+    # ty: ignore[incompatible-method-override]
     def to_json(self) -> dict[str, str]:
         return {
             "channel": str(self.channel.id),

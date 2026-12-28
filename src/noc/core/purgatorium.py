@@ -12,7 +12,7 @@ import struct
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import Any
 
 # Third-party modules
 import orjson
@@ -114,7 +114,7 @@ class PurgatoriumData:
 
 @dataclass
 class ProtocolCheckResult:
-    check: Literal["ICMP", "HTTP", "SSH", "TELNET", "TCP", "SNMP"]
+    check: str
     status: bool  # Available && Access && Check
     port: int | None = None
     available: bool | None = None  # Protocol (port) is available, for UDP equal to access

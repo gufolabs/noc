@@ -500,11 +500,12 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
                 prev.next = None
             break
 
-    def get_value(self, *args, **kwargs) -> ValueType | None:  # pragma: no cover
+    def get_value(self, *args, **kwargs) -> Any:  # pragma: no cover
         """
         Calculate node value. Returns None when input is malformed and should not be propagated
         Returns:
-            Result of calculate node value. returns none when input is malformed and should not be propagated.
+            Result of calculate node value. None when input is malformed and should not be propagated.
+            May be a scalar (ValueType) or a dict of values (metrics nodes).
         """
         raise NotImplementedError
 

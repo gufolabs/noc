@@ -45,8 +45,10 @@ class DiagnosticItem(BaseModel):
         super().__init__(**data)
         self._config: DiagnosticConfig = cfg
 
-    def __eq__(self, other: DiagnosticItem | DiagnosticValue) -> bool:
+    def __eq__(self, other: object) -> bool:
         """Compare diagnostic by value"""
+        if not isinstance(other, (DiagnosticItem, DiagnosticValue)):
+            return NotImplemented
         if self.diagnostic != other.diagnostic:
             return False
         return (

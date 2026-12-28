@@ -30,6 +30,7 @@ class AssertCmpAction(BaseAction):
         ">=": lambda x, y: x >= y,
     }
 
+    # ty: ignore[incompatible-method-override]  # required inputs enforced by job validation
     async def execute(self, *, op: str, x: str, y: str, **kwargs: str) -> None:
         if not self._OPS[op](x, y):
             self.logger.error("Failed to compare '%s' %s '%s'", x, op, y)

@@ -5,6 +5,8 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+
 # Third-party modules
 from bson import ObjectId
 from mongoengine.document import EmbeddedDocument
@@ -41,7 +43,9 @@ class DataItem(EmbeddedDocument):
             return f"{self.source}({self.last_update})@{self.remote_system.name}:{self.remote_id}: {','.join(self.data)}"
         return f"{self.source}({self.last_update}): {','.join(self.data)}"
 
-    def __eq__(self, other: DataItem) -> bool:
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, DataItem):
+            return NotImplemented
         if self.source != other.source:
             return False
         if other.remote_system and other.remote_system != self.remote_system:

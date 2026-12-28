@@ -22,6 +22,7 @@ class ActionCommands(BaseAction):
 
     name = "action_commands"
 
+    # ty: ignore[incompatible-method-override]  # required inputs enforced by job validation
     async def execute(
         self,
         *,

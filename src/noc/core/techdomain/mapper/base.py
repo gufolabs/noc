@@ -112,7 +112,7 @@ class BaseMapper:
         self,
         start: Endpoint | None = None,
         end: Endpoint | None = None,
-    ) -> None:
+    ) -> dict[str, Any] | None:
         """
         Render graph
         """

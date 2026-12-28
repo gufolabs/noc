@@ -28,7 +28,13 @@ from noc.core.mib import mib
 from noc.core.mongo.connection import connect
 from noc.core.perf import metrics
 from noc.core.purgatorium import ProtocolCheckResult, register
-from noc.core.script.scheme import Protocol, SNMPCredential, SNMPv3Credential
+from noc.core.script.scheme import (
+    CLICredential,
+    HTTPCredential,
+    Protocol,
+    SNMPCredential,
+    SNMPv3Credential,
+)
 from noc.core.validators import is_ipv4
 
 checker_cache = {}
@@ -208,7 +214,9 @@ class Command(BaseCommand):
                 "address": addr,
             }
             metrics["address_up"] += 1
-            snmp_cred = None
+            snmp_cred: SNMPCredential | SNMPv3Credential | CLICredential | HTTPCredential | None = (
+                None
+            )
             if snmp_checker:
                 # for r in snmp_checker.iter_result([Check(SUGGEST_CHECK, address=addr)]):
                 async for r in snmp_checker.iter_result([Check(SUGGEST_CHECK, address=addr)]):
@@ -226,7 +234,7 @@ class Command(BaseCommand):
                             port=r.port,
                             available=r.error.is_available if r.error else True,
                             access=r.error.is_access if r.error else True,
-                            data=self.parse_data(r.data, params),
+                            data=self.parse_data(r.data or [], params),
                             error=r.error.message if r.error else "",
                         )
                     )
@@ -252,7 +260,7 @@ class Command(BaseCommand):
                             port=r.port,
                             available=is_available,
                             access=is_access,
-                            data=self.parse_data(r.data, params),
+                            data=self.parse_data(r.data or [], params),
                             error=error,
                         )
                     )
@@ -424,7 +432,7 @@ class Command(BaseCommand):
         address: str,
         checks: str | None = None,
         ports: str | None = None,
-        snmp_cred: SNMPCredential | None = None,
+        snmp_cred: SNMPCredential | SNMPv3Credential | CLICredential | HTTPCredential | None = None,
         rule: Any | None = None,
     ) -> Iterable[Check]:
         """

@@ -7,6 +7,7 @@
 
 # Python modules
 import logging
+from typing import Any
 
 # Third-party modules
 from django.http import HttpRequest
@@ -48,17 +49,18 @@ class ReportApplication(Application):
         """
         return [f[7:] for f in dir(self) if f.startswith("report_")]
 
-    def get_data(self, **kwargs) -> None:
+    def get_data(self, *args: Any, **kwargs: Any) -> Any:
         """
         Return report results to render
         Overriden in subclasses
         """
 
-    def report_html(self, request, result, query) -> None:
+    def report_html(self, *args: Any, **kwargs: Any) -> Any:
         """
         Returns render report as HTML
         Args:
-            request: HTTP Request
+            args: positional args
+            kwargs: keyword args (request, query params)
         """
 
     def get_menu(self):

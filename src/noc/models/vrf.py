@@ -245,13 +245,13 @@ class VRF(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel, La
     def get_search_result_url(cls, obj_id) -> str:
         return f"/api/card/view/vrf/{obj_id}/"
 
-    def delete(self, *args, **kwargs) -> None:
+    def delete(self, *args, **kwargs) -> tuple[int, dict[str, int]]:
         # Cleanup prefixes
         self.afi_ipv4 = False
         self.afi_ipv6 = False
         self.save()
         # Delete
-        super().delete(*args, **kwargs)
+        return super().delete(*args, **kwargs)
 
     @property
     def is_global(self) -> bool:

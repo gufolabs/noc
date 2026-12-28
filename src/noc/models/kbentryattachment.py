@@ -45,12 +45,13 @@ class KBEntryAttachment(ModelIdMixin, ModelByIdMixin, NOCModel):
     def __str__(self) -> str:
         return f"{int(self.kb_entry.id)}: {self.name}"
 
-    def delete(self):
+    def delete(self, using=None, keep_parents=False) -> tuple[int, dict[str, int]]:
         """
         Delete object on database storage too
         """
-        super().delete()
+        result = super().delete(using=using, keep_parents=keep_parents)
         self.file.storage.delete(self.file.name)
+        return result
 
     @property
     def size(self):

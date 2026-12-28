@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # FIAS Extractor
 # ----------------------------------------------------------------------
-# Copyright (C) 2021 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -42,7 +42,9 @@ class FiasRemoteSystem(BaseRemoteSystem):
     *FIAS_REGION* - region code FIAS
     """
 
-    def extract(self, extractors=None, incremental: bool = False):
+    def extract(
+        self, extractors=None, incremental: bool = False, checkpoint: str | None = None, **kwargs
+    ):
         extractors = extractors or []
         for en in self.extractors_order:
             if extractors and en not in extractors:

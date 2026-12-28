@@ -48,7 +48,9 @@ class ObjectModelConnection(EmbeddedDocument):
     def __str__(self) -> str:
         return str(self.name)
 
-    def __eq__(self, other: ObjectModelConnection):
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, ObjectModelConnection):
+            return NotImplemented
         return (
             self.name == other.name
             and self.description == other.description

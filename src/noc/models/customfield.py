@@ -255,10 +255,10 @@ class CustomField(ModelIdMixin, ModelByIdMixin, NOCModel):
             else:
                 self.drop_index()
 
-    def delete(self, using=None):
+    def delete(self, using=None, keep_parents=False) -> tuple[int, dict[str, int]]:
         if self.is_active:
             self.deactivate_field()
-        super().delete(using=using)
+        return super().delete(using=using, keep_parents=keep_parents)
 
     def model_class(self):
         """

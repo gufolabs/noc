@@ -102,6 +102,7 @@ class Dashboard(ModelIdMixin, CollectionMixin, Document):
         cascade_kwargs=None,
         _refs=None,
         save_condition=None,
+        signal_kwargs=None,
         **kwargs,
     ):
         # Split DashBoard Acces to {User, level}, {Group, level}

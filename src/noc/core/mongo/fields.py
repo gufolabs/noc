@@ -300,7 +300,7 @@ ESC2 = "^^"  # Escape for '$'
 
 
 class RawDictField(DictField):
-    def validate(self, value):
+    def validate(self, value, clean: bool = True):
         if not isinstance(value, dict):
             msg = "Only dictionaries may be used in a RawDictField"
             raise ValidationError(msg)

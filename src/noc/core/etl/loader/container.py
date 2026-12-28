@@ -55,7 +55,7 @@ class ContainerLoader(BaseLoader):
                 self.containers[path].save()
         return self.containers[path]
 
-    def create_object(self, v):
+    def create_object(self, v, state=None, mappings=None):
         o = self.model(
             name=v["name"],
             container=self.get_container(v["path"]).id,
@@ -77,7 +77,17 @@ class ContainerLoader(BaseLoader):
         o.save()
         return o
 
-    def change_object(self, object_id, v, change_object=None, **kwargs):
+    def change_object(
+        self,
+        object_id,
+        v,
+        inc_changes=None,
+        state=None,
+        state_changed=None,
+        mappings=None,
+        change_object=None,
+        **kwargs,
+    ):
         o = self.model.objects.get(pk=object_id)
         if v.get("name"):
             o.name = v.get("name")
