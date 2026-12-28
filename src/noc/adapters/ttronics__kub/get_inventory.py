@@ -5,8 +5,6 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC modules
-
 # Python modules
 from typing import Any
 

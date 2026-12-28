@@ -97,7 +97,8 @@ class TimePattern:
         TimePattern("zho") -> SyntaxError: Invalid expression 'zho'
     """
 
-    def __init__(self, pattern) -> None:
+    def __init__(self, pattern: str | list | tuple | None) -> None:
+        self.pattern = pattern
         self.code = compile(self.compile_to_python(pattern), "<string>", "eval")
 
     def match(self, d):
