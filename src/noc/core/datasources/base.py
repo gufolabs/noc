@@ -526,9 +526,9 @@ class BaseDataSource:
             r[f_name] = cls.clean_row_value(value)
 
     @classmethod
-    async def iter_query(
+    def iter_query(
         cls, fields: Iterable[str] | None = None, *args, **kwargs
-    ) -> AsyncIterable[tuple[int, str, str | int]]:
+    ) -> AsyncIterable[tuple[Any, ...]]:
         """
         Method for query report data. Iterate over field data
         Args:
@@ -537,6 +537,7 @@ class BaseDataSource:
         Returns:
             Result of method for query report data. iterate over field data.
         """
+        raise NotImplementedError
 
     @classmethod
     def clean_row_value(cls, value):

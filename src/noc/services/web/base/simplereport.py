@@ -11,6 +11,7 @@ import decimal
 import pprint
 from functools import reduce
 from io import StringIO
+from typing import Any
 
 # Third-party modules
 from django.utils.dateformat import DateFormat
@@ -144,7 +145,7 @@ class TextSection(ReportSection):
             return [self.text]
         return self.text
 
-    def to_html(self, include_buttons=True):
+    def to_html(self, include_buttons=True, **kwargs: Any) -> str:
         """
         Return HTML presentation of text section
         """
@@ -438,7 +439,7 @@ class TableSection(ReportSection):
             lambda x, y: x or y, [c.has_total for c in self.columns], False
         )  # Check werether table has totals
 
-    def to_html(self, include_buttons=True):
+    def to_html(self, include_buttons=True, **kwargs: Any) -> str:
         """
         Return HTML representation of table
         """
@@ -595,7 +596,7 @@ class SimpleReport(ReportApplication):
     # List of PredefinedReport instances
     predefined_reports = {}
 
-    def get_data(self, request, **kwargs):
+    def get_data(self, *args: Any, **kwargs: Any) -> Report:
         """
         Returns Report object
         """

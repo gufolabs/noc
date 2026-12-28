@@ -36,6 +36,7 @@ class Calculator(BaseCalculator):
     title = "Multicast IP to MAC"
     form_class = CalculatorForm
 
+    # ty: ignore[incompatible-method-override]  # form-driven calculator, dynamic dispatch
     def calculate(self, ip=None, mac=None):
         def mac_ips(mac):
             def g(mac):

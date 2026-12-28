@@ -5,6 +5,14 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import TYPE_CHECKING
+
+# NOC modules
+if TYPE_CHECKING:
+    # NOC modules
+    from noc.core.models.problem import ProblemItem
+
 # NOC modules
 from noc.core.span import Span
 from noc.models.networksegment import NetworkSegment
@@ -32,7 +40,12 @@ class SegmentDiscoveryJob(MODiscoveryJob):
             return None
         return self.object.object_profile.discovery_interval
 
-    def update_alarms(self):
+    def update_alarms(
+        self,
+        problems: list[ProblemItem],
+        group_cls: str | None = None,
+        group_reference: str | None = None,
+    ) -> None:
         """
         Disable umbrella alarms creation
         """

@@ -73,6 +73,7 @@ class ModelCapsMixin(CapsMixin):
             name = models.CharField(max_length=64)
     """
 
+    # ty: ignore[incompatible-method-override]  # self narrowed to store host protocol
     def iter_caps(
         self: ModelCapsHost, scope: str | None = None, include_default: bool = False
     ) -> Iterable[CapsValue]:
@@ -119,6 +120,7 @@ class ModelCapsMixin(CapsMixin):
                 config=cfg,
             )
 
+    # ty: ignore[incompatible-method-override]  # self narrowed to store host protocol
     def save_caps(
         self: ModelCapsHost,
         caps: list[CapsValue],

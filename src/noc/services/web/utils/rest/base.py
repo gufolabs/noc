@@ -155,7 +155,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     @abstractmethod
     def get_summary_items(
         self, user: User, field: str, transforms: list[Callable] | None = None
-    ) -> int:
+    ) -> list[SummaryItem]:
         """
         Calculate total amount of items, satisfying criteria
         """

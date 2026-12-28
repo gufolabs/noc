@@ -95,7 +95,7 @@ class ManagedObjectCapsDS(BaseDataSource):
     @classmethod
     async def iter_query(
         cls, fields: Iterable[str] | None = None, *args, **kwargs
-    ) -> Iterable[dict[str, Any]]:
+    ) -> AsyncIterable[tuple[int, str, Any]]:
         q_caps = {}
         for f in cls.iter_ds_fields():
             c = (

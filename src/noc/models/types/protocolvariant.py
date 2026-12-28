@@ -41,7 +41,9 @@ class ProtocolVariant:
     def __str__(self) -> str:
         return self.code
 
-    def __eq__(self, other: ProtocolVariant) -> bool:
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, ProtocolVariant):
+            return NotImplemented
         r = self.protocol.id == other.protocol.id and self.direction == other.direction
         if not self.discriminator:
             return r

@@ -70,6 +70,7 @@ class LabelAPI(DocumentResourceAPI[Label]):
     ]
 
     @classmethod
+    # ty: ignore[incompatible-method-override]  # richer label item than generic LabelItem
     def item_to_label(cls, item: Label) -> LabelLabelItem:
         return LabelLabelItem(
             id=str(item.name),

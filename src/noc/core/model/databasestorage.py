@@ -101,6 +101,7 @@ class DatabaseStorage(Storage):
         cursor.execute(f"SELECT COUNT(*) FROM {self.db_table} WHERE {self.name_field}=%s", [name])
         return cursor.fetchone()[0] > 0
 
+    # ty: ignore[incompatible-method-override]  # DB storage is not a filesystem
     def path(self, name) -> None:
         """
         Returns full filesystem path as specified in Storage API.
@@ -128,6 +129,7 @@ class DatabaseStorage(Storage):
             return row[0]
         return 0
 
+    # ty: ignore[incompatible-method-override]  # DB storage is not a filesystem
     def url(self, name) -> None:
         pass
 

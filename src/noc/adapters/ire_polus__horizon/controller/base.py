@@ -205,7 +205,9 @@ class ChannelMixin(HorizonMixin, metaclass=ChannelMetaclass):
             resource_path=resource_path,
         )
 
-    def setup(self, ep: Endpoint, dry_run: bool = False, **kwargs) -> JobRequest | None:
+    def setup(
+        self, ep: Endpoint, dry_run: bool = False, destination: str | None = None, **kwargs
+    ) -> JobRequest | None:
         self.logger.info("Endpoint setup: %s", ep)
         # Get object
         if not ep.resource:

@@ -326,7 +326,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
             [self.id, self.parent.id if self.parent else None, self.prefix],
         )
 
-    def delete(self, *args, **kwargs) -> None:
+    def delete(self, *args, **kwargs) -> tuple[int, dict[str, int]]:
         """
         Delete prefix
         """
@@ -342,7 +342,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         # Remove bookmarks
         self.prefixbookmark_set.all().delete()
         # Finally delete
-        super().delete(*args, **kwargs)
+        return super().delete(*args, **kwargs)
 
     def delete_recursive(self) -> None:
         """

@@ -126,6 +126,7 @@ class TGBotTTSystem(BaseTTSystem):
 
     def get_updates(
         self,
+        login: str,
         last_run: dt.datetime | None = None,
         last_update: str | None = None,
         tt_ids: list[str] | None = None,
