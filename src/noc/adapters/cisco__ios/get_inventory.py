@@ -543,7 +543,7 @@ class Script(BaseGetInventory[CiscoIOSProfile]):
         # Unknown
         return None, None, None
 
-    def get_transceiver_pid(self, descr):
+    def get_transceiver_pid(self, descr) -> str | None:
         if descr == "10/100/1000BaseTX SFP":
             return "NoName | Transceiver | 1G | SFP T"
         match = self.rx_trans.search(descr.upper().replace("-", ""))

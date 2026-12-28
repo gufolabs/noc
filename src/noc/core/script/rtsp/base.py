@@ -60,7 +60,7 @@ class RTSPBase(BaseCLI):
         return f"rtsp://{address}{self.path}"
 
     # ty: ignore[incompatible-method-override]  # RTSP dialect: sends requests, not CLI commands
-    async def send(self, method: str | None = None, body: str | None = None):
+    async def send(self, method: str | None = None, body: str | None = None) -> None:
         # @todo: Apply encoding
         self.error = None
         body = body or ""
@@ -238,7 +238,7 @@ class DigestAuth:
 
         return HA1, HA2
 
-    def build_digest_header(self, url, method, digest_response):
+    def build_digest_header(self, url, method, digest_response) -> str:
         """
         Args:
             url: query URL

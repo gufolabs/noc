@@ -57,7 +57,7 @@ def register_connection(
     _vim_connection_settings[alias] = conn_settings
 
 
-def _create_connection(alias, **connection_settings):
+def _create_connection(alias, **connection_settings) -> SmartConnect:
     """
     Create the new connection for this alias. Raise
     ConnectionFailure if it can't be established.

@@ -30,7 +30,7 @@ class HiresRule:
             yield oid, type, scale, f"{units}|1" if flag else units, labels
 
     @classmethod
-    def from_json(cls, data):
+    def from_json(cls, data) -> HiresRule:
         for v in ("hires", "normal"):
             if v not in data:
                 msg = f"{v} is required"

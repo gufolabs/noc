@@ -908,7 +908,7 @@ class ManagedObject(
         return self._scripts
 
     @property
-    def actions(self):
+    def actions(self) -> ActionsProxy:
         return ActionsProxy(self)
 
     @property
@@ -1608,7 +1608,7 @@ class ManagedObject(
 
         yield from Interface.objects.filter(managed_object=self.id)
 
-    def save(self, **kwargs):
+    def save(self, **kwargs) -> None:
         kwargs = kwargs or {}
         if getattr(self, "_allow_update_fields", None) and "update_fields" not in kwargs:
             kwargs["update_fields"] = self._allow_update_fields
@@ -1740,7 +1740,7 @@ class ManagedObject(
                         return Q(id__in=mo)
         return None
 
-    def open_session(self, idle_timeout=None):
+    def open_session(self, idle_timeout=None) -> SessionContext:
         return SessionContext(self, idle_timeout)
 
     def can_escalate(self, depended: bool = False, tt_system: TTSystem | None = None):

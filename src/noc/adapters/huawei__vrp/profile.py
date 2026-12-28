@@ -264,7 +264,7 @@ class HuaweiVRPProfile(BaseProfile):
             match.group("number"),
         )
 
-    def convert_mac(self, mac):
+    def convert_mac(self, mac) -> str:
         """
         Convert 00:11:22:33:44:55 style MAC-address to 0011-2233-4455
         """

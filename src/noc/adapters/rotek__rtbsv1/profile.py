@@ -41,7 +41,7 @@ class RotekRTBSv1Profile(BaseProfile):
         return script.capabilities.get("SNMP | OID | EnterpriseID", cls.DEFAULT_ENT_ID)
 
     @classmethod
-    def get_ent_oid(cls, script):
+    def get_ent_oid(cls, script) -> str:
         ent_id = cls.get_ent_id(script)
         return f"1.3.6.1.4.1.{ent_id}"
 

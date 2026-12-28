@@ -116,11 +116,11 @@ class Model(metaclass=ModelBase):
         return cls._meta.db_table
 
     @classmethod
-    def _get_raw_db_table(cls):
+    def _get_raw_db_table(cls) -> str:
         return f"raw_{cls._meta.db_table}"
 
     @classmethod
-    def _get_distributed_db_table(cls):
+    def _get_distributed_db_table(cls) -> str:
         return f"d_{cls._meta.db_table}"
 
     @classmethod
@@ -184,7 +184,7 @@ class Model(metaclass=ModelBase):
         )
 
     @classmethod
-    def cget_create_distributed_sql(cls):
+    def cget_create_distributed_sql(cls) -> str:
         """
         Get CREATE TABLE for Distributed engine
         Returns:
@@ -196,7 +196,7 @@ class Model(metaclass=ModelBase):
         )
 
     @classmethod
-    def get_create_view_sql(cls):
+    def get_create_view_sql(cls) -> str:
         view = cls._get_db_table()
         if config.clickhouse.cluster:
             src = cls._get_distributed_db_table()
@@ -635,11 +635,11 @@ class DictionaryModel(Model, metaclass=DictionaryBase):
     _seq = None
 
     @classmethod
-    def _getdictionary_table(cls):
+    def _getdictionary_table(cls) -> str:
         return f"{config.clickhouse.db_dictionaries}.{cls._meta.name}"
 
     @classmethod
-    def _get_layout(cls):
+    def _get_layout(cls) -> str:
         return f"{cls._meta.layout.upper()}()"
 
     @classmethod
@@ -710,7 +710,7 @@ class DictionaryModel(Model, metaclass=DictionaryBase):
         return cls._meta.ordered_fields[0].name
 
     @classmethod
-    def get_create_view_sql(cls):
+    def get_create_view_sql(cls) -> str:
         """
         CREATE VIEW noc.v_mo_dict1 (`bi_id` UInt64, `name` String, `address` String)
          AS  select argMax(managed_object, ts) as bi_id,
@@ -750,7 +750,7 @@ class DictionaryModel(Model, metaclass=DictionaryBase):
                 yield fn, db_type
 
     @classmethod
-    def get_create_dictionary_sql(cls):
+    def get_create_dictionary_sql(cls) -> str:
         """
         CREATE OR REPLACE DICTIONARY default.mo_dic1 (     bi_id UInt64,     name String,     ip String )
          PRIMARY KEY bi_id
@@ -852,7 +852,7 @@ class ViewModel(Model, metaclass=ModelBase):
         return True
 
     @classmethod
-    def get_create_view_sql(cls):
+    def get_create_view_sql(cls) -> str:
         r = []
         group_by = []
         for field in cls._meta.ordered_fields:

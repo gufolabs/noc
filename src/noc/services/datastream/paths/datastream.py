@@ -199,7 +199,7 @@ class DatastreamAPI:
                 None, alias="filter_policy", pattern=r"^(default|delete|keep|move)$"
             ),
             block: int | None = None,
-        ):
+        ) -> Response:
             # Increase limit by 1 to detect datastream has more data
             limit = min(limit, datastream.DEFAULT_LIMIT) + 1
             # Collect filters

@@ -103,13 +103,13 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
     def item_to_form(cls, item: T) -> BaseModel:
         return cls.item_to_default(item)
 
-    def get_scope_read_default(self):
+    def get_scope_read_default(self) -> str:
         """
         Returns scope for view access to default view
         """
         return f"{self.api_name}:read:default"
 
-    def get_scope_read_label(self):
+    def get_scope_read_label(self) -> str:
         """
         Returns scope for view access to label view
         """
@@ -366,7 +366,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
         def inner_create(
             item: ITEM_MODEL,
             user: Annotated[User, Security(get_user_scope, scopes=[self.get_scope_write()])],
-        ):
+        ) -> StatusResponse:
             data = self.clean(item)
             self.create_item(user=user, **data)
             return StatusResponse(status=True)
@@ -375,7 +375,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
             item: ITEM_MODEL,
             id: str,
             user: Annotated[User, Security(get_user_scope, scopes=[self.get_scope_write()])],
-        ):
+        ) -> StatusResponse:
             data = self.clean(item)
             self.update_item(id=id, user=user, **data)
             return StatusResponse(status=True)
@@ -410,7 +410,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
         def inner_delete(
             id: str,
             user: Annotated[User, Security(get_user_scope, scopes=[self.get_scope_delete()])],
-        ):
+        ) -> StatusResponse:
             deleted = self.delete_item(id=id, user=user)
             if not deleted:
                 raise HTTPException(status_code=404)

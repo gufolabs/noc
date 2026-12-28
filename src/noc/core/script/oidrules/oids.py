@@ -21,7 +21,7 @@ class OIDsRule:
             yield from rule.iter_oids(script, metric)
 
     @classmethod
-    def from_json(cls, data):
+    def from_json(cls, data) -> OIDsRule:
         if "oids" not in data:
             msg = "oids is required"
             raise ValueError(msg)

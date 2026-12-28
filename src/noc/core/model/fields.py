@@ -287,7 +287,7 @@ class DocumentReferenceField(models.Field):
                 # @todo: Maybe .pk is better way
                 return str(value.id)
 
-    def get_cache_name(self):
+    def get_cache_name(self) -> str:
         return f"_{self.name}_cache"
 
 

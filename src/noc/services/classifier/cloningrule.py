@@ -18,7 +18,7 @@ class CloningRule:
             self.key_re = key_re
             self.value_re = value_re
 
-        def __str__(self):
+        def __str__(self) -> str:
             return f"{self.key_re} : {self.value_re}"
 
     def __init__(self, rule) -> None:

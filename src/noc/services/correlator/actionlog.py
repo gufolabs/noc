@@ -93,7 +93,7 @@ class ActionLog:
         self.tt_system = tt_system
         self.ctx = kwargs
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.action} ({self.key}): {self.status} ({self.timestamp})"
 
     def __repr__(self):

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # MsgStream Metadata
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -31,7 +31,7 @@ class PartitionMetadata:
     newest_offset: int | None = None
 
     @property
-    def id(self):
+    def id(self) -> str:
         return f"{self.topic}.{self.partition}"
 
 

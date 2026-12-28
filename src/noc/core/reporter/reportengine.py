@@ -53,7 +53,7 @@ class ReportEngine:
         self.report_print_error = report_print_error
         self.suppress_error_log = True
 
-    def run_report(self, r_params: RunParams, user: Any | None = None):
+    def run_report(self, r_params: RunParams, user: Any | None = None) -> OutputDocument:
         """
         Run report withs params
         Args:

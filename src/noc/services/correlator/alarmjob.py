@@ -82,7 +82,7 @@ class Item:
     status: ItemStatus = ItemStatus.NEW
     to_processed: bool = False
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.alarm}: {self.status}"
 
     @property
@@ -121,7 +121,7 @@ class AllowedAction:
     # permission
 
     @classmethod
-    def from_request(cls, req):
+    def from_request(cls, req) -> AllowedAction:
         return AllowedAction(action=req.action)
 
 
@@ -185,7 +185,7 @@ class AlarmJob:
             logger or logging.getLogger(__name__), f"{self.id}|{self.profile}|{self.alarm}"
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         # additional
         return f"AlarmJob: {self.alarm}"
 

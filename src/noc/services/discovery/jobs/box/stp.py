@@ -92,7 +92,7 @@ class STPCheck(TopologyDiscoveryCheck):
     get_neighbor = TopologyDiscoveryCheck.get_neighbor_by_mac
 
     @staticmethod
-    def convert_port_id(port_id):
+    def convert_port_id(port_id) -> str:
         left, right = [int(x) for x in port_id.split(".")]
         left //= 16
         return f"{(left << 12) + right:x}"

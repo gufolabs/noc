@@ -15,7 +15,7 @@ from typing import Any, Self
 
 # Third-party modules
 import orjson
-from django.http import HttpRequest
+from django.http import HttpRequest, HttpResponse
 
 # NOC modules
 from noc.core.adapters.base import StringParameter
@@ -219,7 +219,9 @@ class PConfPlugin(InvPlugin):
             r["mgmt_url"] = data.mgmt_url
         return r
 
-    def api_data(self, request: HttpRequest, id: str, t: str, g: str) -> dict[str, Any]:
+    def api_data(
+        self, request: HttpRequest, id: str, t: str, g: str
+    ) -> dict[str, Any] | HttpResponse:
         obj = self.app.get_object_or_404(Object, id=id)
         try:
             tbl = Table(int(t))

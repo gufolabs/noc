@@ -260,7 +260,7 @@ class BaseCard:
         return ", ".join(reversed(path))
 
     @classmethod
-    def f_object_console(cls, object):
+    def f_object_console(cls, object) -> str:
         s = {1: "telnet", 2: "ssh", 3: "http", 4: "https"}[object.scheme]
         return f"<a href='{s}://{object.address}/'><i class='fa fa-terminal'></i> {s.upper()}</a>"
 

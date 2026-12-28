@@ -202,7 +202,7 @@ class Application(metaclass=ApplicationBase):
         }
 
     @classmethod
-    def get_app_id(cls):
+    def get_app_id(cls) -> str:
         """
         Returns application id
         """
@@ -212,7 +212,7 @@ class Application(metaclass=ApplicationBase):
         return f"{parts[4]}.{parts[5]}"
 
     @property
-    def base_url(self):
+    def base_url(self) -> str:
         """
         Application's base URL
         """
@@ -311,7 +311,7 @@ class Application(metaclass=ApplicationBase):
         return HttpResponse(data, content_type=content_type)
 
     @staticmethod
-    def render_plain_text(text, content_type: str = "text/plain"):
+    def render_plain_text(text, content_type: str = "text/plain") -> HttpResponse:
         """
         Render plain/text response
         """
@@ -345,7 +345,7 @@ class Application(metaclass=ApplicationBase):
         cls._set_headers(resp, headers)
         return resp
 
-    def response_redirect(self, url, *args, **kwargs):
+    def response_redirect(self, url, *args, **kwargs) -> HttpResponseRedirect:
         """
         Redirect to URL
         """
@@ -361,19 +361,19 @@ class Application(metaclass=ApplicationBase):
             back_url = self.base_url
         return self.response_redirect(request.META.get("HTTP_REFERER", back_url))
 
-    def response_forbidden(self, text=None):
+    def response_forbidden(self, text=None) -> HttpResponseForbidden:
         """
         Render Forbidden response
         """
         return HttpResponseForbidden(text)
 
-    def response_not_found(self, text=None):
+    def response_not_found(self, text=None) -> HttpResponseNotFound:
         """
         Render Not Found response
         """
         return HttpResponseNotFound(text)
 
-    def response_bad_request(self, text=None):
+    def response_bad_request(self, text=None) -> HttpResponse:
         """
         Render 400 Bad Request
         """

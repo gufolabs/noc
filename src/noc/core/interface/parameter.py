@@ -949,7 +949,7 @@ class OIDParameter(Parameter):
 
 
 class RDParameter(Parameter):
-    def clean(self, value):
+    def clean(self, value) -> str:
         """Validate a Route Distinguisher.
 
         Examples of accepted formats:

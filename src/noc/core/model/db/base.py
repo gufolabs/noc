@@ -16,7 +16,7 @@ from .monitor import SpanCursor
 
 
 class DatabaseOperations(PGDatabaseOperations):
-    def adapt_json_value(self, value, encoder):
+    def adapt_json_value(self, value, encoder) -> Jsonb:
         def dumps(obj):
             return orjson.dumps(obj).decode()
 

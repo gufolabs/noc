@@ -179,7 +179,7 @@ class JSONRPCAPI:
                     content={"error": {"message": f"Failed: {e}", "code": -32000}, "id": req.id}
                 )
 
-    def redirect(self, location, method, params):
+    def redirect(self, location, method, params) -> Redirect:
         return Redirect(location=location, method=method, params=params)
 
     def setup_routes(self) -> None:

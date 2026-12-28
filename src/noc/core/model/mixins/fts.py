@@ -91,7 +91,7 @@ class FTSMixin:
         """
         raise NotImplementedError
 
-    def __init_subclass__(cls, **kwargs):
+    def __init_subclass__(cls, **kwargs) -> None:
         super().__init_subclass__(**kwargs)
         for name in ("get_index", "get_search_result_url"):
             if not _is_overridden(cls, name):

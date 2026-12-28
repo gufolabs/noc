@@ -36,7 +36,7 @@ class Script(BaseScript):
     name = "IRE-Polus.Horizon.set_param"
     interface = ISetParam
 
-    def execute_cli(self, chassis=None, card=None, name=None, value=None, **kwargs: Any):
+    def execute_cli(self, chassis=None, card=None, name=None, value=None, **kwargs: Any) -> None:
         req_data = {
             "crateId": chassis,
             "slotNumber": card,

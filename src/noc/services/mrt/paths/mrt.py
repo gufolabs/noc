@@ -143,7 +143,7 @@ async def _iterdata(req: list[MRTCommandScript | MRTInterfaceScript | MRTAnyScri
 async def api_mrt(
     req: list[MRTCommandScript | MRTInterfaceScript | MRTAnyScript],
     current_user: Annotated[User, Depends(get_current_user)],
-):
+) -> StreamingResponse:
     # Disable nginx proxy buffering
     headers = {"X-Accel-Buffering": "no"}
     return StreamingResponse(_iterdata(req, current_user), media_type="text/html", headers=headers)

@@ -92,7 +92,7 @@ class HuaweiMA5600TProfile(BaseProfile):
     rx_splitter = re.compile(r"\s*\-+\n")
 
     @staticmethod
-    def get_board_type(name):
+    def get_board_type(name) -> str | None:
         if "EP" in name or "GP" in name or "XGB" in name:
             return "GPON"
         if "ETH" in name or "X2C" in name or "GIC" in name or "X1C" in name:

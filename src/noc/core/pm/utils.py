@@ -114,7 +114,7 @@ class Function:
     alias: str | None = None
     args: str | None = None
 
-    def get_expr(self, field: str):
+    def get_expr(self, field: str) -> str:
         if self.function:
             return f"{self.name}({self.function.get_expr(field)})"
         if self.args:

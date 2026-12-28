@@ -61,7 +61,7 @@ class ReportNode:
         s += ">"
         return s
 
-    def format_closing_xml_tag(self):
+    def format_closing_xml_tag(self) -> str:
         """
         Return closing XML tag
         """
@@ -249,7 +249,7 @@ class TableColumn(ReportNode):
                 attrs["align"] = "center"
         return " " + " ".join((f"{k}='{self.quote(v)}'" for k, v in attrs.items()))
 
-    def format_html(self, s):
+    def format_html(self, s) -> str:
         """
         Render single cell
         """
@@ -258,7 +258,7 @@ class TableColumn(ReportNode):
             d = self.quote(d)
         return f"<td{self.html_td_attrs()}>{d}</td>"
 
-    def format_html_total(self):
+    def format_html_total(self) -> str:
         """
         Render totals
         """
@@ -270,7 +270,7 @@ class TableColumn(ReportNode):
             total = ""
         return f"<td{self.html_td_attrs()}><b>{total}</b></td>"
 
-    def format_html_subtotal(self, d):
+    def format_html_subtotal(self, d) -> str:
         """
         Render subtotals
         """
@@ -339,7 +339,7 @@ class TableColumn(ReportNode):
             r = "-" + r
         return r
 
-    def f_bool(self, f):
+    def f_bool(self, f) -> SafeString:
         """
         Display boolean field
         """
@@ -347,7 +347,7 @@ class TableColumn(ReportNode):
             return SafeString("<i class='fa fa-check' style='color:#2ecc71'></i>")
         return SafeString("<i class='fa fa-times' style='color:#c0392b'></i>")
 
-    def f_url(self, url):
+    def f_url(self, url) -> SafeString:
         """
         Display url field
         """
@@ -365,7 +365,7 @@ class TableColumn(ReportNode):
         """
         return self.f_numeric(f) + "%"
 
-    def f_pprint(self, f):
+    def f_pprint(self, f) -> SafeString:
         """
         Returns a pretty-printed object
         """

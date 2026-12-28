@@ -483,7 +483,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         msg = f"Access preference '{access_preference[:-1]}' is not supported"
         raise self.NotSupportedError(msg)
 
-    def execute_cli(self, **kwargs):
+    def execute_cli(self, **kwargs) -> Any:
         """Process script using CLI
 
         Args:
@@ -492,7 +492,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         msg = "execute_cli() is not implemented"
         raise NotImplementedError(msg)
 
-    def execute_snmp(self, **kwargs):
+    def execute_snmp(self, **kwargs) -> Any:
         """Process script using SNMP
 
         Args:
@@ -618,11 +618,11 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
             s.call_cache[key1] = {}
         s.call_cache[key1][key2] = value
 
-    def configure(self):
+    def configure(self) -> ConfigurationContextManager:
         """Returns configuration context"""
         return ConfigurationContextManager(self)
 
-    def cached(self):
+    def cached(self) -> CacheContextManager:
         """Return cached context managed. All nested CLI and SNMP GET/GETNEXT
         calls will be cached.
 
@@ -1106,7 +1106,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
             return self.capabilities.get(capability) is not None
         return bool(self.capabilities.get(capability))
 
-    def ignored_exceptions(self, iterable):
+    def ignored_exceptions(self, iterable) -> IgnoredExceptionsContextManager:
         """Context manager to silently ignore specified exceptions"""
         return IgnoredExceptionsContextManager(iterable)
 

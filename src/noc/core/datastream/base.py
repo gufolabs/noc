@@ -112,7 +112,7 @@ class DataStream:
                 coll.create_index(f"{cls.F_META}.{m}")
 
     @classmethod
-    def get_object(cls, id):
+    def get_object(cls, id) -> dict[str, Any]:
         """Generate datastream object for given id.
         Raise KeyError if object is not found
         Must be overriden
@@ -551,7 +551,7 @@ class DataStream:
             yield doc[cls.F_ID], doc[cls.F_CHANGEID], data
 
     @classmethod
-    def on_change(cls, data) -> bool:
+    def on_change(cls, data) -> bool | None:
         """Called when datastream changed. May alter data
 
         Args:

@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory
 
@@ -44,7 +47,7 @@ class Script(BaseGetInventory[TtronicsKUBProfile]):
         4: {"type": "vibration", "units": "Scalar", "labels": ["noc::sensor::placement::internal"]},
     }
 
-    def get_oid(self, p_type, num):
+    def get_oid(self, p_type, num) -> str | None:
         # @todo Amper .1.3.6.1.4.1.51315.1.19.0
         if p_type == "volt":
             return f"1.3.6.1.4.1.51315.1.{9 + num}.0"
@@ -56,8 +59,8 @@ class Script(BaseGetInventory[TtronicsKUBProfile]):
             return "1.3.6.1.4.1.51315.1.2.0"
         return None
 
-    def get_nano_sensors(self):
-        r = [
+    def get_nano_sensors(self) -> list[dict[str, Any]]:
+        r: list[dict[str, Any]] = [
             # temp
             {
                 "name": "temp",

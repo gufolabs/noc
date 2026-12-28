@@ -246,7 +246,7 @@ class Engine:
         """
         return iter(())
 
-    def fn_Var(self, name):
+    def fn_Var(self, name) -> Var:
         """Internal function referring to context variable
 
         Args:

@@ -2,7 +2,7 @@
 # Plain text parser.
 # Returns Raw Text
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2018 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -15,5 +15,5 @@ class PlainTextParser(BaseParser):
     name = "Plain Text"
 
     @classmethod
-    def to_html(cls, kb_entry):
+    def to_html(cls, kb_entry) -> str:
         return f"<pre>{kb_entry.body}</pre>"

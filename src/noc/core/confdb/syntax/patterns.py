@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ConfDB patterns
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -67,95 +67,95 @@ class BOOL(ANY):
         return bool(value)
 
     @staticmethod
-    def compile_gen_kwarg(name, value=None):
+    def compile_gen_kwarg(name, value=None) -> str:
         return f"{name}={BOOL.clean(value)}"
 
     @staticmethod
-    def compile_value(name):
+    def compile_value(name) -> str:
         return f"BOOL.clean({name})"
 
 
 class INTEGER(ANY):
     @staticmethod
-    def compile_gen_kwarg(name, value=None):
+    def compile_gen_kwarg(name, value=None) -> str:
         if value is None:
             return f"{name}=None"
         return f"{name}={int(value)}"
 
     @staticmethod
-    def compile_value(name):
+    def compile_value(name) -> str:
         return f"int({name})"
 
 
 class FLOAT(ANY):
     @staticmethod
-    def compile_gen_kwarg(name, value=None):
+    def compile_gen_kwarg(name, value=None) -> str:
         if value is None:
             return f"{name}=None"
         return f"{name}={float(value)}"
 
     @staticmethod
-    def compile_value(name):
+    def compile_value(name) -> str:
         return f"float({name})"
 
 
 class IP_ADDRESS(ANY):
     @staticmethod
-    def compile_gen_kwarg(name, value=None):
+    def compile_gen_kwarg(name, value=None) -> str:
         if value is None:
             return f"{name}=None"
         return f"{name}={IP.prefix(value)}"
 
     @staticmethod
-    def compile_value(name):
+    def compile_value(name) -> str:
         return f"IP.prefix({name})"
 
 
 class IPv4_ADDRESS(ANY):
     @staticmethod
-    def compile_gen_kwarg(name, value=None):
+    def compile_gen_kwarg(name, value=None) -> str:
         if value is None:
             return f"{name}=None"
         return f"{name}={IPv4(value)}"
 
     @staticmethod
-    def compile_value(name):
+    def compile_value(name) -> str:
         return f"IPv4({name})"
 
 
 class IPv4_PREFIX(ANY):
     @staticmethod
-    def compile_gen_kwarg(name, value=None):
+    def compile_gen_kwarg(name, value=None) -> str:
         if value is None:
             return f"{name}=None"
         return f"{name}={IPv4(value)}"
 
     @staticmethod
-    def compile_value(name):
+    def compile_value(name) -> str:
         return f"IPv4({name})"
 
 
 class IPv6_ADDRESS(ANY):
     @staticmethod
-    def compile_gen_kwarg(name, value=None):
+    def compile_gen_kwarg(name, value=None) -> str:
         if value is None:
             return f"{name}=None"
         return f"{name}={IPv6(value)}"
 
     @staticmethod
-    def compile_value(name):
+    def compile_value(name) -> str:
         return f"IPv6({name})"
 
 
 class IPv6_PREFIX(ANY):
     @staticmethod
-    def compile_gen_kwarg(name, value=None):
+    def compile_gen_kwarg(name, value=None) -> str:
         if value is None:
             return f"{name}=None"
         return f"{name}={IPv6(value)}"
 
     @staticmethod
-    def compile_value(name):
+    def compile_value(name) -> str:
         return f"IPv6({name})"
 
 

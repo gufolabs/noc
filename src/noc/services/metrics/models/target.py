@@ -29,7 +29,7 @@ class ComponentTarget:
     exposed_labels: tuple[str, ...] | None
 
     @classmethod
-    def from_data(cls, data):
+    def from_data(cls, data) -> ComponentTarget:
         """Create Instance from data"""
         return ComponentTarget(
             key_labels=tuple(sys.intern(ll) for ll in data["key"]),
@@ -129,7 +129,7 @@ class SensorComponentTarget:
     exposed_labels: tuple[str, ...] | None
 
     @classmethod
-    def from_config(cls, data, target: MetricTarget | None = None):
+    def from_config(cls, data, target: MetricTarget | None = None) -> SensorComponentTarget:
         """Create Instance from data"""
         return SensorComponentTarget(
             id=str(data["id"]),

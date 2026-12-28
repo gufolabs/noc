@@ -50,7 +50,7 @@ class OP:
         return r
 
 
-def f_lookup(seq, model=None):
+def f_lookup(seq, model=None) -> str:
     """
     $lookup (dictionary, id [,field])
     Args:
@@ -74,7 +74,7 @@ def f_lookup(seq, model=None):
     )
 
 
-def in_lookup(seq, model=None):
+def in_lookup(seq, model=None) -> str:
     """
     $lookup (field, expr)
     Returns:
@@ -92,7 +92,7 @@ def in_lookup(seq, model=None):
     return f"{seq[0]['$field']}{s3} IN {tuple(m)}"
 
 
-def f_ternary_if(seq, model=None):
+def f_ternary_if(seq, model=None) -> str:
     """
     $?
     Returns:
@@ -101,7 +101,7 @@ def f_ternary_if(seq, model=None):
     return f"(({to_sql(seq[0])}) ? ({to_sql(seq[1])}) : ({to_sql(seq[2])}))"
 
 
-def f_between(seq, model=None):
+def f_between(seq, model=None) -> str:
     """
     $between(a, b)
     Returns:
@@ -110,7 +110,7 @@ def f_between(seq, model=None):
     return f"(({to_sql(seq[0])}) BETWEEN ({to_sql(seq[1])}) AND ({to_sql(seq[2])}))"
 
 
-def f_names(seq, model=None):
+def f_names(seq, model=None) -> str:
     """
     $names (dict, field)
     Returns:
@@ -122,7 +122,7 @@ def f_names(seq, model=None):
     return f"arrayMap(k->dictGetString('{config.clickhouse.db_dictionaries}.{dict_name}', 'name', toUInt64(k)), dictGetHierarchy('{config.clickhouse.db_dictionaries}.{dict_name}', {seq[1]}))"
 
 
-def f_duration(seq, model=None):
+def f_duration(seq, model=None) -> str:
     """
     $duration (dict, field)
     Returns:
@@ -131,7 +131,7 @@ def f_duration(seq, model=None):
     return f"SUM(arraySum(i -> ((i[2] > close_ts ? close_ts: i[2]) - (ts > i[1] ? ts: i[1]) < 0) ? 0 : ((i[2] > close_ts ? close_ts: i[2]) - (ts > i[1] ? ts: i[1])), [{','.join(seq)}]))"
 
 
-def f_selector(seq, model=None):
+def f_selector(seq, model=None) -> str:
     """
     $selector (expr, model, query)
     Returns:
@@ -155,20 +155,20 @@ def f_quantile(seq):
     return "quantile({:f})({})".format(*seq)
 
 
-def resolve_format(seq, model=None):
+def resolve_format(seq, model=None) -> str:
     if model and hasattr(model, "transform_field"):
         tf = model.transform_field
         return f"{tf(seq[0])}"
     return f"{seq[0]}"
 
 
-def f_any(seq, model=None):
+def f_any(seq, model=None) -> str:
     if not isinstance(seq[1], list):
         seq[1] = [seq[1]]
     return f"hasAny({seq[0]['$field']}, {[str(x) for x in seq[1]]})"
 
 
-def f_all(seq, model=None):
+def f_all(seq, model=None) -> str:
     if not isinstance(seq[1], list):
         seq[1] = [seq[1]]
     return f"hasAll({seq[0]['$field']}, {[str(x) for x in seq[1]]})"
@@ -240,11 +240,11 @@ OP_MAP = {
 }
 
 
-def escape_str(s):
+def escape_str(s) -> str:
     return f"{s}"
 
 
-def escape_field(s):
+def escape_field(s) -> str:
     return f"{s}"
 
 

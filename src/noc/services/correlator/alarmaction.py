@@ -365,7 +365,7 @@ class AlarmActionRunner:
         requester: TTSystem | None = None,
         subject: str | None = None,
         **kwargs,
-    ):
+    ) -> ActionResult:
         """
         Acknowledge alarm by tt_system or settings
 
@@ -384,7 +384,7 @@ class AlarmActionRunner:
         subject: str | None = None,
         timestamp: dt.datetime | None = None,
         **kwargs,
-    ):
+    ) -> ActionResult:
         """
         Acknowledge alarm by tt_system or settings
 
@@ -403,7 +403,7 @@ class AlarmActionRunner:
         subject: str | None = None,
         timestamp: dt.datetime | None = None,
         **kwargs,
-    ):
+    ) -> ActionResult:
         """
         Clear alarm by tt_system or settings
 
@@ -426,7 +426,7 @@ class AlarmActionRunner:
         from_system: TTSystem | None = None,
         subject: str | None = None,
         **kwargs,
-    ):
+    ) -> ActionResult:
         """
         Acknowledge alarm by tt_system or settings
 

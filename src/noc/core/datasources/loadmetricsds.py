@@ -189,7 +189,7 @@ class LoadMetricsDS(BaseDataSource):
             msg = "Start and end are required"
             raise ValueError(msg)
 
-        def get_interface_load_url(mo_bi_id):
+        def get_interface_load_url(mo_bi_id) -> str:
             path = "/ui/grafana/dashboard/script/report.js"
             params = {
                 "title": "interface",

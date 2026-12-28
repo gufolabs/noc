@@ -98,12 +98,12 @@ class ExtApplication(Application):
         return data
 
     @property
-    def js_app_class(self):
+    def js_app_class(self) -> str:
         m, a = self.get_app_id().split(".")
         return f"NOC.{m}.{a}.Application"
 
     @property
-    def launch_access(self):
+    def launch_access(self) -> HasPerm:
         m, a = self.get_app_id().split(".")
         return HasPerm(f"{m}:{a}:launch")
 
@@ -113,7 +113,7 @@ class ExtApplication(Application):
     def deserialize_form(self, request):
         return {str(k): v[0] if len(v) == 1 else v for k, v in request.POST.lists()}
 
-    def response(self, content="", status=200):
+    def response(self, content="", status=200) -> HttpResponse:
         if not isinstance(content, str):
             return HttpResponse(
                 orjson.dumps(content, option=orjson.OPT_SERIALIZE_NUMPY | orjson.OPT_NON_STR_KEYS),

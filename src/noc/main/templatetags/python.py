@@ -11,7 +11,7 @@ from django import template
 VARTYPES = ["internal", "hidden", "str", "mac", "bool", "int"]
 
 
-def do_var(parser, token):
+def do_var(parser, token) -> VarNode:
     """
     {% var <name> <type> %}
     where type is one of:
@@ -33,7 +33,7 @@ def do_var(parser, token):
     return VarNode(name, vartype)
 
 
-def do_python(parser, token):
+def do_python(parser, token) -> PythonNode:
     """
     {% python %}
     ...

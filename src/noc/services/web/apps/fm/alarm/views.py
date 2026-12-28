@@ -818,7 +818,7 @@ class AlarmApplication(ExtApplication):
         def be_show(p):
             return p.show_in_summary
 
-        def get_summary(d, profile):
+        def get_summary(d, profile) -> str:
             v = []
             if hasattr(profile, "show_in_summary"):
                 show_in_summary = be_show

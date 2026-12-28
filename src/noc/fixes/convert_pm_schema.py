@@ -69,7 +69,7 @@ def fix() -> None:
                 print(f'clickhouse-client -h 0.0.0.0 --query="{query}"\n\n')
 
 
-def get_insert_query(metric_scope: MetricScope, start, stop, remote=None):
+def get_insert_query(metric_scope: MetricScope, start, stop, remote=None) -> str:
     table_name = metric_scope._get_raw_db_table()
     if remote:
         # For migrate remote table use another DB

@@ -68,7 +68,7 @@ class NSNTIMOSProfile(BaseProfile):
         42.0.180.64 -> 2a0:b440
         """
 
-        def number_to_hex(number: str):
+        def number_to_hex(number: str) -> str:
             return f"{int(number):02X}"
 
         ip = ip.split(".")

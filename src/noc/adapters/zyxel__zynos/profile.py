@@ -52,7 +52,7 @@ class ZyxelZyNOSProfile(BaseProfile):
             return f"{int(int(match.group('number')) + 1)}"
         return s
 
-    def zynos_mode(self, script):
+    def zynos_mode(self, script) -> ZyNOSContextManager:
         """Returns configuration context"""
         return ZyNOSContextManager(script)
 

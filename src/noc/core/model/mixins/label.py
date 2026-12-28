@@ -89,7 +89,7 @@ class LabelMixin:
 
             raise NotImplementedError
 
-    def __init_subclass__(cls, **kwargs):
+    def __init_subclass__(cls, **kwargs) -> None:
         super().__init_subclass__(**kwargs)
         # Django re-adds the fields to the class only after
         # type.__new__, so the field check applies to MongoEngine only;

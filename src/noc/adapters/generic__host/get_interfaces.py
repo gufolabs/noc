@@ -417,7 +417,7 @@ class Script(BaseGetInterfaces[GenericHostProfile]):
             return smart_text(desc, errors="replace")
         return desc
 
-    def clean_iftype(self, ifname: str, ifindex: int | None = None) -> str:
+    def clean_iftype(self, ifname: str, ifindex: int | None = None) -> str | None:
         return self.profile.get_interface_type(ifname)
 
     def get_hints(self, ifname: str, iftype: str) -> list[str]:

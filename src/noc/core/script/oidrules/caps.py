@@ -26,7 +26,7 @@ class CapabilityRule:
                 break
 
     @classmethod
-    def from_json(cls, data):
+    def from_json(cls, data) -> CapabilityRule:
         if "oids" not in data:
             msg = "oids is required"
             raise ValueError(msg)

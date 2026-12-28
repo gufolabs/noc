@@ -574,7 +574,7 @@ class BaseDataSource:
         return "\n".join(r)
 
     @classmethod
-    def get_create_distributed_sql(cls):
+    def get_create_distributed_sql(cls) -> str:
         """
         Get CREATE TABLE for Distributed engine
         """
@@ -584,7 +584,7 @@ class BaseDataSource:
         )
 
     @classmethod
-    def get_create_view_sql(cls):
+    def get_create_view_sql(cls) -> str:
         view = cls._get_db_table()
         if config.clickhouse.cluster:
             src = cls._get_distributed_db_table()
@@ -612,15 +612,15 @@ class BaseDataSource:
         return name
 
     @classmethod
-    def _get_db_table(cls):
+    def _get_db_table(cls) -> str:
         return f"report_{cls.name}"
 
     @classmethod
-    def _get_raw_db_table(cls):
+    def _get_raw_db_table(cls) -> str:
         return f"raw_report_{cls.name}"
 
     @classmethod
-    def _get_distributed_db_table(cls):
+    def _get_distributed_db_table(cls) -> str:
         return f"d_report_{cls.name}"
 
     @classmethod

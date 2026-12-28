@@ -83,7 +83,7 @@ class ServiceStub:
     def get_event_loop(self) -> asyncio.BaseEventLoop:
         return self._require_loop()
 
-    def open_rpc(self, name, pool=None, sync: bool = False, hints=None):
+    def open_rpc(self, name, pool=None, sync: bool = False, hints=None) -> RPCProxy:
         """
         Returns RPC proxy object.
         """

@@ -25,7 +25,7 @@ router = APIRouter()
 
 
 @router.post("/api/bh/bulk_ping/")
-async def bulk_ping(req: PingRequest):
+async def bulk_ping(req: PingRequest) -> PingResponse:
     async def ping_worker() -> None:
         nonlocal result
         while True:
@@ -54,7 +54,7 @@ async def bulk_ping(req: PingRequest):
 
 
 @router.post("/api/bh/bulk_snmp/")
-async def bulk_snmp(req: SNMPRequest):
+async def bulk_snmp(req: SNMPRequest) -> SNMPResponse:
     async def snmp_worker() -> None:
         nonlocal result
         while True:
@@ -89,7 +89,7 @@ async def bulk_snmp(req: SNMPRequest):
 
 
 @router.post("/api/bh/traceroute/")
-async def traceroute(req: TracerouteRequest):
+async def traceroute(req: TracerouteRequest) -> TracerouteResponse:
     items = []
     async with Traceroute(timeout=req.timeout, tos=req.tos) as tr:
         async for hop_info in tr.traceroute(req.address, tries=config.bh.traceroute_tries):

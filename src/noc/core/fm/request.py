@@ -12,10 +12,11 @@ from typing import Literal
 
 # Third-party modules
 from bson import ObjectId
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 # NOC modules
 from noc.core.models.escalationpolicy import EscalationPolicy
+from noc.core.timepattern import TimePattern
 from noc.models.types.alarmwatch import Effect
 
 from .enum import AlarmAction
@@ -29,6 +30,7 @@ class WhenCondition(enum.Enum):
 
 
 class ActionConfig(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
     """
     Attributes:
         action: Run Action
@@ -48,7 +50,7 @@ class ActionConfig(BaseModel):
     delay: int = 0
     ack: Literal["any", "ack", "unack"] = "any"
     when: WhenCondition = WhenCondition.ANY  # Manually, end sequence
-    time_pattern: str | None = None
+    time_pattern: TimePattern | None = None
     min_severity: int | None = None
     has_effect: Effect | None = None
     ex_effect: Effect | None = None

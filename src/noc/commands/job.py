@@ -46,7 +46,7 @@ class Command(BaseCommand):
             raise argparse.ArgumentTypeError(msg) from e
 
     @staticmethod
-    def scheduler(s):
+    def scheduler(s) -> Scheduler:
         scheduler, pool = "scheduler", "default"
         if "." in s:
             scheduler, pool = s.split(".")

@@ -104,7 +104,7 @@ class VLANProfile(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document
         return cast("Self", vp)
 
     @property
-    def role_label(self):
+    def role_label(self) -> str | None:
         """Generate role label"""
         if not self.role:
             return None

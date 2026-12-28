@@ -33,7 +33,7 @@ class CiscoIOSXRProfile(BaseProfile):
 
     matchers = {"is_platform_crs16": {"platform": {"$regex": r"CRS-16"}}}
 
-    def convert_interface_name(self, s):
+    def convert_interface_name(self, s) -> str:
         """
         MgmtEth0/1/CPU0/0
         GigabitEthernet0/2/0/0.1000

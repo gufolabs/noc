@@ -52,7 +52,7 @@ class DatabaseStorage(ModelIdMixin, ModelByIdMixin, NOCModel):
         }
 
     @classmethod
-    def get_dbs(cls):
+    def get_dbs(cls) -> DBS:
         """
         Get DatabaseStorage instance
         """

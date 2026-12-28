@@ -1615,7 +1615,7 @@ class PolicyDiscoveryCheck(DiscoveryCheck):
         # self.confdb is set by can_get_data_from_confdb
         return self.get_data_from_confdb()
 
-    def get_data_from_confdb(self):
+    def get_data_from_confdb(self) -> list[dict[str, Any]] | None:
         """
         Actually get data from ConfDB. Should be overriden
         """

@@ -66,8 +66,8 @@ class Command(BaseCommand):
         connect()
         getattr(self, f"handle_{action.replace('-', '_')}")(*args, **options)
 
-    def show_link(self, link, show_method=False):
-        def format_interface(i):
+    def show_link(self, link, show_method=False) -> None:
+        def format_interface(i) -> str:
             return f"{i.managed_object.name}@{i.name}"
 
         i = defaultdict(list)

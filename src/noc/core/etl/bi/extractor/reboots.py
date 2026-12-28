@@ -55,7 +55,7 @@ class RebootsExtractor(BaseExtractor):
         self.reboot_stream.finish()
         return nr
 
-    def clean(self, force=False):
+    def clean(self, force=False) -> None:
         if force:
             print(f"Clean Reboots collection before {self.clean_ts}")
             Reboot._get_collection().remove({"ts": {"$lte": self.clean_ts}})

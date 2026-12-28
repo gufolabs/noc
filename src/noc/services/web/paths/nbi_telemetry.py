@@ -52,7 +52,7 @@ class TelemetryAPI(NBIAPI):
 
     async def handler(
         self, req: TelemetryRequest, access_header: str = Header(..., alias=API_ACCESS_HEADER)
-    ):
+    ) -> Response:
         def get_scope(label: str) -> tuple[str | None, str]:
             scope, *value = label.rsplit("::", 1)
             if not value:
