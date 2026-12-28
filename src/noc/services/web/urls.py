@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Django URL dispatcher.
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -21,6 +21,6 @@ def set_url_patterns(urls) -> None:
     urlpatterns = urls
 
 
-def handler500(request):
+def handler500(request) -> HttpResponseServerError:
     error_report()
     return HttpResponseServerError("Internal Server Error")

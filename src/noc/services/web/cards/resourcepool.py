@@ -74,7 +74,7 @@ class ResourcePoolCard(BaseCard):
         item: AllocatorRequest,
         request: Request,
         remote_user: str | None = Header(None, alias="Remote-User"),
-    ):
+    ) -> RedirectResponse:
         """
         keys: [{"domain": XXX, "key": XXXX}]
         resource_pool: str

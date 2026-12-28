@@ -41,7 +41,7 @@ class BaseExtractor:
     def extract(self, *args, **options) -> None:
         pass
 
-    def clean(self, force=False):
+    def clean(self, force=False) -> None:
         """
 
         Args:

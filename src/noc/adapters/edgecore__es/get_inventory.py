@@ -196,7 +196,7 @@ class Script(BaseGetInventory[EdgeCoreESProfile]):
                 )
         return objects
 
-    def get_transceiver_pid(self, type):
+    def get_transceiver_pid(self, type) -> str | None:
         match = self.rx_trans.search(type)
         if match:
             if "1000" in match.group(1):

@@ -16,7 +16,7 @@ class Reportreportmissedreverse(SimpleReport):
     title = t("app-title-reportmissedreverse")
 
     def get_data(self, **kwargs):
-        def reverse_format(p):
+        def reverse_format(p) -> str:
             n, _m = p.split("/")
             n = n.split(".")[:-1]
             n.reverse()

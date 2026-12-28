@@ -87,7 +87,7 @@ class SAEAPI(JSONRPCAPI):
                 metrics["error", ("type", "resolve_activator")] += 1
         return None
 
-    async def get_activator_url(self, pool):
+    async def get_activator_url(self, pool) -> str | None:
         svc = await self.resolve_activator(pool)
         if svc:
             return f"http://{svc}/api/activator/"

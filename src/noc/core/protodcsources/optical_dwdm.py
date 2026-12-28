@@ -76,6 +76,6 @@ class OpticalDWDMDiscriminatorSource(BaseDiscriminatorSource):
         msg = "Not found code for data"
         raise ValueError(msg)
 
-    def get_discriminator_instance(self, code):
+    def get_discriminator_instance(self, code) -> LambdaDiscriminator:
         freq, _wl = self.get_data(code)
         return LambdaDiscriminator(f"{freq.value * 1000}-50")

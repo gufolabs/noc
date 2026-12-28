@@ -95,7 +95,7 @@ class Script(BaseGetInventory[CiscoASAProfile]):
         # Unknown
         return None, None, None
 
-    def get_transceiver_pid(self, descr):
+    def get_transceiver_pid(self, descr) -> str | None:
         match = self.rx_trans.search(descr.upper().replace("-", ""))
         if match:
             return f"Unknown | Transceiver | {match.group(1).upper()}"

@@ -27,7 +27,7 @@ class AristaEOSProfile(BaseProfile):
 
     rx_interface_name = re.compile(r"^(?P<type>\S+?)(?P<number>[\/\d]+)$")
 
-    def convert_interface_name(self, s):
+    def convert_interface_name(self, s) -> str:
         match = self.rx_interface_name.match(s)
         if not match:
             msg = f"Invalid interface '{s}'"

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Exception classes
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ class MIBRequiredException(Exception):
         self.mib = mib
         self.requires_mib = requires_mib
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.mib} requires {self.requires_mib}"
 
 
@@ -21,7 +21,7 @@ class MIBNotFoundException(Exception):
         super().__init__()
         self.mib = mib
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"MIB not found: {self.mib}"
 
 

@@ -24,7 +24,7 @@ router = APIRouter()
 @router.get("/api/login/is_logged/", tags=["login", "ext-ui"])
 async def is_logged(
     jwt_cookie: Annotated[str | None, Cookie(alias=config.login.jwt_cookie_name)] = None,
-):
+) -> JSONResponse:
     """
     Check if user is logged
     """

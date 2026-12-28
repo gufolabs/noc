@@ -44,7 +44,7 @@ class Script(BaseGetSpanningTree[ZyxelZyNOSProfile]):
     )
 
     @classmethod
-    def hex_to_portid(cls, v):
+    def hex_to_portid(cls, v) -> str:
         """
         Convert hexadecimal port id to commonly used dot notation
         0x8001 -> 128.1

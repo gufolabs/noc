@@ -131,7 +131,7 @@ class AlarmsExtractor(ArchivingExtractor):
         self.alarm_stream.finish()
         return nr
 
-    def clean(self, force=False):
+    def clean(self, force=False) -> None:
         # Archive
         super().clean()
         # Clean

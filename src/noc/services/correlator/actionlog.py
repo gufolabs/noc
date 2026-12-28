@@ -8,6 +8,7 @@
 
 # Python modules
 import datetime as dt
+import json
 from dataclasses import dataclass
 from typing import Any, Self
 
@@ -93,7 +94,7 @@ class ActionLog:
         self.tt_system = tt_system
         self.ctx = kwargs
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.action} ({self.key}): {self.status} ({self.timestamp})"
 
     def __repr__(self):
@@ -273,7 +274,9 @@ class ActionLog:
         return cls(
             action=AlarmAction(data["action"]),
             key=data.get("key"),
-            time_pattern=data.get("time_pattern"),
+            time_pattern=TimePattern(json.loads(data["time_pattern"]))
+            if data.get("time_pattern")
+            else None,
             min_severity=data["min_severity"],
             alarm_ack=data["alarm_ack"],
             when=WhenCondition(data["when"]),
@@ -298,7 +301,7 @@ class ActionLog:
         r = {
             "action": self.action.value,
             "key": self.key,
-            "time_pattern": self.time_pattern,
+            "time_pattern": (json.dumps(self.time_pattern.pattern) if self.time_pattern else None),
             "min_severity": self.min_severity,
             "alarm_ack": self.alarm_ack,
             "when": self.when.value,

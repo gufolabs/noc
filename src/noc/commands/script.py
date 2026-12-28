@@ -407,7 +407,7 @@ class JSONObject:
         self.managedobjectattribute_set = data.get("attributes", None)
 
     @property
-    def credentials(self):
+    def credentials(self) -> Credentials:
         return Credentials(
             **{
                 k: self.creds.get(k)

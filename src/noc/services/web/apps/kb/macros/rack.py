@@ -184,7 +184,7 @@ class Allocation:
         hostname="",
         description="",
         href="",
-    ):
+    ) -> None:
         self.rack = rack
         self.id = id
         self.position = position
@@ -199,7 +199,7 @@ class Allocation:
         self.rack.allocations.append(self)
         self.slots = []
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Allocation: id={self.id} position={self.position} height={self.height}"
 
     def to_html(self):
@@ -244,7 +244,7 @@ class Slot:
         asset_no="",
         serial="",
         href="",
-    ):
+    ) -> None:
         self.allocation = allocation
         self.id = id
         self.model = model

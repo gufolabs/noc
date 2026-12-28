@@ -14,7 +14,7 @@ DEFAULT_MERGE_TREE_GRANULARITY = config.clickhouse.default_merge_tree_granularit
 
 
 class BaseEngine:
-    def get_create_sql(self) -> None:
+    def get_create_sql(self) -> str:
         raise NotImplementedError
 
 
@@ -57,7 +57,7 @@ class AggregatingMergeTree(BaseEngine):
         self.order_by = order_by
         self.granularity = granularity
 
-    def get_create_sql(self):
+    def get_create_sql(self) -> str:
         if not self.date_field:
             return (
                 f"AggregatingMergeTree() "
@@ -83,7 +83,7 @@ class ReplacingMergeTree(BaseEngine):
         self.order_by = order_by
         self.granularity = granularity
 
-    def get_create_sql(self):
+    def get_create_sql(self) -> str:
         f_version = ""
         if self.version_field:
             f_version = ", ".join(self.version_field)

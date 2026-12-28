@@ -230,7 +230,9 @@ class DB:
         sql = " ".join(sql)
         return sql % params
 
-    def _foreign_key_sql(self, from_table_name, from_column_name, to_table_name, to_column_name):
+    def _foreign_key_sql(
+        self, from_table_name, from_column_name, to_table_name, to_column_name
+    ) -> str:
         """
         Generates a full SQL statement to add a foreign key constraint
         """

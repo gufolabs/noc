@@ -46,7 +46,7 @@ class GridVCSField:
         self.model = model
         setattr(model, name, GridVCSObjectDescriptor(self))
 
-    def __get__(self, instance, owner):
+    def __get__(self, instance, owner) -> GridVCSObjectProxy:
         """
         Mongoengine shortcut
         """
@@ -58,7 +58,7 @@ class GridVCSObjectDescriptor:
         self.field = field
         self.repo = field.repo
 
-    def __get__(self, instance, instance_type=None):
+    def __get__(self, instance, instance_type=None) -> GridVCSObjectProxy:
         return GridVCSObjectProxy(self.repo, instance.id)
 
 

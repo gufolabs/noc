@@ -20,7 +20,7 @@ class VMWarevHostProfile(BaseProfile):
     def convert_interface_name(self, s):
         return s
 
-    def get_lacp_port_by_id(self, port_id: int):
+    def get_lacp_port_by_id(self, port_id: int) -> str:
         """
         Return possible port aliases by LACP Port id,
         i.e. for LACP discovery method without script support

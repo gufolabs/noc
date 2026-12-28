@@ -87,7 +87,7 @@ class ContainerLoader(BaseLoader):
         mappings=None,
         change_object=None,
         **kwargs,
-    ):
+    ) -> None:
         o = self.model.objects.get(pk=object_id)
         if v.get("name"):
             o.name = v.get("name")

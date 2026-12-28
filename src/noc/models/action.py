@@ -359,7 +359,7 @@ class Action(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, CollectionMix
     ) -> None:
         """Register run command on Audit"""
 
-    def execute_topology(self, topology: TopologyBase, **kwargs):
+    def execute_topology(self, topology: TopologyBase, **kwargs) -> JobRequest:
         jobs = defaultdict(list)
         for mo, s_ctx, ctx in self.iter_topology(topology):
             ctx |= kwargs

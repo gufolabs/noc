@@ -31,7 +31,7 @@ class BaseParser:
         return True
 
     @classmethod
-    def to_html(cls, kb_entry) -> None:
+    def to_html(cls, kb_entry) -> str:
         """Convert wiki syntax to HTML"""
         raise NotImplementedError
 

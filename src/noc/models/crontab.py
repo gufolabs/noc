@@ -111,7 +111,7 @@ class CronTab(ModelIdMixin, Document):
             handler()
 
     @classmethod
-    def get_scheduler(cls):
+    def get_scheduler(cls) -> Scheduler:
         return Scheduler(cls.SCHEDULER)
 
     def on_save(self) -> None:

@@ -81,7 +81,7 @@ class Script(BaseGetInventory[NSNTIMOSProfile]):
         20: "pcm",
     }
 
-    def get_date(self, d):
+    def get_date(self, d) -> str:
         match = self.ensure_search(self.rx_date, d)
         m = match.group("m")
         d = match.group("d")

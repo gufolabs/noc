@@ -43,7 +43,7 @@ class ArchivingExtractor(BaseExtractor):
             self.archive()
         super().clean()
 
-    def get_archived_template(self):
+    def get_archived_template(self) -> Template:
         # "alarms.{{doc[\"clear_timestamp\"].strftime(\"y%Yw%W\")}}"
         # print(self.archive_collection_template)
         template = f"{self.name}.{self.archive_collection_template}"

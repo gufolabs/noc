@@ -75,7 +75,7 @@ class Command(BaseCommand):
         )
 
     @staticmethod
-    def get_interface_template(interfaces):
+    def get_interface_template(interfaces) -> str:
         il = max(len(i.name) for i in interfaces)
         il = max(il, 15)
         return f"    %-{il}s  %-12s  %-30s  %s ;%s\n"

@@ -40,7 +40,7 @@ class HTTP:
         if self.script:  # For testing purposes
             self.setup_middleware()
 
-    def get_url(self, path):
+    def get_url(self, path) -> str:
         address = self.script.credentials["address"]
         port = self.script.credentials.get("http_port")
         if port:

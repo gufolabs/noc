@@ -327,7 +327,7 @@ class VPNCheck(DiscoveryCheck):
             or object.object_profile.enable_box_discovery_vpn_confdb
         )
 
-    def get_unique_vpn_name(self, vpn):
+    def get_unique_vpn_name(self, vpn) -> str:
         """
         Generate unique VPN name by adding vpn_id or rd
         Args:

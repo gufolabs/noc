@@ -434,7 +434,7 @@ class ReportDataSource:
         # Return summary
         return {}
 
-    def iter_data(self):
+    def iter_data(self) -> Iterable[dict[str, Any]] | None:
         pass
 
     def extract(self) -> Iterable[dict[str, int]]:

@@ -248,10 +248,10 @@ class ArrayField(BaseField):
     def to_json(self, value):
         return [self.field_type.to_json(v) for v in value]
 
-    def get_db_type(self, name=None):
+    def get_db_type(self, name=None) -> str:
         return f"Array({self.field_type.get_db_type()})"
 
-    def get_displayed_type(self):
+    def get_displayed_type(self) -> str:
         return f"Array({self.field_type.get_db_type()})"
 
     def to_python(self, value):
@@ -355,7 +355,7 @@ class AggregatedField(BaseField):
     def to_json(self, value):
         return self.field_type.to_json(value)
 
-    def get_db_type(self, name=None):
+    def get_db_type(self, name=None) -> str:
         return f"AggregateFunction({self.agg_function}, {self.agg_function.get_db_type(self.field_type)})"
 
     def get_expression(self, combinator: str | None = None):
@@ -375,7 +375,7 @@ class MapField(BaseField):
             raise ValueError(msg)
         return value
 
-    def get_db_type(self, name=None):
+    def get_db_type(self, name=None) -> str:
         return f"Map(String, {self.field_type.get_db_type()})"
 
     def get_displayed_type(self) -> str:
@@ -400,12 +400,12 @@ class NestedField(ArrayField):
                 arrays[full_name].append(row[nested_name])
         row_json.update(arrays)
 
-    def get_db_type(self, name=None):
+    def get_db_type(self, name=None) -> str:
         if name is None:
             return f"Nested (\n{self.field_type.get_create_sql()} \n)"
         return f"Array({self.field_type._meta.fields[name].get_db_type()})"
 
-    def get_displayed_type(self):
+    def get_displayed_type(self) -> str:
         return f"Nested (\n{self.field_type.get_create_sql()} \n)"
 
     def to_python(self, value):

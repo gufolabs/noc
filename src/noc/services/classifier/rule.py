@@ -104,7 +104,7 @@ class Rule:
     to_drop: bool = False
 
     @classmethod
-    def from_config(cls, data: dict[str, Any], enumerations, r_format: str | None = None):
+    def from_config(cls, data: dict[str, Any], enumerations, r_format: str | None = None) -> Rule:
         """Create from EventClassification rule config"""
         matcher, message_rx = [], data["message_rx"] or None
         source = EventSource(data["sources"][0]) if data["sources"] else EventSource.OTHER

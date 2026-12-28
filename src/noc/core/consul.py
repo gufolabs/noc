@@ -91,5 +91,7 @@ class ConsulHTTPClient(consul.base.HTTPClient):
 
 
 class ConsulClient(consul.base.Consul):
-    def http_connect(self, host: str, port: int, scheme, verify: bool | str = True, cert=None):
+    def http_connect(
+        self, host: str, port: int, scheme, verify: bool | str = True, cert=None
+    ) -> ConsulHTTPClient:
         return ConsulHTTPClient(host, port, scheme, verify=verify)

@@ -68,7 +68,7 @@ class MetricCollectorConfig:
             return {}
         return dict(v.split("::", 1) for v in self.hints)
 
-    def get_source_code(self, interval: int):
+    def get_source_code(self, interval: int) -> str:
         """
         Get Source Code for metric
         Args:

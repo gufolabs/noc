@@ -50,7 +50,7 @@ class DigestAuthMiddeware(BaseMiddleware):
 
         return HA1, HA2
 
-    def build_digest_header(self, url, method, digest_response):
+    def build_digest_header(self, url, method, digest_response) -> str:
         """
         Args:
             url: query URL

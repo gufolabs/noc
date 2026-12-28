@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # ClickHouse functions
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2022 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ class AggregateFunction:
         return self.function
 
     # get expression
-    def get_expression(self, field, combinator: str | None = None, **params):
+    def get_expression(self, field, combinator: str | None = None, **params) -> str:
         expr = field.expression
         if combinator == "Merge":
             expr = field.name
@@ -30,10 +30,10 @@ class AggregateFunction:
 class ArgMax(AggregateFunction):
     db_name = "argMax"
 
-    def get_expression(self, field, combinator: str | None = None, **params):
+    def get_expression(self, field, combinator: str | None = None, **params) -> str:
         if combinator == "Merge":
             return f"{self.function}{combinator or ''}({field.name})"
         return f"{self.function}{combinator or ''}({field.expression}, ts)"
 
-    def get_db_type(self, field):
+    def get_db_type(self, field) -> str:
         return f"{field.get_db_type()}, DateTime"

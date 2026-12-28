@@ -28,7 +28,7 @@ class BeefStream(TelnetStream):
         address: str,
         port: int | None = None,
         timeout: float | None = None,  # noqa: ASYNC109  # feeds socket I/O timeout for the whole session
-    ):
+    ) -> None:
         assert self.cli is not None
         self.beef = self.cli.script.request_beef()
         if not self.beef:

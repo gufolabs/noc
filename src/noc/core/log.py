@@ -80,7 +80,7 @@ class PrefixLoggerAdapter:
         """
         return self.logger.isEnabledFor(level)
 
-    def get_logger(self, prefix):
+    def get_logger(self, prefix) -> PrefixLoggerAdapter:
         """
         Returns new logger adapter with additional prefix
         """

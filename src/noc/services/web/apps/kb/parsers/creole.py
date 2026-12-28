@@ -34,7 +34,7 @@ class CreoleParser(BaseParser):
                 text = None
             return cls.convert_link(kb_entry, node.content, text)
 
-        def custom_image_emit(node):
+        def custom_image_emit(node) -> str:
             target = cls.convert_attach(kb_entry, node.content)
             text = html_emitter.get_text(node)
             return f'<img src="{html_emitter.attr_escape(target)}" alt="{html_emitter.attr_escape(text)}" />'

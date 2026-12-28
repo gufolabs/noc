@@ -51,7 +51,7 @@ class ReportHistoryApplication(SimpleReport):
 
     MODELS = {"ip.Prefix": Prefix, "ip.Address": IPAddress}
 
-    def format_detail(self, o):
+    def format_detail(self, o) -> SafeString:
         r = [m.groups() for m in self.rx_detail.finditer(o)]
         s = "<br/>".join(f"<b>{escape(g[0])}</b>: {escape(g[1])} &rArr; {escape(g[2])}" for g in r)
         return SafeString(s)

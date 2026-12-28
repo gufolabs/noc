@@ -74,7 +74,7 @@ class RemoteMappingValue:
             sources=sources,
         )
 
-    def update_sources(self, sources: Iterable[InputSource]):
+    def update_sources(self, sources: Iterable[InputSource]) -> RemoteMappingValue:
         """"""
         return RemoteMappingValue(
             remote_system=self.remote_system,

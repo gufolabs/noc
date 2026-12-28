@@ -69,7 +69,7 @@ class TimePattern(ModelIdMixin, ModelByIdMixin, NOCModel):
         return None
 
     @property
-    def time_pattern(self):
+    def time_pattern(self) -> TP:
         """
         Returns associated Time Pattern object
         """

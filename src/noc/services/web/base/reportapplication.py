@@ -164,7 +164,7 @@ class ReportByConfigApplication(Application):
         return "main"
 
     @classmethod
-    def get_app_id(cls):
+    def get_app_id(cls) -> str:
         """
         Returns application id
         """
@@ -175,7 +175,7 @@ class ReportByConfigApplication(Application):
         return "NOC.main.desktop.Report"
 
     @property
-    def launch_access(self):
+    def launch_access(self) -> ReportPermit:
         return ReportPermit()
 
     def get_launch_info(self, request):

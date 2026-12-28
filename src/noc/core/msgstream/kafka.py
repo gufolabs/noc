@@ -377,7 +377,7 @@ class KafkaClient:
     def __aiter__(self):
         return self
 
-    async def __anext__(self):
+    async def __anext__(self) -> Message:
         consumer = await self.get_consumer()
         msg = await consumer.__anext__()
         return Message(

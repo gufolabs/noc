@@ -86,7 +86,7 @@ class PeerApplication(StateMixin, ExtModelApplication):
             raise ValueError(msg)
         return data
 
-    def set_peer_status(self, request: HttpRequest, queryset, event, message):
+    def set_peer_status(self, request: HttpRequest, queryset, event, message) -> str:
         """
         Change peer status
         """

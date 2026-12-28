@@ -559,7 +559,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         """
         return mac
 
-    def convert_mac_to_cisco(self, mac):
+    def convert_mac_to_cisco(self, mac) -> str:
         """
         Convert 00:11:22:33:44:55 style MAC-address to 0011.2233.4455
 
@@ -575,7 +575,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         v = mac.replace(":", "").lower()
         return f"{v[:4]}.{v[4:8]}.{v[8:]}"
 
-    def convert_mac_to_huawei(self, mac):
+    def convert_mac_to_huawei(self, mac) -> str:
         """
         Convert 00:11:22:33:44:55 style MAC-address to 0011-2233-4455
 
@@ -589,7 +589,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         v = mac.replace(":", "").lower()
         return f"{v[:4]}-{v[4:8]}-{v[8:]}"
 
-    def convert_mac_to_dashed(self, mac):
+    def convert_mac_to_dashed(self, mac) -> str:
         """
         Convert 00:11:22:33:44:55 style MAC-address to 00-11-22-33-44-55
 
@@ -629,7 +629,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         re.IGNORECASE,
     )
 
-    def convert_interface_name_cisco(self, s):
+    def convert_interface_name_cisco(self, s) -> str:
         """
         Convert interface name to the Cisco-like format
 
@@ -945,7 +945,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         return (p1 > p2) - (p1 < p2)
 
     @classmethod
-    def get_interface_type(cls, name):
+    def get_interface_type(cls, name) -> str | None:
         """
         Return IGetInterface-compatible interface type
 
@@ -1014,7 +1014,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
             Result of generate mml command.
         """
 
-        def qi(s):
+        def qi(s) -> str:
             return f'"{s}"'
 
         def nqi(s):

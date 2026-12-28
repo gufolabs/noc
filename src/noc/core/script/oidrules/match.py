@@ -34,7 +34,7 @@ class MatcherRule:
                 break
 
     @classmethod
-    def from_json(cls, data):
+    def from_json(cls, data) -> MatcherRule:
         if "$match" not in data:
             msg = "Matcher is required"
             raise ValueError(msg)

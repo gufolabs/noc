@@ -7,6 +7,7 @@
 
 # Python modules
 import logging
+from typing import Any
 
 # Third-party modules
 from django.http import HttpRequest
@@ -49,7 +50,7 @@ class InvPlugin:
         o = self.app.get_object_or_404(Object, id=id)
         return self.get_data(request, o)
 
-    def get_data(self, request: HttpRequest, object):
+    def get_data(self, request: HttpRequest, object) -> dict[str, Any] | None:
         return None
 
 

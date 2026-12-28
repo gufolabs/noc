@@ -7,6 +7,7 @@
 
 # Python modules
 import datetime as dt
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -20,7 +21,7 @@ class Script(BaseGetInventory[APCAOSProfile]):
     cache = True
 
     @staticmethod
-    def part_no_detect(model):
+    def part_no_detect(model) -> str | None:
         if "Smart-UPS RT 6000" in model:  # model == "Smart-UPS RT 6000 XL"
             return "SRT6KRMXLI"
         return None
@@ -35,7 +36,7 @@ class Script(BaseGetInventory[APCAOSProfile]):
             "battery sku": "battery_part_no",
         }
         v = self.cli("upsabout")
-        d = parse_kv(ups_map, v)
+        d: dict[str, Any] = parse_kv(ups_map, v)
         if d.get("mfg_date"):
             try:
                 if len(d["mfg_date"]) == 8:

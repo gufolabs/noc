@@ -182,7 +182,7 @@ class AlarmCard(BaseCard):
         return super().f_managed_object_title(obj)
 
     @classmethod
-    def f_object_console(cls, object):
+    def f_object_console(cls, object) -> str:
         if not object:
             return "--"
         s = {1: "telnet", 2: "ssh", 3: "http", 4: "https"}[object.scheme]

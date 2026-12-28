@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------
 # Various database utilities
 # ---------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ class SQLNode(Q):
         super().__init__(id__rawsql=sql)
 
 
-def SQL(sql):
+def SQL(sql) -> SQLNode:
     """
     Q-style wrapper for SQL statement. Can be used in queryset
     together with Q

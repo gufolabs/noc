@@ -92,7 +92,7 @@ class Span:
         quantile=None,
         headers: dict[str, bytes] | None = None,
         suppress_trace=False,
-    ):
+    ) -> None:
         self.client = client
         self.server = server
         self.service = service
@@ -149,7 +149,7 @@ class Span:
         self.start = time.time()
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, exc_tb) -> bool | None:
         if self.is_sampled or self.hist or self.quantile:
             self.duration = int((perf_counter() - self.ts0) * US)
         if self.hist:

@@ -141,7 +141,7 @@ class Node:
         return ""
 
     @staticmethod
-    def get_bar(percent):
+    def get_bar(percent) -> str:
         return (
             "<div class='bar_wrap'>"
             f"<div class='bar' style='width:{int(percent)}%'>"
@@ -179,7 +179,7 @@ class VRFNode(Node):
         root = Prefix.objects.get(vrf=self.vrf, prefix="0.0.0.0/0")
         self.children.extend(PrefixNode(self.app, p) for p in root.children_set.order_by("prefix"))
 
-    def get_html(self):
+    def get_html(self) -> str:
         return f"<b>VRF {self.vrf.name}</b><br/>RD: {self.vrf.rd}"
 
 
@@ -199,7 +199,7 @@ class PrefixNode(Node):
     def __str__(self):
         return self.prefix
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"<{self.__class__.__name__} {self.prefix}>"
 
     def populate(self) -> None:

@@ -67,7 +67,7 @@ class CfgMetricSourcesDataStream(DataStream):
         return False
 
     @classmethod
-    def on_change(cls, data):
+    def on_change(cls, data) -> bool | None:
         if cls.F_DELETED in data or data["type"] != "managed_object":
             return None
         mo = ManagedObject.get_by_bi_id(data["id"])

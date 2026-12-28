@@ -46,7 +46,7 @@ class InterfaceClassifierLabels:
         return cls._cursor
 
     @staticmethod
-    def get_match_label(category, name, op: str = "=", matched_scope: str = ""):
+    def get_match_label(category, name, op: str = "=", matched_scope: str = "") -> str:
         if matched_scope:
             matched_scope += "::"
         return f"noc::{category}::{name}::{matched_scope}{op}"

@@ -152,7 +152,7 @@ class Card:
         prefix: str,
         config: ManagedObjectTarget | None = None,
         component: ComponentTarget | None = None,
-    ):
+    ) -> Card:
         nodes: dict[str, BaseCDAGNode] = {}
         # Clone nodes
         for node in src.nodes.values():

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # /metrics path
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ TR = str.maketrans('.-"', "___")
 
 @router.get("/metrics", tags=["internal"])
 @router.get("/metrics/", tags=["internal"])
-async def metrics():
+async def metrics() -> PlainTextResponse:
     service = get_service()
     labels = {"service": service.name, "node": config.node}
     if service.pooled:

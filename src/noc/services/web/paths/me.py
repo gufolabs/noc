@@ -22,7 +22,7 @@ router = APIRouter()
 
 
 @router.get("/api/ui/me", response_model=MeResponse, tags=["ui"])
-def get_me(user: Annotated[User, Depends(get_current_user)]):
+def get_me(user: Annotated[User, Depends(get_current_user)]) -> MeResponse:
     label_bg = get_avatar_bg_color(user.id)
     return MeResponse(
         id=str(user.id),

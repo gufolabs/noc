@@ -190,7 +190,7 @@ class ObjectModelApplication(CategoryTreeMixin, ExtDocApplication):
         return {"data": s}
 
     @api.get("^(?P<id>[0-9a-f]{24})/(?P<name>front|rear)/template.svg$", access="read")
-    def api_template(self, request: HttpRequest, id: str, name: str):
+    def api_template(self, request: HttpRequest, id: str, name: str) -> HttpResponse:
         o = self.get_object_or_404(ObjectModel, id=id)
         last_part = o.name.split("|")[-1].strip()
         if name == "rear":

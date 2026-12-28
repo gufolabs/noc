@@ -130,7 +130,7 @@ class AdmDivExtractor(BaseExtractor):
             self.twice_code.append(oktmo)
         return True
 
-    def parent_level(self, ter, kod1, kod2, kod3):
+    def parent_level(self, ter, kod1, kod2, kod3) -> str:
         """
         Creating parent code
 

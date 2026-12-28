@@ -145,7 +145,7 @@ class Script(BaseGetInventory[CiscoIOSXRProfile]):
         # Unknown
         return None, None, None
 
-    def get_transceiver_pid(self, descr):
+    def get_transceiver_pid(self, descr) -> str:
         match = self.rx_trans.search(descr)
         if match:
             return f"Unknown | Transceiver | {match.group(1).upper()}"

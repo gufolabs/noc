@@ -5,12 +5,18 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Standard library
+# Python modules
+import datetime as dt
+
 # Third-party modules
 import pytest
+from bson import encode
 
 # NOC modules
 from noc.core.fm.enum import ActionStatus, AlarmAction
 from noc.core.fm.request import ActionConfig
+from noc.core.timepattern import TimePattern
 from noc.models.activealarm import ActiveAlarm
 from noc.models.ttsystem import TTSystem
 from noc.models.user import User
@@ -145,3 +151,23 @@ def test_escalation_action(
             assert r.document_id is None
         case "sc4":
             assert r.status == ActionStatus.SUCCESS
+
+
+@pytest.mark.parametrize(
+    "pattern",
+    [
+        pytest.param("13", id="str"),
+        pytest.param(["13", "fri"], id="list"),
+    ],
+)
+def test_time_pattern_state_roundtrip(pattern) -> None:
+    """Time patterns must survive the job state round-trip as BSON-safe strings."""
+    ts = dt.datetime(2026, 3, 13, 12, 0)  # a Friday
+    al = ActionLog(action=AlarmAction.LOG, key="k", time_pattern=TimePattern(pattern), timestamp=ts)
+    state = al.get_state()
+    assert state["time_pattern"] is None or isinstance(state["time_pattern"], str)
+    encode({"time_pattern": state["time_pattern"]})  # must be BSON-encodable
+    restored = ActionLog.from_state(state)
+    assert restored.time_pattern is not None
+    assert restored.time_pattern.match(ts)
+    assert restored.is_match(severity=5, timestamp=ts, ack_user=None)

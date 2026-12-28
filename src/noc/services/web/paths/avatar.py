@@ -25,7 +25,7 @@ router = APIRouter()
 
 
 @router.get("/api/ui/avatar/{user_id}", tags=["ui", "avatar"])
-def get_avatar(user_id: str, _: Annotated[User, Depends(get_current_user)]):
+def get_avatar(user_id: str, _: Annotated[User, Depends(get_current_user)]) -> Response:
     avatar = Avatar.objects.filter(user_id=str(user_id)).first()
     if not avatar:
         raise HTTPException(status_code=404)
@@ -39,7 +39,7 @@ def get_avatar(user_id: str, _: Annotated[User, Depends(get_current_user)]):
 def save_avatar(
     user: Annotated[User, Depends(get_current_user)],
     image: Annotated[UploadFile, File()],
-):
+) -> StatusResponse:
     async def read_file() -> bytes:
         return await image.read(config.web.max_avatar_size + 1)
 
@@ -62,7 +62,7 @@ def save_avatar(
 
 
 @router.delete("/api/ui/avatar", response_model=StatusResponse, tags=["ui", "avatar"])
-def delete_avatar(user: Annotated[User, Depends(get_current_user)]):
+def delete_avatar(user: Annotated[User, Depends(get_current_user)]) -> StatusResponse:
     avatar = Avatar.objects.filter(user_id=str(user.id)).first()
     if avatar:
         avatar.delete()

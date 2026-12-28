@@ -134,7 +134,7 @@ class ActivatorAPI(JSONRPCAPI):
         return {"metrics": script.apply_metrics({}), "result": []}
 
     @staticmethod
-    def script_get_label(name: str, credentials, *args, **kwargs):
+    def script_get_label(name: str, credentials, *args, **kwargs) -> str:
         return f"{name} {credentials.get('address', '-')}"
 
     @api
@@ -182,7 +182,7 @@ class ActivatorAPI(JSONRPCAPI):
         return result
 
     @staticmethod
-    def snmp_v1_get_get_label(address: str, community: str, oid: str):
+    def snmp_v1_get_get_label(address: str, community: str, oid: str) -> str:
         return f"{address} {oid}"
 
     @api
@@ -230,7 +230,7 @@ class ActivatorAPI(JSONRPCAPI):
         return result
 
     @staticmethod
-    def snmp_v2_get_get_label(address: str, community: str, oid: str):
+    def snmp_v2_get_get_label(address: str, community: str, oid: str) -> str:
         return f"{address} {oid}"
 
     @api
@@ -308,7 +308,7 @@ class ActivatorAPI(JSONRPCAPI):
         return result
 
     @staticmethod
-    def snmp_v3_get_get_label(address: str, community: str, oid: str):
+    def snmp_v3_get_get_label(address: str, community: str, oid: str) -> str:
         return f"{address} {oid}"
 
     @api
@@ -373,7 +373,7 @@ class ActivatorAPI(JSONRPCAPI):
         return r
 
     @staticmethod
-    def http_get_get_label(url):
+    def http_get_get_label(url) -> str:
         return f"{url}"
 
     @api

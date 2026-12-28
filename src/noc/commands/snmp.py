@@ -98,7 +98,7 @@ class Command(BaseCommand):
         getattr(self, f"handle_{cmd.replace('-', '_')}")(*args, **options)
 
     @staticmethod
-    def parse_credentials(snmp_user: str):
+    def parse_credentials(snmp_user: str) -> User:
         user, *creds = snmp_user.split(":")
         auth, priv = None, None
         if len(creds) >= 2:

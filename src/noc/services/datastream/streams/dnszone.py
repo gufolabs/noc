@@ -208,7 +208,7 @@ class DNSZoneDataStream(DataStream):
         Yield IPv4 PTR records from IPAM
         """
 
-        def ptr(a):
+        def ptr(a) -> str:
             """
             Convert address to full PTR record
             """
@@ -334,7 +334,7 @@ class DNSZoneDataStream(DataStream):
                 )
 
     @classmethod
-    def on_change(cls, data):
+    def on_change(cls, data) -> bool | None:
         """
         DNS Zone changed, increase serial
         """

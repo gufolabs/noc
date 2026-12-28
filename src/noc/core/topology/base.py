@@ -89,7 +89,7 @@ class TopologyBase(ABC):
         raise NotImplementedError
 
     @property
-    def title(self):
+    def title(self) -> str:
         """Map Title."""
         return f"{self.name}"
 

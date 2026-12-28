@@ -134,7 +134,7 @@ class DiagnosticItem(BaseModel):
             is_dirty=is_dirty,
         )
 
-    def reset(self, reason="Reset by"):
+    def reset(self, reason="Reset by") -> None:
         """Reset diagnostic: clean checks and set default state"""
         if self.config.blocked:
             self.state = DiagnosticState.blocked

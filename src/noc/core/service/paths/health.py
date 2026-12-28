@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # /health path
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ router = APIRouter()
 
 @router.get("/health", tags=["internal"])
 @router.get("/health/", tags=["internal"])
-async def health(service: str | None = None):
+async def health(service: str | None = None) -> PlainTextResponse:
     svc = get_service()
     if service and not svc.is_valid_health_check(service):
         return PlainTextResponse(content="Invalid service id", status_code=400)

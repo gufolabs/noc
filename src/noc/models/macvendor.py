@@ -76,7 +76,7 @@ class MACVendor(ModelIdMixin, Document):
 
     @classmethod
     # ty: ignore[incompatible-method-override]  # bulk vendor-DB resync, not mongo Document.update
-    def update(cls):
+    def update(cls) -> None:
         collection = MACVendor._get_collection()
         # Get new values
         logger.info("Fetching new items from %s", cls.DOWNLOAD_URL)

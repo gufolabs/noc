@@ -27,13 +27,13 @@ class Permission:
     def __init__(self) -> None:
         self.app = None
 
-    def queryset(self, request):
+    def queryset(self, request) -> Q:
         """
         Get _Q_ object restricting the list of available objects
         """
         return Q()
 
-    def check(self, app, user, obj=None):
+    def check(self, app, user, obj=None) -> bool:
         """
         Called to check wrether user has access
         For granular permissions obj=None
@@ -48,13 +48,13 @@ class Permission:
         """
         return ""
 
-    def __or__(self, r):
+    def __or__(self, r) -> ORPermission:
         """
         _or_ operator implementation
         """
         return ORPermission(self, r)
 
-    def __and__(self, r):
+    def __and__(self, r) -> ANDPermission:
         """
         _and_ operator implementation
         """
@@ -144,7 +144,7 @@ class HasPerm(Permission):
         super().__init__()
         self.perm = perm
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         if hasattr(self, "perm_id"):
             return f"<HasPerm '{self.perm_id}' object at 0x{id(self):x}>"
         return f"<HasPerm object at 0x{id(self):x}>"

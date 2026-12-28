@@ -69,7 +69,7 @@ class MetricConfig:
         self.ifindex: int = ifindex
         self.service: int = service
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"<MetricConfig #{self.id} {self.metric}>"
 
 
@@ -278,7 +278,7 @@ class MetricScriptBase(type):
     rx_mt_name = re.compile("[^a-z0-9]+")
 
     @classmethod
-    def get_snmp_handler_name(mcs, metric):
+    def get_snmp_handler_name(mcs, metric) -> str:
         """
         Generate python function name
         """
