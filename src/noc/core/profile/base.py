@@ -673,7 +673,7 @@ class BaseProfile(metaclass=BaseProfileMetaclass):
         name = name.split(".")[0]
         return name.split(":")[0]
 
-    def get_interface_names(self, name):
+    def get_interface_names(self, name) -> list[str]:
         """
         Return possible alternative interface names,
         i.e. for LLDP discovery *Local* method

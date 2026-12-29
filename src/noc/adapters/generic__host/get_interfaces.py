@@ -147,7 +147,7 @@ class Script(BaseGetInterfaces[GenericHostProfile]):
                     r[int(ifindex)] = int(att_pc)
         return r
 
-    def get_enabled_proto(self):
+    def get_enabled_proto(self) -> dict[str, Any]:
         return {}
 
     def get_ip_ifaces(self) -> dict[int, list[IPv4]]:

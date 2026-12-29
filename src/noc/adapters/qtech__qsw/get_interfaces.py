@@ -57,16 +57,16 @@ class Script(BaseGetInterfaces[QtechQSWProfile]):
         "t": "physical",  # TenGigabitEthernet
     }
 
-    def get_portchannels(self):
+    def get_portchannels(self) -> dict[str, Any]:
         return {}
 
-    def get_ospfint(self):
+    def get_ospfint(self) -> list[str]:
         return []
 
-    def get_ripint(self):
+    def get_ripint(self) -> list[str]:
         return []
 
-    def get_bgpint(self):
+    def get_bgpint(self) -> list[str]:
         return []
 
     def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:

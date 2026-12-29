@@ -9,6 +9,7 @@
 from contextlib import ExitStack
 from importlib.resources import as_file, files
 from pathlib import Path
+from typing import Any
 
 # Third-party modules
 import demjson3
@@ -25,7 +26,7 @@ PM_TEMPLATES = files("noc.services.web.apps.pm.ddash").joinpath("templates")
 class JinjaDashboard(BaseDashboard):
     template = None
 
-    def get_context(self):
+    def get_context(self) -> dict[str, Any]:
         """
         Context for render template
         """

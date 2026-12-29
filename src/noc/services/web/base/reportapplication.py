@@ -187,7 +187,7 @@ class ReportByConfigApplication(Application):
         r["params"]["report_id"] = self.report_id
         return r
 
-    def get_permissions(self):
+    def get_permissions(self) -> set[str]:
         return set()
 
 

@@ -38,10 +38,10 @@ class Script(BaseGetInterfaces[_3Com4500Profile]):
         "Po": "aggregated",  # Aggregated
     }
 
-    def get_ospfint(self):
+    def get_ospfint(self) -> list[str]:
         return []
 
-    def get_ripint(self):
+    def get_ripint(self) -> list[str]:
         return []
 
     def execute(self, **kwargs: Any) -> list[GetInterfaces]:

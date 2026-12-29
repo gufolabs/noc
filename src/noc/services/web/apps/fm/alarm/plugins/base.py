@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from gufo.loader import Loader
 
@@ -18,7 +21,7 @@ class AlarmPlugin:
     def __init__(self, app) -> None:
         self.app = app
 
-    def get_data(self, alarm, config):
+    def get_data(self, alarm, config) -> dict[str, Any]:
         """
         Process alarm and return additional data
         to be added to the alarm data.

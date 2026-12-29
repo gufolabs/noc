@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 
 class OverlayHandler:
     def __init__(self, **config) -> None:
@@ -14,7 +17,7 @@ class OverlayHandler:
         Overlay configuration will be passed
         """
 
-    def handle(self, bbox=None, **kwargs):
+    def handle(self, bbox=None, **kwargs) -> list[dict[str, Any]]:
         """
         Re
         Returns:

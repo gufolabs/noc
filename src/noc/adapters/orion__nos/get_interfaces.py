@@ -106,7 +106,7 @@ class Script(BaseGetInterfaces[OrionNOSProfile]):
             return []
         return []
 
-    def get_stp(self):
+    def get_stp(self) -> list[str]:
         # Need more examples
         return []
         # try:

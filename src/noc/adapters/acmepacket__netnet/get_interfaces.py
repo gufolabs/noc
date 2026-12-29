@@ -7,6 +7,9 @@
 
 # NOC modules
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces
 
@@ -19,12 +22,12 @@ class Script(BaseGetInterfaces[AcmePacketNetNetProfile]):
     MAX_REPETITIONS = 20
     MAX_GETNEXT_RETIRES = 1
 
-    def get_switchport(self):
+    def get_switchport(self) -> dict[str, Any]:
         return {}
 
-    def get_portchannels(self):
+    def get_portchannels(self) -> dict[str, Any]:
         return {}
 
-    def get_ip_ifaces(self):
+    def get_ip_ifaces(self) -> dict[str, Any]:
         # Stuck SNMP when getting oids
         return {}
