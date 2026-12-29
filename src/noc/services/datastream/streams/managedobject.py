@@ -8,6 +8,7 @@
 # Python modules
 import operator
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 from typing import Any
 
 # Third-party modules
@@ -510,7 +511,9 @@ class ManagedObjectDataStream(DataStream):
         }
 
     @classmethod
-    def iter_formats(cls):
+    def iter_formats(
+        cls,
+    ) -> Iterable[tuple[str, Callable[[dict[str, Any]], Iterable[dict[str, Any]]]]]:
         yield "topology", cls.iter_topology
         yield from super().iter_formats()
 

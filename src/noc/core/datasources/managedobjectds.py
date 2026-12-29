@@ -283,7 +283,7 @@ class ManagedObjectDS(BaseDataSource):
         return await super().query(*args, fields=fields, **kwargs)
 
     @classmethod
-    def iter_ds_fields(cls):
+    def iter_ds_fields(cls) -> Iterable[FieldInfo]:
         yield from super().iter_ds_fields()
         # Remote System
         for rs in RemoteSystem.objects.filter():
@@ -509,6 +509,8 @@ class ManagedObjectDS(BaseDataSource):
             if f_query_name in q_fields:
                 continue
             if f.is_caps and (not fields or "caps" in fields or f.name in fields):
+                if not f.internal_name:
+                    continue
                 if is_objectid(f.internal_name):
                     c = Capability.get_by_id(f.internal_name)
                 else:

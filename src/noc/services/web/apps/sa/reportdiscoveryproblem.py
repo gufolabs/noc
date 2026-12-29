@@ -5,6 +5,10 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from collections.abc import Iterator
+from typing import Any
+
 # Third-party modules
 from django import forms
 from pymongo import ReadPreference
@@ -68,7 +72,7 @@ class ReportDiscoveryProblem:
             pipeline.append({"$match": {"job.problems": {"$exists": True, "$ne": {}}}})
         return pipeline
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[dict[str, Any]]:
         for p in self.mos_pools:
             if p is None:
                 continue

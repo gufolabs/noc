@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from collections.abc import Callable
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from contextvars import ContextVar
 
@@ -14,7 +14,7 @@ cv_oid_rule_resolver: ContextVar[Callable | None] = ContextVar("cv_oid_rule_reso
 
 
 @contextmanager
-def with_resolver(resolver):
+def with_resolver(resolver) -> Generator[None]:
     """OIDRule resolver context.
 
     Args:

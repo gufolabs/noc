@@ -12,6 +12,7 @@ import operator
 import types
 import zlib
 from collections import defaultdict
+from collections.abc import Generator
 from io import StringIO
 from time import perf_counter
 from typing import Any
@@ -133,7 +134,7 @@ class MODiscoveryJob(PeriodicJob):
         return True
 
     @contextlib.contextmanager
-    def check_timer(self, name):
+    def check_timer(self, name) -> Generator[None]:
         t = perf_counter()
         yield
         self.check_timings.append((name, perf_counter() - t))

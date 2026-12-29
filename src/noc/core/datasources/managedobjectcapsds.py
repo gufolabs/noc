@@ -44,7 +44,7 @@ class ManagedObjectCapsDS(BaseDataSource):
     fields = [FieldInfo(name="managed_object_id", type=FieldType.UINT), FieldInfo(name="all_caps")]
 
     @classmethod
-    def iter_ds_fields(cls):
+    def iter_ds_fields(cls) -> Iterable[FieldInfo]:
         yield from super().iter_ds_fields()
         for c_id, c_type, c_name in get_capabilities():
             yield FieldInfo(name=c_name, type=c_type, internal_name=str(c_id))
@@ -98,6 +98,8 @@ class ManagedObjectCapsDS(BaseDataSource):
     ) -> AsyncIterable[tuple[int, str, Any]]:
         q_caps = {}
         for f in cls.iter_ds_fields():
+            if not f.internal_name:
+                continue
             c = (
                 Capability.get_by_id(f.internal_name)
                 if is_objectid(f.internal_name)

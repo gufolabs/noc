@@ -8,6 +8,7 @@
 # Python modules
 import operator
 import string
+from collections.abc import Iterator
 from contextlib import suppress
 from random import choices
 from time import perf_counter
@@ -144,7 +145,7 @@ class Model(metaclass=ModelBase):
         return name
 
     @classmethod
-    def iter_create_sql(cls):
+    def iter_create_sql(cls) -> Iterator[tuple[str, str]]:
         """
         Yields (field name, db  type) for all model's fields
         Returns:
@@ -735,7 +736,7 @@ class DictionaryModel(Model, metaclass=DictionaryBase):
         return f"CREATE OR REPLACE VIEW {view} AS SELECT {r} FROM {src} GROUP BY {', '.join(cls._meta.primary_key)}"
 
     @classmethod
-    def iter_create_sql(cls, is_dictionary: bool = False):
+    def iter_create_sql(cls, is_dictionary: bool = False) -> Iterator[tuple[str, str]]:
         """
         Yields (field name, db  type) for all model's fields
         Returns:

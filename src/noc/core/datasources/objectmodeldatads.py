@@ -44,7 +44,7 @@ class ObjectModelDataDS(BaseDataSource):
     ]
 
     @classmethod
-    def iter_ds_fields(cls):
+    def iter_ds_fields(cls) -> Iterable[FieldInfo]:
         yield from super().iter_ds_fields()
         for mi in ModelInterface.objects.filter():
             if not mi.attrs:

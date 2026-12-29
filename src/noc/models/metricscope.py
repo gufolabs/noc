@@ -123,7 +123,7 @@ class MetricScope(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
                 default_value = getattr(config.clickhouse, f"default_{t.field_type}", None)
             yield t.field_name, t.field_type, "", default_value or ""
 
-    def iter_fields(self):
+    def iter_fields(self) -> Iterator[tuple[str | None, str, str, str | int | float]]:
         """Yield (field_name, field_type, materialized_expr, default_expr) tuples"""
 
         yield "date", "Date", "", ""

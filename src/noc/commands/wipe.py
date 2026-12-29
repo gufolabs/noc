@@ -8,6 +8,7 @@
 # Python modules
 import argparse
 import sys
+from collections.abc import Generator
 from contextlib import contextmanager, suppress
 
 # NOC modules
@@ -134,7 +135,7 @@ class Command(BaseCommand):
                         error_report()
 
     @contextmanager
-    def log(self, message, newline: bool = False):
+    def log(self, message, newline: bool = False) -> Generator[None]:
         """
         Progress log wrapper. Usage:
         with self.log(message):

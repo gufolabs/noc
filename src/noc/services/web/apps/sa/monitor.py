@@ -9,6 +9,8 @@
 # Python modules
 import re
 import zlib
+from collections.abc import Iterator
+from typing import Any
 
 # Third-party modules
 from django.http import HttpRequest
@@ -162,7 +164,7 @@ class JobF:
             self.pipeline.append({"$limit": k.stop - k.start})
         return self
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[dict[str, Any]]:
         assert self.mos_filter is not None
         mos_ids = list(self.mos_filter.values_list("id", flat=True))
         self.pipeline = [{"$match": {Job.ATTR_KEY: {"$in": mos_ids}}}, *self.pipeline]

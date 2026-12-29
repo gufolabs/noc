@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from collections.abc import Iterator
+
 # Third-party modules
 import progressbar
 
@@ -16,7 +19,7 @@ from noc.models.networksegment import NetworkSegment
 BATCH_SIZE = 5000
 
 
-def iter_ids_batch():
+def iter_ids_batch() -> Iterator[NetworkSegment]:
     match = {}
     while True:
         cursor = (

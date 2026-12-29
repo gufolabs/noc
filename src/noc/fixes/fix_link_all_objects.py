@@ -7,6 +7,7 @@
 
 # Python modules
 import time
+from collections.abc import Iterator
 
 # Third-party modules
 import progressbar
@@ -18,7 +19,7 @@ from noc.models.managedobject import ManagedObject
 BATCH_SIZE = 100
 
 
-def iter_ids_batch():
+def iter_ids_batch() -> Iterator[Link]:
     match = {}
     while True:
         print(match)

@@ -10,7 +10,7 @@ import inspect
 import os
 import re
 import warnings
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Any, cast
 
 # NOC modules
@@ -230,7 +230,7 @@ class BaseConfig(metaclass=ConfigBase):
         self._params_order = sorted(self._params, key=lambda x: self._params[x].param_number)
         self._rewritten_params = self._get_rewritten_params()
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[str]:
         """Iterate over known configuration parameter names.
 
         Yields:

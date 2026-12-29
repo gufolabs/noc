@@ -13,7 +13,7 @@ import datetime as dt
 import logging
 import operator
 import time
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from typing import Any, Self, cast
 
@@ -770,7 +770,7 @@ class AlarmJob:
             yield from self.iter_consequence(alarm)
 
     @classmethod
-    def iter_consequence(cls, alarm: ActiveAlarm):
+    def iter_consequence(cls, alarm: ActiveAlarm) -> Iterator[ActiveAlarm]:
         """Iter Alarm consequence"""
         if alarm.root:
             return

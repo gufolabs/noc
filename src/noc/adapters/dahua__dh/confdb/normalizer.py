@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Dahua.DH config normalizer
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from collections.abc import Iterator
 
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, deferable, match
@@ -137,7 +140,7 @@ class DHNormalizer(BaseNormalizer):
             yield
 
     @match("table", "Encode", "0", ANY, ANY, "Video", "BitRate", ANY)
-    def normalize_bitrate(self, tokens):
+    def normalize_bitrate(self, tokens) -> Iterator[None]:
         name = self.get_channel_name(tokens[3], tokens[4])
         if name:
             self.set_context(f"{name}_bitrate", tokens[7])

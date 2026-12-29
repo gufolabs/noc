@@ -456,7 +456,7 @@ class NetworkSegment(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docum
         Get all segments related to same VLAN domains
         """
 
-        def iter_segments(ps):
+        def iter_segments(ps) -> Iterator[NetworkSegment]:
             # Return segment
             yield ps
             # Iterate and recurse over all non vlan-border children

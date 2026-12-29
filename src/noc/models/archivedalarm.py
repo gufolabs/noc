@@ -260,7 +260,7 @@ class ArchivedAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         #     )
         return a
 
-    def iter_consequences(self):
+    def iter_consequences(self) -> Iterator[ArchivedAlarm]:
         """
         Generator yielding all consequences alarm
         """

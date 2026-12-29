@@ -11,6 +11,7 @@ import socket
 import struct
 from ast import literal_eval
 from collections import defaultdict
+from collections.abc import Iterator
 from datetime import datetime
 
 
@@ -51,7 +52,7 @@ class BaseField:
         """
         self.name = name
 
-    def iter_create_sql(self):
+    def iter_create_sql(self) -> Iterator[tuple[str | None, str]]:
         """
         Yields (field name, db type) for all nested fields
 
@@ -271,7 +272,7 @@ class MaterializedField(BaseField):
     def get_db_type(self, name=None):
         return self.field_type.get_db_type()
 
-    def iter_create_sql(self):
+    def iter_create_sql(self) -> Iterator[tuple[str | None, str]]:
         yield self.name, f"{self.get_db_type()} MATERIALIZED {self.expression}"
 
 
@@ -385,7 +386,7 @@ class MapField(BaseField):
 class NestedField(ArrayField):
     db_type = "Nested"
 
-    def iter_create_sql(self):
+    def iter_create_sql(self) -> Iterator[tuple[str, str]]:
         for nested_field in self.field_type._meta.ordered_fields:
             yield f"{self.name}.{nested_field.name}", self.get_db_type(nested_field.name)
 
