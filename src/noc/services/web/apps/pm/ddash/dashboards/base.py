@@ -6,8 +6,6 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-
-# Python modules
 import logging
 from importlib.resources import files
 from importlib.resources.abc import Traversable
