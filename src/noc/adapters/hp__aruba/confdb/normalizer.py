@@ -7,6 +7,8 @@
 
 # Python modules
 import re
+from collections.abc import Callable, Iterator
+from typing import Any
 
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, deferable, match
@@ -17,21 +19,21 @@ rx_multi_split = re.compile(r"\d+([km])")
 
 class ArubaOSNormalizer(BaseNormalizer):
     @match("hostname", REST)
-    def normalize_hostname(self, tokens):
+    def normalize_hostname(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_hostname(" ".join(tokens[1:]))
 
     @match("vlan", ANY)
-    def normalize_vlan(self, tokens):
+    def normalize_vlan(self, tokens) -> Iterator[tuple[Any, ...]]:
         if tokens[1] != "database":
             for vid in ranges_to_list(tokens[1]):
                 yield self.make_vlan_id(vlan_id=vid)
 
     @match("vlan", ANY, "name", REST)
-    def normalize_vlan_name(self, tokens):
+    def normalize_vlan_name(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_vlan_name(vlan_id=tokens[1], name=" ".join(tokens[3:]))
 
     @match("interface", ANY)
-    def normalize_interface_name(self, tokens):
+    def normalize_interface_name(self, tokens) -> Iterator[tuple[Any, ...]]:
         if "." in tokens[1]:
             pass
         #     ifname, unit = tokens[1].split(".")
@@ -44,18 +46,20 @@ class ArubaOSNormalizer(BaseNormalizer):
             yield self.make_interface(interface=self.interface_name(tokens[1]))
 
     @match("interface", ANY, "shutdown")
-    def normalize_interface_status(self, tokens):
+    def normalize_interface_status(self, tokens) -> Iterator[tuple[Any, ...]]:
         if "." not in tokens[1]:
             yield self.make_interface_admin_status(
                 interface=self.interface_name(tokens[1]), admin_status=False
             )
 
     @match("interface", ANY, "mtu", ANY)
-    def normalize_interface_mtu(self, tokens):
+    def normalize_interface_mtu(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_mtu(interface=self.interface_name(tokens[1]), mtu=tokens[3])
 
     @match("interface", ANY, "description", REST)
-    def normalize_interface_description(self, tokens):
+    def normalize_interface_description(
+        self, tokens
+    ) -> Iterator[tuple[Any, ...] | Callable[[], Iterator[tuple[Any, ...]]] | None]:
         if "." in tokens[1]:
             # ifname, unit = tokens[1].split(".")
             # yield self.make_unit_description(

@@ -7,6 +7,8 @@
 
 # Python modules
 import re
+from collections.abc import Callable, Iterator
+from typing import Any
 
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, match
@@ -47,38 +49,38 @@ class VRPNormalizer(BaseNormalizer):
 
     #  Systems
     @match("sysname", ANY)
-    def normalize_hostname(self, tokens):
+    def normalize_hostname(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_hostname(tokens[1])
 
     @match("undo", "http", "server", "enable")
-    def normalize_http_server(self, tokens):
+    def normalize_http_server(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_protocols_http()
 
     @match("undo", "http", "secure-server", "enable")
-    def normalize_https_server(self, tokens):
+    def normalize_https_server(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_protocols_https()
 
     @match("aaa", "local-user", ANY, "privilege", "level", ANY)
-    def normalize_username_access_level(self, tokens):
+    def normalize_username_access_level(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_user_class(username=tokens[2], class_name=f"level-{tokens[5]}")
 
     @match("aaa", "local-user", ANY, "password", REST)
-    def normalize_username_password(self, tokens):
+    def normalize_username_password(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_user_encrypted_password(username=tokens[2], password=" ".join(tokens[4:]))
 
     @match("ntp-service", "unicast-server", REST)
-    def normalize_ntp_server(self, tokens):
+    def normalize_ntp_server(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_ntp_server_address(name=tokens[2], address=tokens[2])
         yield self.make_ntp_server_mode(name=tokens[2], mode="client")
 
     @match("#", "ntp-service", "unicast-server", REST)
     @match("aaa", "ntp-service", "unicast-server", REST)
-    def normalize_ntp_server_aaa(self, tokens):
+    def normalize_ntp_server_aaa(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_ntp_server_address(name=tokens[3], address=tokens[3])
         yield self.make_ntp_server_mode(name=tokens[3], mode="client")
 
     @match("vlan", "batch", REST)
-    def normalize_vlan_id_batch(self, tokens):
+    def normalize_vlan_id_batch(self, tokens) -> Iterator[tuple[Any, ...]]:
         """
         vlan batch 3 99 102 401 to 448 501 to 549  format
         """
@@ -97,16 +99,16 @@ class VRPNormalizer(BaseNormalizer):
             yield self.make_vlan_id(vlan_id=v)
 
     @match("vlan", ANY)
-    def normalize_vlan_id(self, tokens):
+    def normalize_vlan_id(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_vlan_id(vlan_id=tokens[1])
 
     @match("vlan", ANY, "description", REST)
-    def normalize_vlan_description(self, tokens):
+    def normalize_vlan_description(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_vlan_description(vlan_id=tokens[1], description=" ".join(tokens[3:]))
 
     # Interfaces
     @match("interface", ANY)
-    def normalize_interface(self, tokens):
+    def normalize_interface(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         unit_name = if_name
         if "." not in tokens[1]:
@@ -122,19 +124,19 @@ class VRPNormalizer(BaseNormalizer):
             )
 
     @match("interface", ANY, "mpls")
-    def normalize_interface_mpls(self, tokens):
+    def normalize_interface_mpls(self, tokens) -> Iterator[tuple[Any, ...]]:
         if "." not in tokens[1]:
             if_name = self.interface_name(tokens[1])
             yield self.make_unit_mpls(interface=if_name, unit=if_name)
 
     @match("interface", ANY, "mpls", "ldp")
-    def normalize_interface_mpls_ldp(self, tokens):
+    def normalize_interface_mpls_ldp(self, tokens) -> Iterator[tuple[Any, ...]]:
         if "." not in tokens[1]:
             if_name = self.interface_name(tokens[1])
             yield self.make_ldp_interface(interface=if_name)
 
     @match("interface", ANY, "description", REST)
-    def normalize_interface_description(self, tokens):
+    def normalize_interface_description(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         unit_name = if_name
         if "." not in tokens[1]:
@@ -148,31 +150,31 @@ class VRPNormalizer(BaseNormalizer):
         )
 
     @match("interface", ANY, "port-security", "max-mac-num", ANY)
-    def normalize_port_security(self, tokens):
+    def normalize_port_security(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_unit_port_security_max_mac(
             interface=self.interface_name(tokens[1]), limit=tokens[4]
         )
 
     @match("interface", ANY, "broadcast-suppression", ANY)
-    def normalize_port_storm_control_broadcast(self, tokens):
+    def normalize_port_storm_control_broadcast(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_storm_control_broadcast_level(
             interface=self.interface_name(tokens[1]), level=tokens[3]
         )
 
     @match("interface", ANY, "multicast-suppression", ANY)
-    def normalize_port_storm_control_multicast(self, tokens):
+    def normalize_port_storm_control_multicast(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_storm_control_multicast_level(
             interface=self.interface_name(tokens[1]), level=tokens[3]
         )
 
     @match("interface", ANY, "unicast-suppression", ANY)
-    def normalize_port_storm_control_unicast(self, tokens):
+    def normalize_port_storm_control_unicast(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_storm_control_unicast_level(
             interface=self.interface_name(tokens[1]), level=tokens[3]
         )
 
     @match("interface", ANY, "stp", "cost", ANY)
-    def normalize_stp_cost(self, tokens):
+    def normalize_stp_cost(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_spanning_tree_interface_cost(
             interface=self.interface_name(tokens[1]), cost=tokens[4]
         )
@@ -180,49 +182,49 @@ class VRPNormalizer(BaseNormalizer):
     # Protocols
 
     @match("interface", ANY, "bpdu", ANY)
-    def normalize_interface_bpdu(self, tokens):
+    def normalize_interface_bpdu(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_ethernet_bpdu(
             interface=self.interface_name(tokens[1]), enabled=tokens[3] == "enable"
         )
 
     @match("interface", ANY, "loopback-detect", "enable")
-    def normalize_interface_no_loop_detect(self, tokens):
+    def normalize_interface_no_loop_detect(self, tokens) -> Iterator[tuple[Any, ...]]:
         if not self.get_context("loop_detect_disabled"):
             if_name = self.interface_name(tokens[1])
             yield self.make_loop_detect_interface(interface=if_name)
 
     @match("enable", "lldp")
-    def normalize_enable_lldp(self, tokens):
+    def normalize_enable_lldp(self, tokens) -> Iterator[tuple[Any, ...]]:
         self.set_context("lldp_disabled", False)
         yield self.make_global_lldp_status(status=True)
 
     @match("interface", ANY, "undo", "lldp", "enable")
-    def normalize_interface_lldp_enable(self, tokens):
+    def normalize_interface_lldp_enable(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_lldp_interface_disable(interface=self.interface_name(tokens[1]))
 
     @match("enable", "stp")
-    def normalize_enable_stp(self, tokens):
+    def normalize_enable_stp(self, tokens) -> Iterator[tuple[Any, ...]]:
         self.set_context("stp_disabled", False)
         yield self.make_global_spanning_tree_status(status=True)
 
     @match("interface", ANY, "stp", "disable")
-    def normalize_interface_stp_status(self, tokens):
+    def normalize_interface_stp_status(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_spanning_tree_interface_disable(interface=self.interface_name(tokens[1]))
 
     @match("interface", ANY, "stp", "bpdu-filter", "enable")
-    def normalize_interface_stp_bpdu_filter(self, tokens):
+    def normalize_interface_stp_bpdu_filter(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_spanning_tree_interface_bpdu_filter(
             interface=self.interface_name(tokens[1]), enabled=True
         )
 
     @match("interface", ANY, "undo", "negotiation", "auto")
-    def normalize_interface_negotiation(self, tokens):
+    def normalize_interface_negotiation(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_ethernet_autonegotiation(
             interface=self.interface_name(tokens[1]), mode="manual"
         )
 
     @match("interface", ANY, "eth-trunk", ANY)
-    def normalize_interface_lag_member(self, tokens):
+    def normalize_interface_lag_member(self, tokens) -> Iterator[tuple[Any, ...]]:
         lag_name = f"Eth-Trunk{tokens[3]}"
         yield self.make_interface_lag_members(
             member_interface_name=self.interface_name(tokens[1]), interface=lag_name
@@ -240,12 +242,12 @@ class VRPNormalizer(BaseNormalizer):
 
     # Unit
     @match("interface", ANY, "port", "hybrid", "pvid", "vlan", ANY)
-    def normalize_switchport_untagged(self, tokens):
+    def normalize_switchport_untagged(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_switchport_untagged(interface=if_name, unit=if_name, vlan_filter=tokens[6])
 
     @match("interface", ANY, "port", "default", "vlan", ANY)
-    def normalize_switchport_default_vlan(self, tokens):
+    def normalize_switchport_default_vlan(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_switchport_untagged(interface=if_name, unit=if_name, vlan_filter=tokens[5])
 
@@ -256,7 +258,7 @@ class VRPNormalizer(BaseNormalizer):
 
     @match("interface", ANY, "port", "hybrid", "tagged", "vlan", REST)
     @match("interface", ANY, "port", "trunk", "allow-pass", "vlan", REST)
-    def normalize_switchport_tagged(self, tokens):
+    def normalize_switchport_tagged(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_switchport_tagged(
             interface=if_name,
@@ -265,19 +267,19 @@ class VRPNormalizer(BaseNormalizer):
         )
 
     @match("interface", ANY, "undo", "port", "hybrid", "vlan", ANY)
-    def normalize_switchport_undo_default_vlan(self, tokens):
+    def normalize_switchport_undo_default_vlan(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_virtual_router_interface_untagged_disabled(interface=if_name)
 
     # Interfaces
     @match("interface", "vlan", ANY)
-    def normalize_interface_vlan(self, tokens):
+    def normalize_interface_vlan(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(f"Vlanif{tokens[2]} ")
         yield self.make_unit_description(interface=if_name, unit=if_name, description="")
 
     @match("interface", "vlan", ANY, "ip", "address", ANY, ANY, "sub")
     @match("interface", "vlan", ANY, "ip", "address", ANY, ANY)
-    def normalize_vlan_ip(self, tokens):
+    def normalize_vlan_ip(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(f"Vlanif{tokens[2]} ")
         yield self.make_unit_inet_address(
             interface=if_name, unit=if_name, address=self.to_prefix(tokens[5], tokens[6])
@@ -285,7 +287,7 @@ class VRPNormalizer(BaseNormalizer):
 
     @match("interface", ANY, "ip", "address", ANY, ANY, "sub")
     @match("interface", ANY, "ip", "address", ANY, ANY)
-    def normalize_interface_ip(self, tokens):
+    def normalize_interface_ip(self, tokens) -> Iterator[tuple[Any, ...]]:
         if tokens[4] == "auto":
             # IPv6 link-local
             return
@@ -306,26 +308,26 @@ class VRPNormalizer(BaseNormalizer):
         # )
 
     @match("ip", "route-static", ANY, ANY, ANY)
-    def normalize_default_gateway(self, tokens):
+    def normalize_default_gateway(self, tokens) -> Iterator[tuple[Any, ...]]:
         if is_ipv4(tokens[4]):
             yield self.make_inet_static_route_next_hop(
                 route=self.to_prefix(tokens[2], tokens[3]), next_hop=tokens[4]
             )
 
     @match("ip", "vpn-instance", ANY)
-    def normalize_vpn_instance(self, tokens):
+    def normalize_vpn_instance(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_forwarding_instance_type(instance=tokens[2], type="vrf")
 
     @match("ip", "vpn-instance", ANY, "route-distinguisher", ANY)
     @match("ip", "vpn-instance", ANY, "ipv4-family", "route-distinguisher", ANY)
-    def normalize_vpn_instance_rd(self, tokens):
+    def normalize_vpn_instance_rd(self, tokens) -> Iterator[tuple[Any, ...]]:
         if tokens[3] == "ipv4-family":
             yield self.make_forwarding_instance_rd(instance=tokens[2], rd=tokens[5])
         else:
             yield self.make_forwarding_instance_rd(instance=tokens[2], rd=tokens[4])
 
     @match("ip", "vpn-instance", ANY, "ipv4-family", "vpn-target", REST)
-    def normalize_vpn_instance_ipv4_rt(self, tokens):
+    def normalize_vpn_instance_ipv4_rt(self, tokens) -> Iterator[tuple[Any, ...]]:
         if tokens[-1] == "import-extcommunity":
             for token in tokens[5:-1]:
                 yield self.make_forwarding_instance_import_target(instance=tokens[2], target=token)
@@ -334,7 +336,7 @@ class VRPNormalizer(BaseNormalizer):
                 yield self.make_forwarding_instance_export_target(instance=tokens[2], target=token)
 
     @match("ip", "vpn-instance", ANY, "vpn-target", REST)
-    def normalize_vpn_instance_rt(self, tokens):
+    def normalize_vpn_instance_rt(self, tokens) -> Iterator[tuple[Any, ...]]:
         if tokens[-1] == "import-extcommunity":
             for token in tokens[4:-1]:
                 yield self.make_forwarding_instance_import_target(instance=tokens[2], target=token)
@@ -343,7 +345,9 @@ class VRPNormalizer(BaseNormalizer):
                 yield self.make_forwarding_instance_export_target(instance=tokens[2], target=token)
 
     @match("interface", ANY, "ip", "binding", "vpn-instance", ANY)
-    def normalize_interface_vpn_instance_binding(self, tokens):
+    def normalize_interface_vpn_instance_binding(
+        self, tokens
+    ) -> Iterator[tuple[Any, ...] | Callable[[], Iterator[tuple[Any, ...]]] | None]:
         if_name = self.interface_name(tokens[1])
         unit_name = if_name
         if "." in if_name:
@@ -374,7 +378,9 @@ class VRPNormalizer(BaseNormalizer):
     @match("interface", ANY, "mpls", "l2vc", ANY, ANY, "raw")
     @match("interface", ANY, "mpls", "l2vc", ANY, ANY, "mtu", ANY)
     @match("interface", ANY, "mpls", "l2vc", ANY, ANY)
-    def normalize_interface_l2vc(self, tokens):
+    def normalize_interface_l2vc(
+        self, tokens
+    ) -> Iterator[tuple[Any, ...] | Callable[[], Iterator[tuple[Any, ...]]] | None]:
         if_name = self.interface_name(tokens[1])
         unit_name = if_name
         if "." in if_name:
@@ -430,19 +436,21 @@ class VRPNormalizer(BaseNormalizer):
 
     @match("vsi", ANY)
     @match("vsi", ANY, ANY)
-    def normalize_vsi_instance(self, tokens):
+    def normalize_vsi_instance(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_forwarding_instance_type(instance=tokens[1], type="vpls")
 
     @match("vsi", ANY, ANY, "pwsignal", "ldp", "vsi-id", ANY)
-    def normalize_vsi_vpn_id(self, tokens):
+    def normalize_vsi_vpn_id(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_forwarding_instance_vpn_id(instance=tokens[1], vpn_id=tokens[6])
 
     @match("vsi", ANY, ANY, "pwsignal", "ldp", "peer", ANY)
-    def normalize_vsi_ldp_lsp_address(self, tokens):
+    def normalize_vsi_ldp_lsp_address(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_mpls_lsp_to_address(instance=tokens[1], address=tokens[6])
 
     @match("interface", ANY, "l2", "binding", "vsi", ANY)
-    def normalize_interface_vsi_binding(self, tokens):
+    def normalize_interface_vsi_binding(
+        self, tokens
+    ) -> Iterator[tuple[Any, ...] | Callable[[], Iterator[tuple[Any, ...]]] | None]:
         if_name = self.interface_name(tokens[1])
         unit_name = if_name
         if "." in if_name:
@@ -491,20 +499,20 @@ class VRPNormalizer(BaseNormalizer):
             )
 
     @match("interface", ANY, "vrrp", "vrid", ANY, "virtual-ip", ANY)
-    def normalize_vrrp_group(self, tokens):
+    def normalize_vrrp_group(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_vrrp_group(group=tokens[4])
         yield self.make_vrrp_address(group=tokens[4], address=tokens[6])
 
     @match("interface", ANY, "vrrp", "vrid", ANY, "authentication-mode", "md5", ANY)
-    def normalize_vrrp_address(self, tokens):
+    def normalize_vrrp_address(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_vrrp_md5_key(group=tokens[4], key=tokens[7])
 
     @match("interface", ANY, "vrrp", "vrid", ANY, "priority", ANY)
-    def normalize_vrrp_priority(self, tokens):
+    def normalize_vrrp_priority(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_vrrp_interface(group=tokens[4], interface=tokens[1])
         yield self.make_vrrp_priority(group=tokens[4], priority=tokens[6])
 
     @match("interface", ANY, "vrrp", "vrid", ANY, "preempt-mode", "timer", "delay", ANY)
-    def normalize_vrrp_preempt_timer(self, tokens):
+    def normalize_vrrp_preempt_timer(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_vrrp_preempt(group=tokens[4], enabled=True)
         yield self.make_vrrp_preempt_timer(group=tokens[4], timer=tokens[8])

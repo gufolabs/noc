@@ -5,6 +5,10 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from collections.abc import Iterator
+from typing import Any
+
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, match
 from noc.core.confdb.syntax.patterns import INTEGER, IP_ADDRESS
@@ -60,12 +64,12 @@ def get_medium_type(tokens) -> str:
 
 class DLinkDxSNormalizer(BaseNormalizer):
     @match("config", "command_prompt", ANY)
-    def normalize_hostname(self, tokens):
+    def normalize_hostname(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_hostname(tokens[2])
         yield self.make_prompt(tokens[2])
 
     @match("config", "ports", REST)
-    def normalize_interface(self, tokens):
+    def normalize_interface(self, tokens) -> Iterator[tuple[Any, ...]]:
         # config ports 1:1-1:5,1:8 medium_type copper speed auto
         # capability_advertised  10_half 10_full 100_half 100_full 1000_full
         # flow_control disable learning enable state enable mdix auto description SOMEDESCR
@@ -103,15 +107,15 @@ class DLinkDxSNormalizer(BaseNormalizer):
                     )
 
     @match("enable", "sntp")
-    def normalize_enable_sntp(self, tokens):
+    def normalize_enable_sntp(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_clock_source(source="ntp")
 
     @match("disable", "sntp")
-    def normalize_disable_sntp(self, tokens):
+    def normalize_disable_sntp(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_clock_source(source="local")
 
     @match("config", "time_zone", "operator", ANY, "hour", INTEGER, "min", INTEGER)
-    def normalize_tzoffset(self, tokens):
+    def normalize_tzoffset(self, tokens) -> Iterator[tuple[Any, ...]]:
         """
         config time_zone operator + hour 3 min 0
         """
@@ -121,7 +125,7 @@ class DLinkDxSNormalizer(BaseNormalizer):
     @match(
         "config", "sntp", "primary", IP_ADDRESS, "secondary", IP_ADDRESS, "poll-interval", INTEGER
     )
-    def normalize_sntp_primary_secondary(self, tokens):
+    def normalize_sntp_primary_secondary(self, tokens) -> Iterator[tuple[Any, ...]]:
         """
         config sntp primary 172.25.0.126 secondary 22.22.22.22 poll-interval 720
         """
@@ -130,7 +134,7 @@ class DLinkDxSNormalizer(BaseNormalizer):
         yield self.make_ntp_server_address(name=tokens[5], address=tokens[5])
 
     @match("config", "sntp", "primary", IP_ADDRESS, REST)
-    def normalize_sntp_primary(self, tokens):
+    def normalize_sntp_primary(self, tokens) -> Iterator[tuple[Any, ...]]:
         """
         config sntp primary 172.25.0.126 poll-interval 720
         """
@@ -138,14 +142,14 @@ class DLinkDxSNormalizer(BaseNormalizer):
         yield self.make_ntp_server_prefer(name=tokens[3])
 
     @match("create", "syslog", "host", INTEGER, "ipaddress", IP_ADDRESS, REST)
-    def normalize_syslog_server(self, tokens):
+    def normalize_syslog_server(self, tokens) -> Iterator[tuple[Any, ...]]:
         """
         create syslog host 1 ipaddress 172.16.0.1 severity critical facility local7 udp_port 514 state enable
         """
         yield self.make_protocols_syslog_server(ip=tokens[5])
 
     @match("config", "loopdetect", "ports", ANY, "state", ANY)
-    def normalize_loopdetect(self, tokens):
+    def normalize_loopdetect(self, tokens) -> Iterator[tuple[Any, ...]]:
         """
         config loopdetect ports 1:1 state disable
         config loopdetect ports 1:2 state enable
@@ -156,22 +160,22 @@ class DLinkDxSNormalizer(BaseNormalizer):
                 yield self.make_loop_detect_interface(interface=if_name)
 
     @match("create", "vlan", ANY, "tag", INTEGER)
-    def normalize_vlans(self, tokens):
+    def normalize_vlans(self, tokens) -> Iterator[tuple[Any, ...]]:
         """
         create vlan VLAN401 tag 401
         """
         yield self.make_vlan_name(vlan_id=tokens[-1], name=tokens[2])
 
     @match("enable", "stp")
-    def normalize_enable_stp(self, tokens):
+    def normalize_enable_stp(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_global_spanning_tree_status(status="on")
 
     @match("disable", "stp")
-    def normalize_disable_stp(self, tokens):
+    def normalize_disable_stp(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_global_spanning_tree_status(status="off")
 
     @match("create", "iproute", "default", IP_ADDRESS, REST)
-    def normalize_def_gateway(self, tokens):
+    def normalize_def_gateway(self, tokens) -> Iterator[tuple[Any, ...]]:
         """
         create iproute default 172.25.0.126 1 primary
         """
