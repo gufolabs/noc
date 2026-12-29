@@ -85,7 +85,7 @@ class Command(BaseCommand):
         for ds_name in sorted(data_stream_loader.keys()):
             self.print(ds_name)
 
-    def iter_id(self, model, as_bi_id: bool = False) -> Iterator[int | str]:
+    def iter_id(self, model, as_bi_id: bool = False) -> Iterator[int | str | ObjectId]:
         if not isinstance(model, tuple):
             model = (model,)
         for m in model:

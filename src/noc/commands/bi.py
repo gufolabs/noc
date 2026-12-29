@@ -19,6 +19,7 @@ from typing import cast
 
 # Third-party modules
 import orjson
+from bson import ObjectId
 from pymongo.errors import OperationFailure
 
 # NOC modules
@@ -159,7 +160,7 @@ class Command(BaseCommand):
             self.stdout.write(f"Rename dictionary XML to {xf}\n")
             xpath.rename(xf)
 
-    def iter_id(self, model) -> Iterator[int | str]:
+    def iter_id(self, model) -> Iterator[int | str | ObjectId]:
         if not isinstance(model, tuple):
             model = (model,)
         for m in model:

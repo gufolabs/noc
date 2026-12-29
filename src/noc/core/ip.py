@@ -28,6 +28,8 @@ class IP:
 
     Attributes:
         afi: Address family identifier ("4" or "6"). Default is None.
+        address: Prefix address part (without the mask).
+        mask: Prefix mask length.
     """
 
     afi = None
