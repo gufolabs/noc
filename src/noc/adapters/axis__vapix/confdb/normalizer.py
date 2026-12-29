@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Axis.VAPIX config normalizer
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from collections.abc import Iterator
 
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, match
@@ -77,7 +80,7 @@ class VAPIXNormalizer(BaseNormalizer):
                 )
 
     @match("root", "Image", "I0", "RateControl", "Mode", ANY)
-    def normalize_video_control_mode_h264(self, tokens):
+    def normalize_video_control_mode_h264(self, tokens) -> Iterator[None]:
         self.set_context("h264_use_vbr", tokens[5] == "vbr")
         # yield self.make_video_encoder_ratecontrol_mode(name="h264", mode=tokens[5].upper())
         yield

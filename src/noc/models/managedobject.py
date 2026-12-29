@@ -176,6 +176,7 @@ from .vendor import Vendor
 
 if TYPE_CHECKING:  # for annotations
     from .cpe import CPE
+    from .interface import Interface
 
 # Increase whenever new field added or removed
 MANAGEDOBJECT_CACHE_VERSION = 56
@@ -1599,7 +1600,7 @@ class ManagedObject(
             return min(ol, pl)
         return ol
 
-    def iter_recursive_objects(self):
+    def iter_recursive_objects(self) -> Iterator[Interface]:
         """
         Generator yielding all recursive objects
         for effective PM settings

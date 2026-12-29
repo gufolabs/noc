@@ -9,6 +9,7 @@
 import argparse
 import operator
 import time
+from collections.abc import Iterator
 
 # NOC modules
 from noc.core.defer import call_later
@@ -107,7 +108,7 @@ class Command(BaseCommand):
                 r.append({"profile": p.name, "summary": k.summary})
             return sorted(r, key=lambda x: -x["summary"])
 
-        def iter_consequences(alarm):
+        def iter_consequences(alarm) -> Iterator[ActiveAlarm | ArchivedAlarm]:
             """
             Generator yielding all consequences alarm
             """
@@ -127,7 +128,7 @@ class Command(BaseCommand):
                     seen.add(a.managed_object)
                     yield a.managed_object
 
-        def iter_escalated(alarm):
+        def iter_escalated(alarm) -> Iterator[ActiveAlarm | ArchivedAlarm]:
             """
             Generator yielding all escalated consequences
             """

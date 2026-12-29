@@ -9,6 +9,7 @@
 import asyncio
 import contextlib
 import socket
+from collections.abc import Generator
 
 # NOC modules
 from noc.config import config
@@ -162,7 +163,7 @@ class BaseStream:
         self._timeout = timeout
 
     @contextlib.contextmanager
-    def timeout(self, timeout: float | None = None):
+    def timeout(self, timeout: float | None = None) -> Generator[None]:
         old_timeout = self.timeout
         self.set_timeout(timeout)
         yield

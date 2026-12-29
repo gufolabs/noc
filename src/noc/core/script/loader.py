@@ -10,6 +10,7 @@ import importlib
 import re
 import sys
 import threading
+from collections.abc import Iterator
 from importlib.resources import files
 from pathlib import Path
 
@@ -134,7 +135,7 @@ class ScriptLoader(BaseLoader):
         with self.lock:
             self.all_scripts = ns
 
-    def iter_scripts(self):
+    def iter_scripts(self) -> Iterator[str]:
         """Returns all available script names"""
         if not self.all_scripts:
             self.find_scripts()

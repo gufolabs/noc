@@ -11,7 +11,7 @@ from __future__ import annotations
 # Python modules
 import socket
 import struct
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from typing import Self
 
 # NOC modules
@@ -31,6 +31,8 @@ class IP:
     """
 
     afi = None
+    address: str
+    mask: int
 
     def __init__(self, prefix: str) -> None:
         """Return new prefix instance.
@@ -39,8 +41,8 @@ class IP:
             prefix: String containing prefix in the form address/mask.
         """
         self.prefix = prefix
-        self.address, self.mask = prefix.split("/")
-        self.mask = int(self.mask)
+        self.address, mask = prefix.split("/")
+        self.mask = int(mask)
 
     def __repr__(self) -> str:
         """Returns string representation of prefix."""
@@ -148,7 +150,7 @@ class IP:
             yield s
             s += dist
 
-    def iter_free(self, prefixes: list[str | IP]):
+    def iter_free(self, prefixes: list[str | IP]) -> Iterator[IP]:
         """Yield free sub-prefixes within this prefix.
 
         Args:
@@ -1029,7 +1031,7 @@ class PrefixDB:
             node = c
         return bool(node.key)
 
-    def iter_free(self, root: IPv4 | IPv6):
+    def iter_free(self, root: IPv4 | IPv6) -> Iterator[IPv4 | IPv6]:
         """Yield free (unoccupied) sub-prefixes within *root*.
 
         Walks the tree starting at the bit-path of *root* and yields every
@@ -1042,7 +1044,7 @@ class PrefixDB:
             IP instances (same family as *root*) representing free sub-prefixes.
         """
 
-        def walk_tree(c, root_bits):
+        def walk_tree(c, root_bits) -> Iterator[list[int]]:
             for n, v in enumerate(c.children):
                 bits = [*root_bits, n]
                 if v is None:

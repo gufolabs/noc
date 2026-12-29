@@ -1,9 +1,12 @@
 # ----------------------------------------------------------------------
 # Beward.BD config normalizer
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2019 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
+
+# Python modules
+from collections.abc import Iterator
 
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, match
@@ -121,13 +124,13 @@ class BDNormalizer(BaseNormalizer):
                 yield self.make_media_streams_video_codec_h264(name=stream_name)
 
     @match("root", "Image", "I0", "RateControl", "H264Mode", ANY)
-    def normalize_video_control_mode_h264(self, tokens):
+    def normalize_video_control_mode_h264(self, tokens) -> Iterator[None]:
         self.set_context("h264_use_vbr", tokens[5] == "vbr")
         # yield self.make_video_encoder_ratecontrol_mode(name="h264", mode=tokens[5].upper())
         yield
 
     @match("root", "Image", "I0", "RateControl", "H264_2Mode", ANY)
-    def normalize_video_control_h264_2(self, tokens):
+    def normalize_video_control_h264_2(self, tokens) -> Iterator[None]:
         self.set_context("h264_2_use_vbr", tokens[5] == "vbr")
         yield
         # yield self.make_video_encoder_ratecontrol_mode(name="h264_2", mode=tokens[5].upper())

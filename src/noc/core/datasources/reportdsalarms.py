@@ -197,7 +197,7 @@ class ReportDsAlarms(BaseDataSource):
         return {r["profile"]: r["summary"] for r in items}
 
     @classmethod
-    def iter_ds_fields(cls):
+    def iter_ds_fields(cls) -> Iterable[FieldInfo]:
         yield from super().iter_ds_fields()
 
         for sp in SubscriberProfile.objects.filter(show_in_summary=True).order_by("name"):

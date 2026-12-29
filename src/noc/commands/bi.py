@@ -12,6 +12,7 @@ import datetime as dt
 import gzip
 import random
 import time
+from collections.abc import Iterator
 from gc import collect
 from pathlib import Path
 from typing import cast
@@ -158,7 +159,7 @@ class Command(BaseCommand):
             self.stdout.write(f"Rename dictionary XML to {xf}\n")
             xpath.rename(xf)
 
-    def iter_id(self, model):
+    def iter_id(self, model) -> Iterator[int | str]:
         if not isinstance(model, tuple):
             model = (model,)
         for m in model:

@@ -7,6 +7,7 @@
 
 # Python modules
 import argparse
+from collections.abc import Iterator
 from pathlib import Path
 
 # NOC modules
@@ -65,7 +66,7 @@ class Command(BaseCommand):
                 self.dump_object(obj)
 
     def dump_object(self, obj):
-        def obj_str(o, conn_name=None):
+        def obj_str(o, conn_name=None) -> str:
             r = []
             if conn_name:
                 r.append(f"{conn_name}:")
@@ -77,7 +78,7 @@ class Command(BaseCommand):
                 r.append(f"Serial={sn}")
             return " ".join(r)
 
-        def iter_obj(o):
+        def iter_obj(o) -> Iterator[str]:
             if o.parent and o.parent_connection:
                 # Allow follow up
                 yield obj_str(o, o.parent_connection)

@@ -13,6 +13,7 @@ import contextlib
 import time
 from abc import ABCMeta, abstractmethod
 from collections import defaultdict
+from collections.abc import Generator
 from contextvars import ContextVar
 from typing import Literal
 
@@ -180,7 +181,9 @@ class ChangeTracker:
         return policy
 
     @contextlib.contextmanager
-    def bulk_changes(self, user: str | None = None, suppress_reaction: bool = False):
+    def bulk_changes(
+        self, user: str | None = None, suppress_reaction: bool = False
+    ) -> Generator[None]:
         """
         Apply all changes at once
         """

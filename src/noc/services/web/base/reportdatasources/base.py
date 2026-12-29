@@ -15,7 +15,7 @@ import itertools
 import logging
 import re
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 from io import BytesIO, StringIO
 from typing import Any
@@ -220,7 +220,7 @@ class LongestIter:
             pass
         return self._default_value
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[None]:
         for val in self._iterator:
             if val["object"] == self._id:
                 self._value = val["hostname"]
