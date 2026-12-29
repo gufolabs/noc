@@ -8,6 +8,7 @@
 # Third-Party modules
 # Python modules
 from collections import defaultdict
+from typing import Any
 
 # Third-party modules
 from mongoengine.queryset.visitor import Q as m_q
@@ -297,7 +298,7 @@ class MOSMGDashboard(MODashboard):
             "voip_submodules": voip_submodules,
         }
 
-    def get_context(self):
+    def get_context(self) -> dict[str, Any]:
         return {
             "port_types": self.object_data["port_types"],
             "selected_types": self.object_data["selected_types"],

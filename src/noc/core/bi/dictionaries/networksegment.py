@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.clickhouse.fields import ReferenceField, StringField
 from noc.core.clickhouse.model import DictionaryModel
@@ -23,7 +26,7 @@ class NetworkSegment(DictionaryModel):
     parent = ReferenceField("self")
 
     @classmethod
-    def extract(cls, item: NetworkSegmentModel):
+    def extract(cls, item: NetworkSegmentModel) -> dict[str, Any]:
         return {
             "id": str(item.id),
             "name": item.name,

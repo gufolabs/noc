@@ -124,7 +124,7 @@ def csv_export(model, queryset=None, first_row_only=False):
     return io.getvalue()
 
 
-def csv_import(model, f, resolution=IR_FAIL, delimiter: str = ","):
+def csv_import(model, f, resolution=IR_FAIL, delimiter: str = ",") -> tuple[int | None, str | None]:
     """
     Import from CSV
     Returns:

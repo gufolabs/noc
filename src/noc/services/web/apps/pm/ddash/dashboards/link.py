@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.models.link import Link
 
@@ -21,7 +24,7 @@ class LinkDashboard(JinjaDashboard):
         except Link.DoesNotExist as e:
             raise self.NotFound from e
 
-    def get_context(self):
+    def get_context(self) -> dict[str, Any]:
         mos = self.object
         if mos.interfaces[0].description:
             mos.interfaces[0].description = self.str_cleanup(mos.interfaces[0].description)

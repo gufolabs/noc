@@ -5,8 +5,11 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
-from django.http import HttpRequest
+from django.http import HttpRequest, HttpResponseNotFound
 from mongoengine import Q
 
 # NOC modules
@@ -96,7 +99,7 @@ class InterfaceApplication(CapsApiMixin, StateMixin, ExtDocApplication):
             label = ", ".join(f"{ii.managed_object.name}:{ii.name}" for ii in link.other(i))
         return {"id": str(link.id), "label": label}
 
-    def get_subinterface(self, si: SubInterface):
+    def get_subinterface(self, si: SubInterface) -> dict[str, Any]:
         return {
             "name": si.name,
             "description": si.description,
@@ -257,7 +260,7 @@ class InterfaceApplication(CapsApiMixin, StateMixin, ExtDocApplication):
         return {"status": False}
 
     @api.post(r"^unlink/(?P<iface_id>[0-9a-f]{24})/$", access="link")
-    def api_unlink(self, request: HttpRequest, iface_id):
+    def api_unlink(self, request: HttpRequest, iface_id) -> dict[str, Any] | HttpResponseNotFound:
         i = Interface.objects.filter(id=iface_id).first()
         if not i:
             return self.response_not_found()

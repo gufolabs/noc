@@ -7,7 +7,7 @@
 
 # Python modules
 import operator
-from typing import Annotated
+from typing import Annotated, Any
 
 # Third-party modules
 from fastapi import APIRouter, Header, HTTPException, Query
@@ -46,7 +46,7 @@ class GetMappingsAPI(NBIAPI):
     SCOPES = {"managedobject": "sa.ManagedObject"}
 
     @staticmethod
-    def cleaned_request(scope=None, id=None, remote_system=None, remote_id=None):
+    def cleaned_request(scope=None, id=None, remote_system=None, remote_id=None) -> dict[str, Any]:
         def to_list(s):
             if s is None:
                 return None

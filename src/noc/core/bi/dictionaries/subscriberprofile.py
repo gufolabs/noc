@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
@@ -24,7 +27,7 @@ class SubscriberProfile(DictionaryModel):
     glyph = StringField()
 
     @classmethod
-    def extract(cls, item: SubscriberProfileModel):
+    def extract(cls, item: SubscriberProfileModel) -> dict[str, Any]:
         return {
             "id": str(item.id),
             "name": item.name,

@@ -62,7 +62,7 @@ class InterfaceDetailDS(BaseDataSource):
         return str(speed)
 
     @staticmethod
-    def parse_subs(subinterfaces):
+    def parse_subs(subinterfaces) -> tuple[int, str]:
         if subinterfaces:
             subinterface = subinterfaces[0]
             untagged = subinterface.get("untagged_vlan", 0)

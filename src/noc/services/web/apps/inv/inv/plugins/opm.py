@@ -172,8 +172,8 @@ class OPMPlugin(InvPlugin):
             },
         )
 
-    def get_data(self, request: HttpRequest, o: Object):
-        cfg = self.CARDS.get(o.model.uuid)
+    def get_data(self, request: HttpRequest, object: Object) -> dict[str, Any]:
+        cfg = self.CARDS.get(object.model.uuid)
         if not cfg:
             return {"status": False, "msg": "Unsupported card"}
         return {

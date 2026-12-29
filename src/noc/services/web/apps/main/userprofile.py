@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from django.http import HttpRequest
 
@@ -27,7 +30,7 @@ class UserProfileApplication(ExtApplication):
     implied_permissions = {"launch": ["main:timepattern:lookup"]}
 
     @api.get("^$", access=PermitLogged())
-    def api_get(self, request: HttpRequest):
+    def api_get(self, request: HttpRequest) -> dict[str, Any]:
         user = logged_user(request)
         contacts = [
             {

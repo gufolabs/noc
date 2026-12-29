@@ -351,7 +351,7 @@ class EscalationSequence(BaseSequence):
             is_unavailable=self.has_unavailable_alarm(),
         )
 
-    def get_ctx(self):
+    def get_ctx(self) -> dict[str, Any]:
         """
         Get escalation context
         """

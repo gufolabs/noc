@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 import orjson
 from django.http import HttpRequest
@@ -126,7 +129,9 @@ class MaintenanceApplication(ExtDocApplication):
         out = {"total": len(r), "success": True, "data": r}
         return self.response(out, status=self.OK)
 
-    def instance_to_dict_list(self, o: Maintenance, fields=None, nocustom: bool = False):
+    def instance_to_dict_list(
+        self, o: Maintenance, fields=None, nocustom: bool = False
+    ) -> dict[str, Any]:
         return {
             "id": str(o.id),
             "description": o.description,

@@ -20,7 +20,7 @@ rx_div_start = re.compile(
 rx_div_end = re.compile("^(.+) (сельсовет|муниципальный район|муниципальный округ)$", re.UNICODE)
 
 
-def normalize_division(s):
+def normalize_division(s) -> tuple[str | None, str]:
     """
     Normalize division and split short name
     Returns:

@@ -9,6 +9,7 @@
 # Python modules
 import operator
 from collections import defaultdict
+from typing import Any
 
 # Third-party modules
 from django.db.models import Q
@@ -247,7 +248,7 @@ class MODashboard(JinjaDashboard):
             "dom_types": sorted(dom_types, key=lambda x: alnum_key(x["name"])),
         }
 
-    def get_context(self):
+    def get_context(self) -> dict[str, Any]:
         return {
             "port_types": self.object_data["port_types"],
             "object_metrics": self.object_data["object_metrics"],

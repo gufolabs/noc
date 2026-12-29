@@ -178,12 +178,12 @@ class Script(BaseGetVersion[QtechQSW2800Profile]):
         "system object id": "sysid",
     }
 
-    def get_info(self):
+    def get_info(self) -> GetVersion | None:
         # For QSW-3470-10T  3.0.1-R1-BETA3 fw
         try:
             v = self.cli("show info")
         except self.CLISyntaxError:
-            return {}
+            return None
         r = parse_kv(self.info_map, v, ":")
         platform = self.get_platform_by_sysoid(r["sysid"])
         return {

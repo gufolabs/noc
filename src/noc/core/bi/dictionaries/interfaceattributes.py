@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.clickhouse.fields import StringField, UInt8Field, UInt64Field
 from noc.core.clickhouse.model import DictionaryModel
@@ -28,7 +31,7 @@ class InterfaceAttributes(DictionaryModel):
     service = UInt64Field()
 
     @classmethod
-    def extract(cls, item: Interface):
+    def extract(cls, item: Interface) -> dict[str, Any]:
         return {
             "bi_id": item.managed_object.bi_id,
             "name": item.name,

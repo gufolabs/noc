@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from django.http import HttpRequest
 
@@ -18,7 +21,9 @@ class GeoCoderApplication(ExtApplication):
     name = "geocoder"
 
     @api.get(r"^lookup/$", access="lookup")
-    def api_lookup(self, request: HttpRequest, ref=None):
+    def api_lookup(
+        self, request: HttpRequest, ref=None
+    ) -> dict[str, Any] | list[dict[str, str | bool | None]]:
         q = {str(k): v[0] if len(v) == 1 else v for k, v in request.GET.lists()}
         limit = int(q.get(self.limit_param, 0))
         start = int(q.get(self.start_param, 0))

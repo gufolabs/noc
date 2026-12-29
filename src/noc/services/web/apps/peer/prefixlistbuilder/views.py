@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from django.http import HttpRequest
 
@@ -35,7 +38,7 @@ class PrefixListBuilderApplication(ExtApplication):
             "as_set": UnicodeParameter(),
         },
     )
-    def api_list(self, request: HttpRequest, peering_point, name, as_set):
+    def api_list(self, request: HttpRequest, peering_point, name, as_set) -> dict[str, Any]:
         if not WhoisCache.has_asset_members():
             return {
                 "name": name,

@@ -806,7 +806,7 @@ class ExtModelApplication(ExtApplication):
         o = cast("Any", self.get_object_or_404(self.model, id=id))
         return o.to_json()
 
-    def _api_share_info(self, request, id):
+    def _api_share_info(self, request, id) -> dict[str, Any]:
         """
         Additional information for JSON sharing process
         """

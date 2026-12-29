@@ -915,10 +915,11 @@ class AlarmApplication(ExtApplication):
                 adr = normalize_division(res.strip().lower())
                 if None in adr and "" in adr:
                     continue
-                if None in adr:
-                    location.append(adr[1].title().strip())
+                first, second = adr
+                if first is None:
+                    location.append(second.title().strip())
                 else:
-                    location.append(" ".join(adr).title().strip())
+                    location.append(f"{first} {second}".title().strip())
             res = chunk_it(location, 2)
             return ", ".join(res[0]), ", ".join(res[1])
         return "", ""

@@ -26,7 +26,7 @@ class Script(BaseGetCopperTDRDiag[EltexMESProfile]):
     )
     variance = 100
 
-    def parce_pair(self, pair, status, distance=None):
+    def parce_pair(self, pair, status, distance=None) -> dict[str, Any]:
         pair = int(pair)
         if status == "is good":
             st = "T"

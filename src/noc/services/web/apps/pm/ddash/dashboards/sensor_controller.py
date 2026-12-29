@@ -8,6 +8,7 @@
 # Third-Party modules
 # Python modules
 from collections import defaultdict
+from typing import Any
 
 # NOC modules
 from noc.models.interface import Interface
@@ -120,7 +121,7 @@ class SensorControllerDashboard(MODashboard):
             "object_metrics": object_metrics,
         }
 
-    def get_context(self):
+    def get_context(self) -> dict[str, Any]:
         return {
             "port_types": self.object_data["port_types"],
             "sensor_types": self.object_data["sensor_types"],

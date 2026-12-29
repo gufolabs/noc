@@ -12,6 +12,7 @@ import shutil
 import subprocess
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
+from typing import Any
 
 # Third-party modules
 from fastapi import APIRouter
@@ -56,7 +57,7 @@ class MIBAPI(JSONRPCAPI):
         return str(Path(config.path.mib_path) / f"{name}.mib")
 
     @api
-    def get_text(self, name):
+    def get_text(self, name) -> dict[str, Any]:
         """
         Get MIB text
         Args:
@@ -69,7 +70,7 @@ class MIBAPI(JSONRPCAPI):
         return {"status": False, "msg": "Not found", "code": ERR_MIB_NOT_FOUND}
 
     @api
-    def compile(self, data):
+    def compile(self, data) -> dict[str, Any]:
         """
         Compile MIB, upload to database and store MIB file
         Args:

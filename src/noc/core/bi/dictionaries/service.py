@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.clickhouse.fields import ReferenceField, StringField, UInt32Field
 from noc.core.clickhouse.model import DictionaryModel
@@ -31,7 +34,7 @@ class Service(DictionaryModel):
     division_code = StringField()
 
     @classmethod
-    def extract(cls, item: ServiceModel):
+    def extract(cls, item: ServiceModel) -> dict[str, Any]:
         caps = item.get_caps()
         return {
             "id": str(item.id),

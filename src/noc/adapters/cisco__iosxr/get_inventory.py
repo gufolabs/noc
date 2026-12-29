@@ -73,7 +73,7 @@ class Script(BaseGetInventory[CiscoIOSXRProfile]):
             objects = [objects[-1], *objects[:-1]]
         return objects
 
-    def get_type(self, name, pid, descr, lo):
+    def get_type(self, name, pid, descr, lo) -> tuple[str | None, str | None, str | None]:
         """
         Get type, number and part_no
         """

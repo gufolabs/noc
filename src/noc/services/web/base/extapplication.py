@@ -146,7 +146,7 @@ class ExtApplication(Application):
         return list(State.objects.filter(hide_with_state=True).scalar("id"))
 
     @staticmethod
-    def format_label(ll):
+    def format_label(ll) -> dict[str, Any]:
         return {
             "id": ll.name,
             "is_protected": ll.is_protected,
@@ -174,7 +174,7 @@ class ExtApplication(Application):
     def instance_to_dict(self, o) -> dict[str, Any]:
         raise NotImplementedError
 
-    def instance_to_dict_list(self, o, fields=None) -> list[dict[str, Any]]:
+    def instance_to_dict_list(self, o, fields=None) -> dict[str, Any] | str:
         raise NotImplementedError
 
     def parse_request_query(self, request) -> dict[str, Any]:

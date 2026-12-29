@@ -90,7 +90,7 @@ class Script(BaseGetInventory[CiscoSCOSProfile]):
 
         return r
 
-    def get_type(self, name, pid, descr, lo):
+    def get_type(self, name, pid, descr, lo) -> tuple[str | None, int | str | None, str | None]:
         """
         Get type, number and part_no
         """

@@ -394,7 +394,9 @@ class Script(BaseGetInventory[JuniperJUNOSProfile]):
             return self.UNKNOWN_XCVR
         return f"NoName | Transceiver | {s} | {t} {m}"
 
-    def get_sensor_dict(self, chassis_id, env_name, env_status, sens_type_num, status_oid):
+    def get_sensor_dict(
+        self, chassis_id, env_name, env_status, sens_type_num, status_oid
+    ) -> dict[str, Any]:
         sens_type = self.ENV_TYPE_MAP_SNMP.get(sens_type_num, "temperature")
         if sens_type_num in (7, 13):
             measur = "StatusEnum"

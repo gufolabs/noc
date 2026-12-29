@@ -734,7 +734,7 @@ class InvApplication(ExtApplication):
         request: HttpRequest,
         container: str,
         clone_connections: bool,
-    ):
+    ) -> dict[str, Any]:
         obj = self.get_object_or_404(Object, id=container)
         cloned = clone(obj, clone_connections=clone_connections)
         return {"status": True, "object": str(cloned.id), "message": "Object cloned successfully"}

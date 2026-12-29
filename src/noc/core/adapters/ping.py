@@ -53,7 +53,7 @@ class IPing(BaseInterface):
     def get_check_params(self, check):
         return {"address": check["address"]}
 
-    def clean_check_result(self, check, result):
+    def clean_check_result(self, check, result) -> dict[str, Any]:
         return {
             "status": bool(result["success"]),
             "address": check["address"],

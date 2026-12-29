@@ -108,13 +108,13 @@ class Script(BaseGetInventory[CiscoNXOSProfile]):
                                 objects.append(t)
                                 # rewrite number
                                 objects[-1]["number"] = objects[-1]["number"].split("/")[-1]
-                    elif int(t["number"].split("/")[0]) == int(number_c):
-                        if int(t["number"].split("/")[1]) == int(number):
+                    elif int(t["number"].split("/")[0]) == int(str(number_c)):
+                        if int(t["number"].split("/")[1]) == int(str(number)):
                             objects.append(t)
                             objects[-1]["number"] = objects[-1]["number"].split("/")[-1]
         return objects
 
-    def get_type(self, name, pid, descr, lo):
+    def get_type(self, name, pid, descr, lo) -> tuple[str | None, int | str | None, str | None]:
         """
         Get type, number and part_no
         """

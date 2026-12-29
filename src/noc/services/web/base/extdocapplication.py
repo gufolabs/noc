@@ -118,7 +118,7 @@ class CategoryTreeMixin:
         return super().cleaned_query(q)
 
     @api.get(r"^tree_lookup/$", access="lookup")
-    def api_lookup_tree(self, request: HttpRequest):
+    def api_lookup_tree(self, request: HttpRequest) -> dict[str, Any]:
         names = [d.name for d in self.model.objects.only("name") if d.name]
         data = self.get_category_nodes(names, request.GET.get("parent"))
         return {"total": len(data), "status": True, "data": data}
@@ -686,7 +686,7 @@ class ExtDocApplication(ExtApplication):
             fp.write(o.to_json())
         return {"status": True}
 
-    def _api_share_info(self, request, id):
+    def _api_share_info(self, request, id) -> dict[str, Any]:
         """
         Additional information for JSON sharing process
         """

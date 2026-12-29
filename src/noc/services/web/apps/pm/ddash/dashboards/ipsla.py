@@ -6,6 +6,9 @@
 # ---------------------------------------------------------------------
 
 # Third-Party modules
+# Python modules
+from typing import Any
+
 # Third-party modules
 from django.db.models import Q
 
@@ -26,7 +29,7 @@ class IPSLADashboard(JinjaDashboard):
             raise self.NotFound
         return o[0]
 
-    def get_context(self):
+    def get_context(self) -> dict[str, Any]:
         return {
             "device": self.str_cleanup(self.object.name),
             "ip": self.object.address,

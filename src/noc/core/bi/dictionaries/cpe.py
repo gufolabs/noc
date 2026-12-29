@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.clickhouse.fields import StringField
 from noc.core.clickhouse.model import DictionaryModel
@@ -37,7 +40,7 @@ class CPEAttributes(DictionaryModel):
     distance = StringField()
 
     @classmethod
-    def extract(cls, item: CPEStatus):
+    def extract(cls, item: CPEStatus) -> dict[str, Any]:
         return {
             "bi_id": item.managed_object.bi_id if item.managed_object else 0,
             "cpe_id": item.global_id,
