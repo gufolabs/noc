@@ -688,7 +688,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
             address_usage[parent] += count
         # Update usage cache
         for p in ipv4_prefixes:
-            ln = int(p.prefix.split("/")[1])
+            ln = int(p.prefix.split("/")[1])  # p is Prefix model instance
             size = 2 ** (32 - ln)
             if p.id in has_address and size > 2:  # Not /31 or /32
                 if p.effective_prefix_special_address == "X":

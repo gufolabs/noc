@@ -63,7 +63,7 @@ class PrefixApplication(StateMixin, ExtModelApplication):
         """
         prefix = self.get_object_or_404(Prefix, id=int(prefix_id))
         suggestions = []
-        p_mask = int(prefix.prefix.split("/")[1])
+        p_mask = int(prefix.prefix.split("/")[1])  # prefix is Prefix model instance
         free = sorted(
             IP.prefix(prefix.prefix).iter_free([pp.prefix for pp in prefix.children_set.all()]),
             key=attrgetter("mask"),
