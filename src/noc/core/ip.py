@@ -509,12 +509,12 @@ class IPv4(IP):
             n = 0
             m = 2
             while d % m == 0 and n < 32:
-                if IPv4(f"{first.prefix.split('/')[0]}/{int(31 - n)}").last < last:
+                if IPv4(f"{first.prefix_str.split('/')[0]}/{int(31 - n)}").last < last:
                     n += 1
                     m <<= 1
                 else:
                     break
-            pfx = IPv4(f"{first.prefix.split('/')[0]}/{int(32 - n)}")
+            pfx = IPv4(f"{first.prefix_str.split('/')[0]}/{int(32 - n)}")
             r.append(pfx)
             nfirst = pfx.last + 1
             if nfirst.d == first.d:
