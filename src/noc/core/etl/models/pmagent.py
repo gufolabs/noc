@@ -31,7 +31,7 @@ class PMAgent(BaseModel):
 
     @field_validator("addresses")
     @classmethod
-    def address_must_ipaddress(cls, v: list[str]) -> list[str]:
+    def address_must_ipaddress(cls, v: list[str]) -> list[str] | None:
         r = []
         for x in v or []:
             IPvAnyAddress(x)

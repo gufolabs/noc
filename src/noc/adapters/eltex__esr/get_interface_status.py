@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -29,4 +29,4 @@ class Script(BaseGetInterfaceStatus[EltexESRProfile]):
             if (interface is not None) and (interface != iface):
                 continue
             r.append({"interface": iface, "status": lstate == "Up"})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

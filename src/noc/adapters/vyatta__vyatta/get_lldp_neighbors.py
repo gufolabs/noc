@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -54,4 +54,4 @@ class Script(BaseGetLLDPNeighbors[VyattaVyattaProfile]):
                 i["neighbors"][-1]["remote_port"] = pid
         if i:
             r.append(i)
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

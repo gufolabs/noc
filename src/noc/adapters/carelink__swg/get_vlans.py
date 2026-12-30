@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -26,4 +26,4 @@ class Script(BaseGetVlans[CarelinkSWGProfile]):
             if not is_int(v[0]):
                 continue
             r.append({"vlan_id": v[0], "name": v[1]})
-        return r
+        return cast("list[GetVlansItem]", r)

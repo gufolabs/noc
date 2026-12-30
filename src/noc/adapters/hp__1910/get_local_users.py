@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -41,4 +41,4 @@ class Script(BaseGetLocalUsers[HP1910Profile]):
                 r.append(
                     {"username": name.group("username"), "class": user_class, "is_active": True}
                 )
-        return r
+        return cast("list[GetLocalUsersItem]", r)

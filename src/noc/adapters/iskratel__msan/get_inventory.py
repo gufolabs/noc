@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 
@@ -32,4 +35,4 @@ class Script(BaseGetInventory[IskratelMSANProfile]):
 
         # TODO: use `show slot` command
 
-        return [r]
+        return cast("list[GetInventory]", [r])

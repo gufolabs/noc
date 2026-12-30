@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -63,4 +63,4 @@ class Script(BaseGetInterfaces[Alstec5440Profile]):
             if not found:
                 iface["subinterfaces"].append(sub)
                 interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

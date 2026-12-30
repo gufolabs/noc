@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -40,4 +40,6 @@ class Script(BaseGetARP[CiscoIOSXRProfile]):
             if not match:
                 continue
             r[match.group("ip")] = (match.group("mac"), match.group("interface"))
-        return [{"ip": k, "mac": r[k][0], "interface": r[k][1]} for k in r]
+        return cast(
+            "list[GetARPItem]", [{"ip": k, "mac": r[k][0], "interface": r[k][1]} for k in r]
+        )

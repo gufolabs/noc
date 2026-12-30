@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -53,4 +53,4 @@ class Script(BaseGetVersion[RotekRTBSProfile]):
                 if "product.id" in li[0]:
                     platform = li[1].strip()
                     result["platform"] = platform
-        return result
+        return cast("GetVersion", result)

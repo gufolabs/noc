@@ -7,6 +7,7 @@
 
 # Python modules
 import operator
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -45,5 +46,5 @@ class Script(BaseGetVlans[GenericHostProfile]):
                 result.append({"vlan_id": vlan_id, "name": v.strip().rstrip("\x00")})
                 tmp_vlan.append(vlan_id)
         if result:
-            return sorted(result, key=operator.itemgetter("vlan_id"))
+            return cast("list[GetVlansItem]", sorted(result, key=operator.itemgetter("vlan_id")))
         raise NotImplementedError

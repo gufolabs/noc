@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -41,7 +41,7 @@ class Script(BaseGetInterfaceStatus[ZyxelZyNOSProfile]):
                             continue  # Skip outbound management
                         r.append({"interface": n, "status": s == 1})
                     if r:
-                        return r
+                        return cast("list[GetInterfaceStatusItem]", r)
                 else:
                     # Get single interface
                     n = self.snmp.get(mib["IF-MIB::ifName", int(interface)])
@@ -64,4 +64,4 @@ class Script(BaseGetInterfaceStatus[ZyxelZyNOSProfile]):
                     "status": match.group("status").lower() != "down",
                 }
             )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

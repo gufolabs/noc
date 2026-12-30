@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -198,4 +198,4 @@ class Script(BaseGetInventory[ZyxelMSANProfile]):
                     i.update({"sensors": self.get_sensors(1)})
                 if i["type"] == "LINECARD" and self.has_snmp():
                     i.update({"sensors": self.get_sensors(i["number"])})
-        return r
+        return cast("list[GetInventory]", r)

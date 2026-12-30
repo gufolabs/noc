@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -34,7 +34,10 @@ class Script(BaseGetInventory[HPProCurveProfile]):
             v = self.cli("sh mod")
         except self.CLISyntaxError:
             v = self.scripts.get_version()
-            return [{"type": "CHASSIS", "vendor": "HP", "part_no": v["platform"]}]
+            return cast(
+                "list[GetInventory]",
+                [{"type": "CHASSIS", "vendor": "HP", "part_no": v["platform"]}],
+            )
         match = self.ensure_search(self.rx_chassis, v)
         r = [
             {
@@ -80,4 +83,4 @@ class Script(BaseGetInventory[HPProCurveProfile]):
             }
             for i in t
         )
-        return r
+        return cast("list[GetInventory]", r)

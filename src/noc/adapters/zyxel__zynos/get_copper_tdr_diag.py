@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_copper_tdr_diag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
@@ -71,4 +71,4 @@ class Script(BaseGetCopperTDRDiag[ZyxelZyNOSProfile]):
             for match in self.rx_link.finditer(s)
         )
 
-        return r
+        return cast("list[GetCopperTDRDiagItem]", r)

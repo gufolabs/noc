@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -51,6 +51,6 @@ class Script(BaseGetVersion[DLinkDxSSmartProfile]):
                     },
                 }
             )
-            return r
+            return cast("GetVersion", r)
         except Exception as e:
             raise self.NotSupportedError from e

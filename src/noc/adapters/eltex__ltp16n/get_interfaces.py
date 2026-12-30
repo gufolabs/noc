@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 
@@ -64,4 +67,4 @@ class Script(BaseGetInterfaces[EltexLTP16NProfile]):
             }
 
             interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

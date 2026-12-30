@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -46,7 +46,7 @@ class Script(BaseGetPortchannel[EdgeCoreESProfile]):
                         "type": "S",  # <!> TODO: port-channel type detection
                     }
                 )
-            return r
+            return cast("list[GetPortchannelItem]", r)
         if self.is_platform_3510 or self.is_platform_46 or self.is_platform_ecs4100:
             status = self.cli("show interface status", cached=True)
             r = []
@@ -59,5 +59,5 @@ class Script(BaseGetPortchannel[EdgeCoreESProfile]):
                         "type": "S",
                     }
                 )
-            return r
+            return cast("list[GetPortchannelItem]", r)
         raise self.NotSupportedError

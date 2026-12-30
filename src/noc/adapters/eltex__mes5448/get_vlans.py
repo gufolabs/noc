@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -30,8 +30,8 @@ class Script(BaseGetVlans[EltexMES5448Profile]):
                         "1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"
                     )
                 )
-                return r
+                return cast("list[GetVlansItem]", r)
 
         # Fallback to CLI
         r.extend({"vlan_id": int(i[0]), "name": i[1]} for i in parse_table(self.cli("show vlan")))
-        return r
+        return cast("list[GetVlansItem]", r)

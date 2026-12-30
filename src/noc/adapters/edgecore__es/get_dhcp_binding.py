@@ -9,7 +9,7 @@
 import datetime as dt
 import re
 import time
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_dhcp_binding import BaseGetDHCPBinding, GetDHCPBindingItem
@@ -48,4 +48,4 @@ class Script(BaseGetDHCPBinding[EdgeCoreESProfile]):
                         "type": "A",  # Automatic
                     }
                 )
-        return r
+        return cast("list[GetDHCPBindingItem]", r)

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -26,4 +26,4 @@ class Script(BaseGetVlans[BDCOMIOSProfile]):
             {"vlan_id": i[0], "name": i[2]}
             for i in parse_table(c, allow_wrap=True, n_row_delim=",")
         )
-        return r
+        return cast("list[GetVlansItem]", r)

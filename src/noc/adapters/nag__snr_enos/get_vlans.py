@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -27,7 +27,7 @@ class Script(BaseGetVlans[NAGSNReNOSProfile]):
                     "1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"
                 ):
                     r.append({"vlan_id": vlan, "name": name})
-                return r
+                return cast("list[GetVlansItem]", r)
 
         # Fallback to CLI
         msg = "Not implemented"

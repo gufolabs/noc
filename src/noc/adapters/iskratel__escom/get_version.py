@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -83,4 +84,4 @@ class Script(BaseGetVersion[IskratelESCOMProfile]):
         match = self.rx_serial.search(v)
         if match:
             r["attributes"]["Serial Number"] = match.group("serial")
-        return r
+        return cast("GetVersion", r)

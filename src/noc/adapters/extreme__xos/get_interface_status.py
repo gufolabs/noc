@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -58,7 +58,7 @@ class Script(BaseGetInterfaceStatus[ExtremeXOSProfile]):
                             "mac": macaddr,
                         }
                     )  # ifOperStatus up(1)
-                return r
+                return cast("list[GetInterfaceStatusItem] | None", r)
         else:
             # Fallback to CLI
             v = self.cli("show ports description")
@@ -73,7 +73,7 @@ class Script(BaseGetInterfaceStatus[ExtremeXOSProfile]):
                         "description": match.group("descr").strip(),
                     }
                 )
-            return r
+            return cast("list[GetInterfaceStatusItem] | None", r)
 
     # Generator returning a rows of 4 snmp tables joined by index
     def join_four_tables(

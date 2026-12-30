@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_bfd_sessions import BaseGetBFDSessions, GetBFDSessions
@@ -98,4 +98,4 @@ class Script(BaseGetBFDSessions[CiscoIOSProfile]):
                     "detect_time": int(match.group("holdown")) * 1000,
                 }
             )
-        return r
+        return cast("list[GetBFDSessions]", r)

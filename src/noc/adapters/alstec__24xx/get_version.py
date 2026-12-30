@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -87,4 +88,4 @@ class Script(BaseGetVersion[Alstec24xxProfile]):
             if match:
                 r["attributes"] = {}
                 r["attributes"]["Serial Number"] = match.group("serial")
-        return r
+        return cast("GetVersion", r)

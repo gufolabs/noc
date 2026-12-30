@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -381,4 +381,4 @@ class Script(BaseGetInterfaces[AlcatelAOSProfile]):
         if not r:
             msg = "Has not interfaces in output"
             raise self.UnexpectedResultError(msg)
-        return [{"interfaces": r}]
+        return cast("list[GetInterfaces]", [{"interfaces": r}])

@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -67,7 +67,7 @@ class Script(BaseGetPortchannel[HP1910Profile]):
                 {"interface": port, "type": "L" if typ == "Dynamic" else "S", "members": members}
             )
 
-        return r
+        return cast("list[GetPortchannelItem]", r)
 
     def execute_snmp(self, **kwargs: Any) -> list[GetPortchannelItem] | None:
         r = []
@@ -99,4 +99,4 @@ class Script(BaseGetPortchannel[HP1910Profile]):
                             "members": members,
                         }
                     )
-                return r
+                return cast("list[GetPortchannelItem] | None", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -32,7 +32,7 @@ class Script(BaseGetInterfaceStatus[JuniperJUNOSeProfile]):
             r.append({"interface": n, "status": int(s) == 1})
         # XXX: Sometime snmpwalk return only loX interfaces
         if len(r) > 10:
-            return r
+            return cast("list[GetInterfaceStatusItem]", r)
         return []
 
     def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
@@ -43,9 +43,15 @@ class Script(BaseGetInterfaceStatus[JuniperJUNOSeProfile]):
             s = self.cli(cmd)
             match = self.rx_interface_status.search(s)
             if match:
-                return [
-                    {"interface": match.group("interface"), "status": match.group("status") == "Up"}
-                ]
+                return cast(
+                    "list[GetInterfaceStatusItem]",
+                    [
+                        {
+                            "interface": match.group("interface"),
+                            "status": match.group("status") == "Up",
+                        }
+                    ],
+                )
         else:
             for interface in v:
                 cmd = f"show interface {interface} | include Administrative status"
@@ -58,4 +64,4 @@ class Script(BaseGetInterfaceStatus[JuniperJUNOSeProfile]):
                             "status": match.group("status") == "Up",
                         }
                     )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -145,4 +145,4 @@ class Script(BaseGetInterfaces[Alstec24xxProfile]):
         if match.group("ipv6_address"):
             interfaces["0/0"]["subinterfaces"][0]["enabled_afi"].append("IPv6")
             interfaces["0/0"]["subinterfaces"][0]["ipv6_addresses"] = [match.group("ipv6_address")]
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])

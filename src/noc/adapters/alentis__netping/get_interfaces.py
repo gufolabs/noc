@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -43,4 +43,4 @@ class Script(BaseGetInterfaces[AlentisNetPingProfile]):
                 }
             ],
         }
-        return [{"interfaces": [iface]}]
+        return cast("list[GetInterfaces]", [{"interfaces": [iface]}])

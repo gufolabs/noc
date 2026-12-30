@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
@@ -35,4 +36,4 @@ class Script(BaseGetConfig[JuniperJUNOSeProfile]):
             {"name": f"service {s}", "config": self.cleaned_config(self.cli(f"more {s}"))}
             for s in self.rx_service.findall(r)
         )
-        return configs
+        return cast("list[GetConfigItem] | str", configs)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -28,4 +28,7 @@ class Script(BaseGetARP[JuniperJUNOSProfile]):
     def execute(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         if not vrf:
             vrf = "default"
-        return self.cli(f"show arp no-resolve vpn {vrf} | except demux", list_re=self.rx_line)
+        return cast(
+            "list[GetARPItem]",
+            self.cli(f"show arp no-resolve vpn {vrf} | except demux", list_re=self.rx_line),
+        )

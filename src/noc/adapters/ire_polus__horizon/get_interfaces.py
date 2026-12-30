@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 
@@ -40,4 +43,4 @@ class Script(BaseGetInterfaces[IREPolusHorizonProfile]):
             # if p.name == "SetState":
             #    r[p.component]["admin_status"] = p.value == "IS"
 
-        return [{"interfaces": list(r.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(r.values())}])

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -136,7 +136,10 @@ class Script(BaseGetInterfaces[ECIHiFOCuSProfile]):
                     ],
                 }
         interfaces.update(self.get_l3_interfaces())
-        return [{"interfaces": sorted(interfaces.values(), key=lambda x: x["name"])}]
+        return cast(
+            "list[GetInterfaces]",
+            [{"interfaces": sorted(interfaces.values(), key=lambda x: x["name"])}],
+        )
 
     def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         # "EXISTSH ALL"
@@ -177,4 +180,7 @@ class Script(BaseGetInterfaces[ECIHiFOCuSProfile]):
                 }
             )
         interfaces.update(self.get_l3_interfaces())
-        return [{"interfaces": sorted(interfaces.values(), key=lambda x: x["name"])}]
+        return cast(
+            "list[GetInterfaces]",
+            [{"interfaces": sorted(interfaces.values(), key=lambda x: x["name"])}],
+        )

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -67,4 +67,4 @@ class Script(BaseGetSwitchport[DLinkDES21xxProfile]):
                 d["untagged"] = port_tags[name]["untag"]
             r.append(d)
 
-        return r
+        return cast("list[GetSwitchportItem]", r)

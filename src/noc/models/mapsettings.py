@@ -9,7 +9,7 @@
 import datetime as dt
 import logging
 from contextlib import suppress
-from typing import Any, Self
+from typing import Any, Self, cast
 
 # Third-party modules
 from mongoengine.document import Document
@@ -215,7 +215,7 @@ class MapSettings(ModelIdMixin, Document):
         q = Q(gen_type=gen_type, gen_id=gen_id)
         if kwargs:
             q |= Q(gen_type=gen_type, gen_params=kwargs)
-        settings = MapSettings.objects.filter(q).first()
+        settings = cast("Self", MapSettings.objects.filter(q).first())
         if settings:
             logger.info("[%s|%s|%s] Using stored positions", gen_type, gen_id, kwargs)
             return settings

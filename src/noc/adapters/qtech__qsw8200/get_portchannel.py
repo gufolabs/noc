@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -40,4 +40,4 @@ class Script(BaseGetPortchannel[QtechQSW8200Profile]):
                     "type": "L" if match.group("mode") == "Lacp" else "S",
                 }
             )
-        return r
+        return cast("list[GetPortchannelItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -135,4 +135,4 @@ class Script(BaseGetSwitchport[EdgeCoreESProfile]):
                 r.append(swport)
         else:
             raise self.NotSupportedError
-        return r
+        return cast("list[GetSwitchportItem]", r)

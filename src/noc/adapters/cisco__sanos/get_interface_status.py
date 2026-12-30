@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -40,7 +40,7 @@ class Script(BaseGetInterfaceStatus[CiscoSANOSProfile]):
                     if interface and interface == self.profile.convert_interface_name(n):
                         return [{"interface": n, "status": int(s) == 1}]
                     r.append({"interface": n, "status": int(s) == 1})
-                return r
+                return cast("list[GetInterfaceStatusItem]", r)
         # Fallback to CLI
         r = []
         if interface:
@@ -54,4 +54,4 @@ class Script(BaseGetInterfaceStatus[CiscoSANOSProfile]):
                 r.append(
                     {"interface": match.group("interface"), "status": match.group("status") == "up"}
                 )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

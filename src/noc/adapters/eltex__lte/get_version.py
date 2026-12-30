@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -42,4 +42,4 @@ class Script(BaseGetVersion[EltexLTEProfile]):
             if match.group("hardware"):
                 r["attributes"]["HW version"] = match.group("hardware")
 
-        return r
+        return cast("GetVersion", r)

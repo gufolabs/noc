@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
 
@@ -30,7 +33,7 @@ class Script(BaseGetInventory[EltexESRProfile]):
         for r in res:
             if r["type"] == "CHASSIS" and self.has_snmp():
                 r.update({"sensors": self.get_chassis_sensors()})
-        return res
+        return cast("list[GetInventory]", res)
 
     def execute_cli(self, **kwargs) -> list[GetInventory]:
         entity = self.scripts.get_version()
@@ -47,7 +50,7 @@ class Script(BaseGetInventory[EltexESRProfile]):
         for r in res:
             if r["type"] == "CHASSIS" and self.has_snmp():
                 r.update({"sensors": self.get_chassis_sensors()})
-        return res
+        return cast("list[GetInventory]", res)
 
     def get_chassis_sensors(self):
         r = []

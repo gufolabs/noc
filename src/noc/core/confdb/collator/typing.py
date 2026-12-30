@@ -59,5 +59,5 @@ class PortItem:
         return self.path[0].stack_num
 
     @property
-    def slot_num(self) -> str:
+    def slot_num(self) -> str | None:
         return self.path[-1].slot_num

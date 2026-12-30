@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -69,4 +69,4 @@ class Script(BaseGetMPLSVPN[CiscoIOSXRProfile]):
                     in_interfaces = False
         if current:
             vpns.append(current)
-        return vpns
+        return cast("list[GetMPLSVPNItem]", vpns)

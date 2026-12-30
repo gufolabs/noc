@@ -206,7 +206,7 @@ class QuerySet:
         self.fields: dict[str, QueryField] = {}
         self.group_by = group_by or []
         # self.query_cache: Dict[str, List["MetricValue"]] = defaultdict(list)
-        self.query_cache: dict[frozenset[tuple[str, str]], dict[str, list[MetricValue]]] = {}
+        self.query_cache: dict[frozenset[tuple[str, str | int]], dict[str, list[MetricValue]]] = {}
         # List Metric Values - series
         self.last_field: str | None = None
         self.include_last_ts: bool = False
@@ -351,7 +351,7 @@ class QuerySet:
         self.fields[query.alias] = query
 
     # get_group_keys ?, get_values by key: list keys, -> getting values
-    def get_group_key(self, keys: dict[str, str]) -> frozenset[tuple[str, str]]:
+    def get_group_key(self, keys: dict[str, str]) -> frozenset[tuple[str, str | int]]:
         """
         Create group key by query fields:
         * Scope key fields

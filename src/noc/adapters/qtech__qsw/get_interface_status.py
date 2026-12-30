@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -38,7 +38,7 @@ class Script(BaseGetInterfaceStatus[QtechQSWProfile]):
                                 r.append({"interface": n, "status": int(s) == 1})
                         else:
                             r.append({"interface": n, "status": int(s) == 1})
-                return r
+                return cast("list[GetInterfaceStatusItem]", r)
 
         # Fallback to CLI
         if interface:
@@ -61,4 +61,4 @@ class Script(BaseGetInterfaceStatus[QtechQSWProfile]):
                 iface = match.group("interface")
                 r.append({"interface": iface, "status": match.group("status") == "UP"})
 
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

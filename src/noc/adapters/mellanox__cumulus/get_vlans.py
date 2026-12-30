@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -25,4 +25,4 @@ class Script(BaseGetVlans[MellanoxCumulusProfile]):
         for i in parse_table(v):
             if is_vlan(i[1]) and int(i[1]) not in a:
                 a.append(int(i[1]))
-        return [{"vlan_id": int(i)} for i in a]
+        return cast("list[GetVlansItem]", [{"vlan_id": int(i)} for i in a])

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -57,4 +57,4 @@ class Script(BaseGetARP[HP1910Profile]):
                 iface = iface.replace("GE", "Gi ")
                 iface = iface.replace("BAGG", "Po ")
                 r.append({"ip": match.group("ip"), "mac": match.group("mac"), "interface": iface})
-        return r
+        return cast("list[GetARPItem]", r)

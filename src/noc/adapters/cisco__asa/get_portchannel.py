@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -60,4 +60,4 @@ class Script(BaseGetPortchannel[CiscoASAProfile]):
                     "type": "L",  # <!> TODO: port-channel type detection
                 }
             )
-        return r
+        return cast("list[GetPortchannelItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -38,4 +38,4 @@ class Script(BaseGetVlans[MikroTikRouterOSProfile]):
                             break
                     else:
                         r.append({"vlan_id": vlan})
-        return r
+        return cast("list[GetVlansItem]", r)

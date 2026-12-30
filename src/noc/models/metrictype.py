@@ -215,7 +215,7 @@ class MetricType(
         return MetricType.objects.filter(field_name=fname).first()
 
     @property
-    def probe_config(self) -> ProbeNodeConfig:
+    def probe_config(self) -> ProbeNodeConfig | ComposeProbeNodeConfig:
         if self.is_compose:
             return ComposeProbeNodeConfig(
                 unit=(self.units.code or "1") if self.units else "1",
@@ -242,7 +242,7 @@ class MetricType(
     def clean_value(self, value):
         return getattr(self, f"clean_{self.field_type}")(value)
 
-    def get_cleaner(self) -> Callable:
+    def get_cleaner(self) -> Callable | None:
         return getattr(self, f"clean_{self.field_type}", None)
 
     @staticmethod

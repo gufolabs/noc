@@ -884,11 +884,11 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         """
         return bool(ActiveAlarm.objects.filter(root=self.id, rca_type=RCA_DOWNLINK_MERGE).first())
 
-    def get_root(self) -> ActiveAlarm:
+    def get_root(self) -> ActiveAlarm | ArchivedAlarm:
         """
         Get top-level root alarm
         """
-        root = self
+        root: ActiveAlarm | ArchivedAlarm = self
         while root.root:
             root = get_alarm(root.root)
         return root
@@ -958,9 +958,9 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
             if w.effect != Effect.SEVERITY:
                 continue
             if w.args.get("min_severity") is not None and severity < w.args["min_severity"]:
-                severity = w.args["min_severity"]
+                severity = int(w.args["min_severity"])
             if w.args.get("max_severity") is not None and severity > w.args["max_severity"]:
-                severity = w.args["max_severity"]
+                severity = int(w.args["max_severity"])
         return severity
 
     def update_summary(self, force: bool = False) -> None:

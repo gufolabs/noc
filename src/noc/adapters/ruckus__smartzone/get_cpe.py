@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
@@ -72,4 +72,4 @@ class Script(BaseGetCPE[RuckusSmartZoneProfile]):
                         }
                     )
                     # print ("%s\n" % r)
-                return r
+                return cast("list[GetCPE] | None", r)

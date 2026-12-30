@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
 from noc.core.mib import mib
@@ -22,4 +25,4 @@ class Script(BaseGetInterfaceStatus[BewardDoorphoneProfile]):
             if interface and interface == iface:
                 return [{"interface": iface, "status": int(status) == 1}]
             result.append({"interface": iface, "status": int(status) == 1})
-        return result
+        return cast("list[GetInterfaceStatusItem]", result)

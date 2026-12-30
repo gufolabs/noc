@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -35,7 +35,7 @@ class Script(BaseGetInterfaceStatus[ZyxelZyNOSEEProfile]):
                         "1.3.6.1.2.1.2.2.1.1", "1.3.6.1.2.1.2.2.1.8", max_index=1023
                     ):
                         r.append({"interface": n, "status": int(s) == 1})  # ifOperStatus up(1)
-                    return r
+                    return cast("list[GetInterfaceStatusItem]", r)
                 n = self.snmp.get(f"1.3.6.1.2.1.2.2.1.1.{int(interface)}")
                 s = self.snmp.get(f"1.3.6.1.2.1.2.2.1.8.{int(interface)}")
                 return [{"interface": n, "status": int(s) == 1}]
@@ -56,4 +56,4 @@ class Script(BaseGetInterfaceStatus[ZyxelZyNOSEEProfile]):
                     r = [{"interface": iface, "status": match.group("status") == "1"}]
         if not r:
             raise self.NotSupportedError
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

@@ -8,7 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -144,4 +144,4 @@ class Script(BaseGetInterfaces[Alcatel7324RUProfile]):
                     ],
                 }
             )
-        return [{"interfaces": i}]
+        return cast("list[GetInterfaces]", [{"interfaces": i}])

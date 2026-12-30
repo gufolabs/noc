@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -29,7 +29,10 @@ class Script(BaseGetMACAddressTable[BDCOMIOSProfile]):
             cmd += f" vlan {vlan}"
         if mac is not None:
             cmd += f" {MAC(mac).to_cisco()}"
-        return [
-            {"vlan_id": i[0], "mac": i[1], "interfaces": [i[3]], "type": "D"}
-            for i in parse_table(self.cli(cmd), expand_columns=True)
-        ]
+        return cast(
+            "list[GetMACAddressTableItem]",
+            [
+                {"vlan_id": i[0], "mac": i[1], "interfaces": [i[3]], "type": "D"}
+                for i in parse_table(self.cli(cmd), expand_columns=True)
+            ],
+        )

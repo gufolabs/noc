@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.commands import BaseCommands, Commands
@@ -34,4 +34,4 @@ class Script(BaseCommands[GenericHostProfile]):
         with self.configure():
             r = {"output": [cli(c) for c in commands]}
         self.save_config()
-        return r
+        return cast("Commands", r)

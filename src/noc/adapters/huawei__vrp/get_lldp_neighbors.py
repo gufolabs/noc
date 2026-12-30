@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import (
@@ -149,4 +150,4 @@ class Script(BaseGetLLDPNeighbors[HuaweiVRPProfile]):
                 neighbors.append(n)
             if neighbors:
                 r.append({"local_interface": local_iface, "neighbors": neighbors})
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -89,7 +90,7 @@ class Script(BaseGetInterfaces[VectorLambdaProfile]):
                 }
             ],
         }
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])
 
     def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         net = self.cli("net dump")
@@ -143,4 +144,4 @@ class Script(BaseGetInterfaces[VectorLambdaProfile]):
             }
         )
 
-        return [{"interfaces": iface}]
+        return cast("list[GetInterfaces]", [{"interfaces": iface}])

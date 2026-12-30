@@ -8,7 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -215,7 +215,7 @@ class Script(BaseGetMPLSVPN[CiscoIOSProfile]):
                     for lll in vrf_block["import vpn route-target communities"][:]
                     if lll
                 ]
-        return vpns
+        return cast("list[GetMPLSVPNItem]", vpns)
 
     def execute_vrf(self, **kwargs):
         vpns: list[dict[str, Any]] = []

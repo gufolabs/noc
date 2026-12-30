@@ -8,7 +8,7 @@
 # Python modules
 import operator
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -41,7 +41,7 @@ class Script(BaseGetVlans[EdgeCoreESProfile]):
         ):  # dot1qVlanStaticName
             o = oid.split(".")[-1]
             result.append({"vlan_id": int(o), "name": v.strip().rstrip("\x00")})
-        return sorted(result, key=operator.itemgetter("vlan_id"))
+        return cast("list[GetVlansItem]", sorted(result, key=operator.itemgetter("vlan_id")))
 
     def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
@@ -49,12 +49,12 @@ class Script(BaseGetVlans[EdgeCoreESProfile]):
         # ES4626 = Cisco Style
         if self.is_platform_4626:
             r.extend(match.groupdict() for match in self.rx_vlan_line_4626.finditer(vlans))
-            return r
+            return cast("list[GetVlansItem]", r)
 
         # ES4612 or 3526S
         if self.is_platform_4612 or self.is_platform_3526s:
             r.extend(match.groupdict() for match in self.rx_vlan_line_4612.finditer(vlans))
-            return r
+            return cast("list[GetVlansItem]", r)
 
         # Other
         for match in self.rx_vlan_line_3526.finditer(vlans):
@@ -62,4 +62,4 @@ class Script(BaseGetVlans[EdgeCoreESProfile]):
                 r.append(match.groupdict())
             else:
                 r.append({"vlan_id": int(match.group("vlan_id"))})
-        return r
+        return cast("list[GetVlansItem]", r)

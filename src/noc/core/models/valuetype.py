@@ -50,7 +50,7 @@ class HTTPURLModel(BaseModel):
     url: HttpUrl
 
     @classmethod
-    def normalize(cls, value) -> HttpUrl:
+    def normalize(cls, value) -> HTTPURLModel:
         """https://xxxx"""
         return HTTPURLModel(url=value)
 
@@ -70,7 +70,7 @@ class HostNameModel(BaseModel):
         return v
 
     @classmethod
-    def normalize(cls, value) -> HttpUrl:
+    def normalize(cls, value) -> HostNameModel:
         """https://xxxx"""
         return HostNameModel(hostname=value)
 

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_ipv6_neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
@@ -27,4 +27,4 @@ class Script(BaseGetIPv6Neighbor[JuniperJUNOSProfile]):
 
     def execute(self, vrf=None, **kwargs: Any) -> list[GetIPv6NeighborItem]:
         cmd = "show ipv6 neighbor"
-        return self.cli(cmd, list_re=self.rx_line)
+        return cast("list[GetIPv6NeighborItem]", self.cli(cmd, list_re=self.rx_line))

@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -32,14 +32,17 @@ class Script(BaseGetInventory[AlentisNetPingProfile]):
             with suppress(TimeoutError):
                 ver = self.snmp.get("1.3.6.1.2.1.1.1.0", cached=True)
                 match = self.ensure_search(self.rx_snmp, ver)
-                return [
-                    {
-                        "type": "CHASSIS",
-                        "number": "1",
-                        "vendor": "Alentis",
-                        "part_no": [match.group("platform")],
-                    }
-                ]
+                return cast(
+                    "list[GetInventory]",
+                    [
+                        {
+                            "type": "CHASSIS",
+                            "number": "1",
+                            "vendor": "Alentis",
+                            "part_no": [match.group("platform")],
+                        }
+                    ],
+                )
 
         # Fallback to HTTP
         response = self.http.get("/devname.cgi")

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -45,7 +45,7 @@ class Script(BaseGetPortchannel[CiscoNXOSProfile]):
                     if match:
                         out_if["members"].append(match.group("interface"))
                 r.append(out_if)
-                return r
+                return cast("list[GetPortchannelItem]", r)
         for ll in s.splitlines():
             pc, _rest = ll.split(" ", 1)
             pc = pc[2:]
@@ -69,4 +69,4 @@ class Script(BaseGetPortchannel[CiscoNXOSProfile]):
                         "type": "L",  # <!> TODO: port-channel type detection
                     }
                 )
-        return r
+        return cast("list[GetPortchannelItem]", r)

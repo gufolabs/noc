@@ -29,7 +29,7 @@ class InputMapping(EmbeddedDocument):
         return {"metric_type__name": self.metric_type.name, "input_name": self.input_name}
 
     @property
-    def config(self) -> dict[str, str]:
+    def config(self) -> dict[str, str | None]:
         return {
             "input_name": self.input_name,
             "probe_id": self.metric_type.field_name,

@@ -8,7 +8,7 @@
 # Python modules
 import copy
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -146,7 +146,7 @@ class Script(BaseGetInterfaces[ZTEZXR10Profile]):
             if match:
                 ifaces[match.group("lag_member")]["enabled_protocols"].append("LACP")
                 ifaces[match.group("lag_member")]["aggregated_interface"] = "smartgroup" + last_lag
-        return [{"interfaces": list(ifaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(ifaces.values())}])
 
     def get_si(self, si):
         if si["ipv4_addresses"]:

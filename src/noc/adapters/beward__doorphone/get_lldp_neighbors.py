@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -19,7 +19,7 @@ class Script(BaseGetLLDPNeighbors[BewardDoorphoneProfile]):
     name = "Beward.Doorphone.get_lldp_neighbors"
     cache = True
 
-    def check_timeticks(self, timetick_oid: str = "1.0.8802.1.1.2.1.2.1.0") -> int:
+    def check_timeticks(self, timetick_oid: str = "1.0.8802.1.1.2.1.2.1.0") -> int | None:
         """
         Get timeticks for collecting lldp.
         Args:
@@ -39,7 +39,7 @@ class Script(BaseGetLLDPNeighbors[BewardDoorphoneProfile]):
                 "There is no correct index for collecting information of remote device"
             )
             result["neighbors"] = ""
-            return [result]
+            return cast("list[GetLLDPNeighbors]", [result])
 
         neighbor = [
             {
@@ -61,4 +61,4 @@ class Script(BaseGetLLDPNeighbors[BewardDoorphoneProfile]):
 
         result["neighbors"] = neighbor
 
-        return [result]
+        return cast("list[GetLLDPNeighbors]", [result])

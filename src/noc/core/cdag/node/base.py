@@ -202,7 +202,7 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
         state: BaseModel | None = None,
         config: BaseModel | None = None,
         sticky: bool = False,
-    ) -> BaseCDAGNode | None:
+    ) -> BaseCDAGNode:
         """
         Construct node
         Returns:
@@ -271,17 +271,17 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
             return None
         state = state or {}
         c_state = self.state_cls(**state)
-        return self.slotify(self.state_cls_slot, c_state)
+        return cast("BaseModel | None", self.slotify(self.state_cls_slot, c_state))
 
     def clean_config(self, config: dict[str, Any] | None) -> BaseModel | None:
         if not hasattr(self, "config_cls") or config is None:
             return None
         # Shortcut, if config is already cleaned (cloned copies)
         if isinstance(config, (BaseModel, ConfigProxy)) or hasattr(config, "__slots__"):
-            return config
+            return cast("BaseModel | None", config)
         # Slotify to reduce memory usage
         cfg = self.config_cls(**config)
-        return self.slotify(self.config_cls_slot, cfg)
+        return cast("BaseModel | None", self.slotify(self.config_cls_slot, cfg))
 
     def iter_inputs(self) -> Iterable[str]:
         """
@@ -397,10 +397,8 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
         """
         Check if input is key one
         """
-        return (
-            self.allow_dynamic
-            and self.dynamic_inputs
-            and bool(self.dynamic_inputs.get(name, False))
+        return bool(
+            self.allow_dynamic and self.dynamic_inputs and self.dynamic_inputs.get(name, False)
         )
 
     def is_const_input(self, name: str) -> bool:

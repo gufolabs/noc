@@ -8,7 +8,7 @@
 # NOC modules
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -29,4 +29,4 @@ class Script(BaseGetARP[MikroTikRouterOSProfile]):
                 )
             else:
                 arp.append({"ip": r["address"], "interface": r["interface"]})
-        return arp
+        return cast("list[GetARPItem]", arp)

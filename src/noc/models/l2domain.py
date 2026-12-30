@@ -38,6 +38,7 @@ from noc.core.topology.base import TopologyBase, loader
 
 from .l2domainprofile import L2DomainProfile
 from .partials.l2domain_poolitem import PoolItem  # noqa: F401
+from .partials.l2domainprofile_poolitem import PoolItem as ProfilePoolItem
 from .remotesystem import RemoteSystem
 from .resourcepool import ResourcePool
 from .state import State
@@ -176,7 +177,7 @@ class L2Domain(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, L
             for mo_id in self.get_l2_domain_object_ids(str(self.id)):
                 ManagedObject._reset_caches(mo_id)
 
-    def get_effective_pools(self, pool: ResourcePool = None) -> list[PoolItem]:
+    def get_effective_pools(self, pool: ResourcePool = None) -> list[PoolItem | ProfilePoolItem]:
         """"""
         return list(
             itertools.filterfalse(
@@ -206,8 +207,8 @@ class L2Domain(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, L
 
     def get_vlan_discovery_policy(self) -> str:
         if self.vlan_discovery_policy == "P":
-            return self.profile.vlan_discovery_policy
-        return self.vlan_discovery_policy
+            return str(self.profile.vlan_discovery_policy)
+        return str(self.vlan_discovery_policy)
 
     def get_vlan_discovery_filter(self) -> VLANFilter | None:
         if self.vlan_discovery_filter:

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -117,4 +117,4 @@ class Script(BaseGetInterfaces[ZyxelDSLAMProfile]):
                     iface["mac"] = m["mac"]
                     iface["subinterfaces"][0]["mac"] = m["mac"]
             interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

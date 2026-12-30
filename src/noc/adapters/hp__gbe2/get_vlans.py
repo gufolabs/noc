@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -21,6 +21,6 @@ class Script(BaseGetVlans[HPGbE2Profile]):
     name = "HP.GbE2.get_vlans"
 
     def execute(self, **kwargs: Any) -> list[GetVlansItem]:
-        r = self.cli("/i/l2/vlan", list_re=rx_vlan_line)
+        r = cast("list[GetVlansItem]", self.cli("/i/l2/vlan", list_re=rx_vlan_line))
         self.cli("/")
         return r

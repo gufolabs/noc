@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -148,4 +148,4 @@ class Script(BaseGetLLDPNeighbors[VyOSVyOSProfile]):
                     {"local_interface": match1.group("local_interface"), "neighbors": [n]}
                 )
 
-        return neighbors
+        return cast("list[GetLLDPNeighbors]", neighbors)

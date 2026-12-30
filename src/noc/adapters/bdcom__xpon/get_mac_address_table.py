@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -35,4 +35,4 @@ class Script(BaseGetMACAddressTable[BDCOMxPONProfile]):
             if i[0] == "All" or i[3] == "CPU":
                 continue
             r.append({"vlan_id": i[0], "mac": i[1], "interfaces": [i[3]], "type": "D"})
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

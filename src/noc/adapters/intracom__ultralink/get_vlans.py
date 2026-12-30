@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -28,4 +29,4 @@ class Script(BaseGetVlans[IntracomUltraLinkProfile]):
             if name == "":
                 name = f"VLAN{int(vlan_id)}"
             vlans.append({"vlan_id": vlan_id, "name": name})
-        return vlans
+        return cast("list[GetVlansItem]", vlans)

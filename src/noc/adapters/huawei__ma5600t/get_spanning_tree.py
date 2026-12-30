@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -97,9 +98,9 @@ class Script(BaseGetSpanningTree[HuaweiMA5600TProfile]):
         try:
             c = self.cli("display current-configuration section config")
         except self.CLISyntaxError:
-            return r
+            return cast("GetSpanningTree", r)
         if "stp enable" not in c:
-            return r
+            return cast("GetSpanningTree", r)
 
         v = self.cli("display stp")
         if "IEEE Multiple Spanning Tree Protocol" in v:
@@ -206,4 +207,4 @@ class Script(BaseGetSpanningTree[HuaweiMA5600TProfile]):
 
             r["instances"].append(instance)
 
-        return r
+        return cast("GetSpanningTree", r)

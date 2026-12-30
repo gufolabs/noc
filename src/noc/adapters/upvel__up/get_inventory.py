@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -24,7 +24,7 @@ class Script(BaseGetInventory[UpvelUPProfile]):
         try:
             v = self.cli("show ddm")
         except self.CLISyntaxError:
-            return r
+            return cast("list[GetInventory]", r)
         for i in parse_table(v, expand_columns=True):
             ifname = i[0]
             vendor = i[1]
@@ -43,4 +43,4 @@ class Script(BaseGetInventory[UpvelUPProfile]):
                     "description": (f"{i[3]} {i[5]}").strip(),
                 }
             )
-        return r
+        return cast("list[GetInventory]", r)

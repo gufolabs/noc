@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import IPing
@@ -60,4 +60,4 @@ class Script(BaseDiagnosticCheck[GenericHostProfile]):
             result = script(**params)
             s = interface().clean_check_result(c, result)
             r.append(s)
-        return r
+        return cast("list[DiagnosticCheck]", r)

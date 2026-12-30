@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -34,4 +35,4 @@ class Script(BaseGetPortchannel[HuaweiMA5600TProfile]):
             for match1 in self.rx_iface.finditer(c):
                 iface["members"].append(match1.group("port"))
             r.append(iface)
-        return r
+        return cast("list[GetPortchannelItem]", r)

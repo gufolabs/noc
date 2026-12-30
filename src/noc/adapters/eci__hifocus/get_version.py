@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -76,12 +77,15 @@ class Script(BaseGetVersion[ECIHiFOCuSProfile]):
         platform = self.shelf_type_map.get(int(shelf_type))
         r = self.snmp.getnext("1.3.6.1.4.1.1286.1.3.3.1.1.2", only_first=True)
         _oid, version = r[0]
-        return {
-            "vendor": "ECI",
-            "platform": platform,
-            "version": version,
-            # "attributes": {"cardtype": cardtype},
-        }
+        return cast(
+            "GetVersion",
+            {
+                "vendor": "ECI",
+                "platform": platform,
+                "version": version,
+                # "attributes": {"cardtype": cardtype},
+            },
+        )
 
     def execute_cli(self, **kwargs) -> GetVersion:
         try:

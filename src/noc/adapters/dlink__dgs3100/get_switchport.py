@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -173,7 +173,7 @@ class Script(BaseGetSwitchport[DLinkDGS3100Profile]):
                         swp["members"] = members
                         r.append(swp)
                         write = False
-                return r
+                return cast("list[GetSwitchportItem]", r)
 
         # Fallback to CLI
         # Make a list of tags for each interface or portchannel
@@ -259,4 +259,4 @@ class Script(BaseGetSwitchport[DLinkDGS3100Profile]):
                 swp["members"] = members
                 r.append(swp)
                 write = False
-        return r
+        return cast("list[GetSwitchportItem]", r)

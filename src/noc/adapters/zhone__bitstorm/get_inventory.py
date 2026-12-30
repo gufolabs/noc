@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -100,4 +100,4 @@ class Script(BaseGetInventory[ZhoneBitstormProfile]):
                         "serial": match.group("serial"),
                     }
                     res.append(r)
-        return res
+        return cast("list[GetInventory]", res)

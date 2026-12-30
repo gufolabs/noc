@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -43,4 +44,4 @@ class Script(BaseGetMPLSVPN[BrocadeCERADVProfile]):
                     vpn["rd"] = rd
                 vpns.append(vpn)
 
-        return vpns
+        return cast("list[GetMPLSVPNItem]", vpns)

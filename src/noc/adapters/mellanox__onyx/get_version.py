@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -38,4 +38,4 @@ class Script(BaseGetVersion[MellanoxOnyxProfile]):
         v = self.cli("show version", cached=True)
         match = self.ensure_search(self.rx_version, v)
         r["version"] = match.group("version")
-        return r
+        return cast("GetVersion", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -40,4 +40,4 @@ class Script(BaseGetMACAddressTable[QtechQSW8200Profile]):
                 "type": {"dynamic": "D", "static": "S"}[match.group("type").lower()],
             }
             r.append(m)
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

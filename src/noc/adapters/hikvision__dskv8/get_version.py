@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -42,15 +42,18 @@ class Script(BaseGetVersion[HikvisionDSKV8Profile]):
             el = root.find(tag, ns)
             return el.text if el is not None else None
 
-        return {
-            "vendor": "Hikvision",
-            "platform": _text("isapi:model"),
-            "version": _text("isapi:firmwareVersion"),
-            "attributes": {
-                # "Boot PROM": match.group("bootprom"),
-                "Build Date": _text("isapi:firmwareReleasedDate"),
-                "HW version": _text("isapi:firmwareVersion"),
-                "Serial Number": _text("isapi:serialNumber"),
-                # "Firmware Type":
+        return cast(
+            "GetVersion",
+            {
+                "vendor": "Hikvision",
+                "platform": _text("isapi:model"),
+                "version": _text("isapi:firmwareVersion"),
+                "attributes": {
+                    # "Boot PROM": match.group("bootprom"),
+                    "Build Date": _text("isapi:firmwareReleasedDate"),
+                    "HW version": _text("isapi:firmwareVersion"),
+                    "Serial Number": _text("isapi:serialNumber"),
+                    # "Firmware Type":
+                },
             },
-        }
+        )

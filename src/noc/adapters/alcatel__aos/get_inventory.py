@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -77,4 +77,4 @@ class Script(BaseGetInventory[AlcatelAOSProfile]):
                     "builtin": False,
                 }
             )
-        return objects
+        return cast("list[GetInventory]", objects)

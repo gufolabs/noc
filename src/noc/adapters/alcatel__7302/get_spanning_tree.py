@@ -8,6 +8,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -36,7 +37,7 @@ class Script(BaseGetSpanningTree[Alcatel7302Profile]):
                 v = self.cli("show mstp port-instance detail")
             except self.CLISyntaxError:
                 r["instances"].append(instance)
-                return r
+                return cast("GetSpanningTree", r)
 
         for e in self.split_re.split(v):
             if "stp bridge parameters" in e:
@@ -76,4 +77,4 @@ class Script(BaseGetSpanningTree[Alcatel7302Profile]):
                     }
                 )
         r["instances"].append(instance)
-        return r
+        return cast("GetSpanningTree", r)

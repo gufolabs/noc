@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
 
@@ -49,4 +52,4 @@ class Script(BaseGetDOMStatus[NSNTIMOSProfile]):
                     ),
                 }
             )
-        return r
+        return cast("list[GetDOMStatusItem]", r)

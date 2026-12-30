@@ -152,14 +152,14 @@ class PolusParam:
         """
         Check Param is lineport
         """
-        return self.port and self.port.startswith("Ln")
+        return self.port is not None and self.port.startswith("Ln")
 
     @property
     def is_client(self) -> bool:
         """
         Check param is Client Port
         """
-        return self.port and self.port.startswith("Cl")
+        return self.port is not None and self.port.startswith("Cl")
 
     @property
     def channel(self) -> str | None:

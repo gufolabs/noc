@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
@@ -19,13 +19,16 @@ class Script(BaseGetInterfaceStatusEx[QtechQFCProfile]):
     requires = []
 
     def execute_snmp(self, interfaces=None, **kwargs: Any) -> list[GetInterfaceStatusEx]:
-        return [
-            {
-                "interface": "eth0",
-                "admin_status": True,
-                "oper_status": True,
-                "full_duplex": False,
-                "in_speed": 10000,
-                "out_speed": 10000,
-            }
-        ]
+        return cast(
+            "list[GetInterfaceStatusEx]",
+            [
+                {
+                    "interface": "eth0",
+                    "admin_status": True,
+                    "oper_status": True,
+                    "full_duplex": False,
+                    "in_speed": 10000,
+                    "out_speed": 10000,
+                }
+            ],
+        )

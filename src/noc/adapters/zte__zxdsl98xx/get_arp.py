@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -29,4 +29,4 @@ class Script(BaseGetARP[ZTEZXDSL98xxProfile]):
             {"ip": match.group("ip"), "mac": match.group("mac")}
             for match in self.rx_line.finditer(v)
         )
-        return r
+        return cast("list[GetARPItem]", r)

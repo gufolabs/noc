@@ -8,7 +8,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -27,11 +27,14 @@ class Script(BaseGetARP[AlliedTelesisAT8100Profile]):
 
     def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         v = self.cli("show arp")
-        return [
-            {
-                "ip": match.group("ip"),
-                "mac": match.group("mac"),
-                "interface": match.group("interface"),
-            }
-            for match in self.rx_line.finditer(v)
-        ]
+        return cast(
+            "list[GetARPItem]",
+            [
+                {
+                    "ip": match.group("ip"),
+                    "mac": match.group("mac"),
+                    "interface": match.group("interface"),
+                }
+                for match in self.rx_line.finditer(v)
+            ],
+        )

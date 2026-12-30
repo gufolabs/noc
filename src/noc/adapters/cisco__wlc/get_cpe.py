@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
 from noc.core.mib import mib
@@ -67,4 +70,4 @@ class Script(BaseGetCPE[CiscoWLCProfile]):
                     "location": ap_location,
                 }
             )
-        return r
+        return cast("list[GetCPE]", r)

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -39,4 +39,4 @@ class Script(BaseGetSwitchport[OpticinOSProfile]):
                 "untagged": untagged,
             }
             r.append(swport)
-        return r
+        return cast("list[GetSwitchportItem]", r)

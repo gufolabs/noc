@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -112,7 +112,7 @@ class Script(BaseGetMACAddressTable[GenericHostProfile]):
                     "vlan_id": max(int(vlan_id), 1),
                 }
             )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)
 
     def get_max_repetitions(self):
         return self.MAX_REPETITIONS

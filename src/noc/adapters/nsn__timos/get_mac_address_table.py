@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -86,4 +86,4 @@ class Script(BaseGetMACAddressTable[NSNTIMOSProfile]):
                     "type": {"Dynamic": "D", "Other": "S"}[match.group("type")],
                 }
             )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

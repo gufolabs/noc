@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -31,7 +31,7 @@ class Script(BaseGetInterfaceStatus[DLinkDxSProfile]):
                                 r = [{"interface": iface, "status": int(s) == 1}]
                         else:
                             r.append({"interface": iface, "status": int(s) == 1})
-                return r
+                return cast("list[GetInterfaceStatusItem]", r)
 
         # Fallback to CLI
         ports = self.profile.get_ports(self, interface)
@@ -41,4 +41,4 @@ class Script(BaseGetInterfaceStatus[DLinkDxSProfile]):
                     return [{"interface": interface, "status": p["status"]}]
             else:
                 r.append({"interface": p["port"], "status": p["status"]})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

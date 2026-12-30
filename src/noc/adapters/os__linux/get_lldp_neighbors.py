@@ -36,7 +36,7 @@ dump CDP traffic
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -109,7 +109,7 @@ class Script(BaseGetLLDPNeighbors[OSLinuxProfile]):
 
                 id_last = id
 
-            return neighbors
+            return cast("list[GetLLDPNeighbors]", neighbors)
 
         ##############
         # try lldpd
@@ -121,7 +121,7 @@ class Script(BaseGetLLDPNeighbors[OSLinuxProfile]):
                 "Add <NOCuser> to _lldpd group. Like that ' "
                 "# usermod -G _lldpd -a <NOCuser> . And restart lldpd daemon' "
             )
-            return r
+            return cast("list[GetLLDPNeighbors]", r)
 
         for match in self.rx_lldpd.finditer(self.cli("lldpcli show neighbors summary")):
             if self.check_ifcfg.match(match.group("remote_port")):
@@ -158,7 +158,7 @@ class Script(BaseGetLLDPNeighbors[OSLinuxProfile]):
             i["neighbors"].append(n)
             r.append(i)
 
-        return r
+        return cast("list[GetLLDPNeighbors]", r)
 
 
 """

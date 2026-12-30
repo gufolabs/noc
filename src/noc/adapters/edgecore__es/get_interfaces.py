@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -327,4 +327,4 @@ class Script(BaseGetInterfaces[EdgeCoreESProfile]):
             rr["interfaces"] = list(ifaces.values())
         r.append(rr)
         # Return result
-        return r
+        return cast("list[GetInterfaces]", r)

@@ -39,7 +39,7 @@ class Avatar(ModelIdMixin, Document):
     def __str__(self) -> str:
         return self.user_id
 
-    def get_content_type(self) -> str:
+    def get_content_type(self) -> str | None:
         """
         Return content-type string
         """

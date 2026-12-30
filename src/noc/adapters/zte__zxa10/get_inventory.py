@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -224,4 +224,4 @@ class Script(BaseGetInventory[ZTEZXA10Profile]):
         sensors = self.get_chassis_sensors()
         if sensors:
             r[0]["sensors"] = sensors
-        return r
+        return cast("list[GetInventory]", r)

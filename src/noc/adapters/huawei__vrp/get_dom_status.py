@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -185,4 +185,4 @@ class Script(BaseGetDOMStatus[HuaweiVRPProfile]):
                         iface["voltage_v"] = i[1]
                 if t:
                     r.append(iface)
-        return r
+        return cast("list[GetDOMStatusItem]", r)

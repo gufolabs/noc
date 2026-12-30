@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -35,4 +35,6 @@ class Script(BasePing[AlliedTelesisAT9900Profile]):
                 n += float(match.group("resp"))
                 count = match.group("count")
         avg1 = round(float(n / len(r)), 3)
-        return {"success": len(r), "count": count, "min": min(r), "avg": avg1, "max": max(r)}
+        return cast(
+            "Ping", {"success": len(r), "count": count, "min": min(r), "avg": avg1, "max": max(r)}
+        )

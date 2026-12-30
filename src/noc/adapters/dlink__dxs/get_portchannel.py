@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -27,11 +27,14 @@ class Script(BaseGetPortchannel[DLinkDxSProfile]):
             t = self.cli("show link_aggregation")
         except self.CLISyntaxError as e:
             raise self.NotSupportedError from e
-        return [
-            {
-                "interface": f"T{match.group('trunk')}",
-                "members": self.expand_interface_range(match.group("members")),
-                "type": "L" if match.group("type").lower() == "lacp" else "S",
-            }
-            for match in self.rx_trunk.finditer(t)
-        ]
+        return cast(
+            "list[GetPortchannelItem]",
+            [
+                {
+                    "interface": f"T{match.group('trunk')}",
+                    "members": self.expand_interface_range(match.group("members")),
+                    "type": "L" if match.group("type").lower() == "lacp" else "S",
+                }
+                for match in self.rx_trunk.finditer(t)
+            ],
+        )

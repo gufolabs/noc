@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -42,10 +42,13 @@ class Script(BasePing[RaisecomRCIOSProfile]):
         if "no answer from" in pr:
             return {"success": 0, "count": 1}
         match = self.ensure_search(self.rx_result, pr)
-        return {
-            "success": match.group("success"),
-            "count": match.group("count"),
-            "min": match.group("min"),
-            "avg": match.group("avg"),
-            "max": match.group("max"),
-        }
+        return cast(
+            "Ping",
+            {
+                "success": match.group("success"),
+                "count": match.group("count"),
+                "min": match.group("min"),
+                "avg": match.group("avg"),
+                "max": match.group("max"),
+            },
+        )

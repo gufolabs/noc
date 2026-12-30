@@ -9,7 +9,7 @@
 # Python modules
 import operator
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -31,7 +31,7 @@ class Script(BaseGetVlans[AlliedTelesisAT8000SProfile]):
         for oid, v in self.snmp.getnext("1.3.6.1.2.1.17.7.1.4.3.1.1"):  # dot1qVlanStaticName
             o = oid.split(".")[-1]
             result.append({"vlan_id": int(oids[o]), "name": v.strip()})
-        return sorted(result, key=operator.itemgetter("vlan_id"))
+        return cast("list[GetVlansItem]", sorted(result, key=operator.itemgetter("vlan_id")))
 
     def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
@@ -40,4 +40,4 @@ class Script(BaseGetVlans[AlliedTelesisAT8000SProfile]):
             match = self.rx_vlan_line.match(line.strip())
             if match:
                 r.append({"vlan_id": match.group("vlan_id"), "name": match.group("name")})
-        return r
+        return cast("list[GetVlansItem]", r)

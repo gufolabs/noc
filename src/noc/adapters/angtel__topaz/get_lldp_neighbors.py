@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -114,4 +114,4 @@ class Script(BaseGetLLDPNeighbors[AngtelTopazProfile]):
                 neighbor["remote_port_description"] = port_descr
             r.append({"local_interface": ifname, "neighbors": [neighbor]})
 
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

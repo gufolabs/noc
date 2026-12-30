@@ -12,7 +12,7 @@ Maipu NSS3530-30TXF(V1)
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -71,4 +71,4 @@ class Script(BaseGetVersion[MaipuOSProfile]):
         if serial:
             res["attributes"]["Serial Number"] = serial
 
-        return res
+        return cast("GetVersion", res)

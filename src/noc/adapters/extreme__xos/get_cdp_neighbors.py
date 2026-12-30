@@ -8,7 +8,7 @@
 # Python module
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -48,4 +48,4 @@ class Script(BaseGetCDPNeighbors[ExtremeXOSProfile]):
             neighbors[-1]["remote_interface"] = self.normalize_port(
                 neighbors[-1]["remote_interface"]
             )
-        return {"device_id": device_id, "neighbors": neighbors}
+        return cast("GetCDPNeighbors", {"device_id": device_id, "neighbors": neighbors})

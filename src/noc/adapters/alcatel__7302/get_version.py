@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -103,8 +104,11 @@ class Script(BaseGetVersion[Alcatel7302Profile]):
             version = v.split("/")[-1]
             break
 
-        return {
-            "vendor": "Alcatel",
-            "platform": platform,
-            "version": version,
-        }
+        return cast(
+            "GetVersion",
+            {
+                "vendor": "Alcatel",
+                "platform": platform,
+                "version": version,
+            },
+        )

@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # IfPathCollator
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2020 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -65,7 +65,7 @@ class IfPathCollator(BaseCollator):
         Args:
             if_name: Interface name
         """
-        return self.PROTOCOL_MAPPING.get(if_name.lower()[:2])
+        return self.PROTOCOL_MAPPING.get(if_name.lower()[:2]) or set()
 
     @staticmethod
     def name_path(if_name: str) -> tuple[str | None, list[str], str | None]:
@@ -80,11 +80,12 @@ class IfPathCollator(BaseCollator):
         if not match:
             return None, [], None
         if_type, if_path, if_num = match.groups()
+        path: list[str] = []
         if if_path:
-            if_path = rx_ifpath_splitter.findall(
+            path = rx_ifpath_splitter.findall(
                 if_name[match.end(1) if match.group(1) else 0 : match.start(3)]
             )
-        return if_type, if_path or [], if_num
+        return if_type, path, if_num
 
     def iter_path_component(self, path) -> str:
         """Iterator by path_component in PathItem. Return path component from end to start

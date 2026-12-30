@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -141,7 +141,7 @@ class Script(BaseGetInterfaces[CiscoASAProfile]):
                     interfaces[-1]["subinterfaces"].append(sub)
             else:
                 continue
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])
 
     rx_int_snmp = re.compile(
         r"^Adaptive\sSecurity\sAppliance\s'(?P<interface>\S+)'\sinterface", re.IGNORECASE

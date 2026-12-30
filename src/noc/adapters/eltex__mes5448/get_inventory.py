@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -62,4 +63,4 @@ class Script(BaseGetInventory[EltexMES5448Profile]):
                     r["revision"] = i[8]
                 res.append(r)
 
-        return res
+        return cast("list[GetInventory]", res)

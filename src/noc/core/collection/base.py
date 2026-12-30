@@ -655,7 +655,7 @@ class DocumentCollection(BaseCollection[type[Document]]):
 
     def get_fields(self, model: DB_MODEL_TYPE | None = None) -> dict[str, Any]:
         m = model or self.model
-        return m._fields
+        return cast("dict[str, Any]", m._fields)
 
     def get_unique_fields(self) -> list[str | tuple[str, ...]]:
         return get_collection_config(self.model).unique_fields or []

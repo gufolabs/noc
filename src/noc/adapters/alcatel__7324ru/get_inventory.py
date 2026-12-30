@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -27,13 +27,16 @@ class Script(BaseGetInventory[Alcatel7324RUProfile]):
     def execute(self, **kwargs: Any) -> list[GetInventory]:
         s = self.cli("sys info show", cached=True)
         match = self.ensure_search(self.rx_info, s)
-        return [
-            {
-                "type": "CHASSIS",
-                "vendor": "ALU",
-                "part_no": ["7324RU"],
-                "number": None,
-                "serial": match.group("serial"),
-                "revision": match.group("hw1") + " " + match.group("hw2"),
-            }
-        ]
+        return cast(
+            "list[GetInventory]",
+            [
+                {
+                    "type": "CHASSIS",
+                    "vendor": "ALU",
+                    "part_no": ["7324RU"],
+                    "number": None,
+                    "serial": match.group("serial"),
+                    "revision": match.group("hw1") + " " + match.group("hw2"),
+                }
+            ],
+        )

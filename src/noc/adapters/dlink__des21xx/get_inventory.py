@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -25,11 +25,14 @@ class Script(BaseGetInventory[DLinkDES21xxProfile]):
 
     def execute(self, **kwargs: Any) -> list[GetInventory]:
         match = self.ensure_search(self.rx_ver, self.cli("show switch"))
-        return [
-            {
-                "type": "CHASSIS",
-                "number": "1",
-                "vendor": "DLINK",
-                "part_no": [match.group("platform")],
-            }
-        ]
+        return cast(
+            "list[GetInventory]",
+            [
+                {
+                    "type": "CHASSIS",
+                    "number": "1",
+                    "vendor": "DLINK",
+                    "part_no": [match.group("platform")],
+                }
+            ],
+        )

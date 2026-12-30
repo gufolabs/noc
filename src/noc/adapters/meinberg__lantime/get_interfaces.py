@@ -11,6 +11,7 @@ Important see: https://ru.wikipedia.org/w/index.php?oldid=75745192
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -97,4 +98,4 @@ class Script(BaseGetInterfaces[MeinbergLANTIMEProfile]):
                         }
                     )
 
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

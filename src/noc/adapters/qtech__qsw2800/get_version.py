@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -170,7 +171,7 @@ class Script(BaseGetVersion[QtechQSW2800Profile]):
             r["attributes"]["Serial Number"] = serial
         if "version" not in r:
             raise NotImplementedError
-        return r
+        return cast("GetVersion", r)
 
     info_map = {
         "firmware version": "fw_ver",

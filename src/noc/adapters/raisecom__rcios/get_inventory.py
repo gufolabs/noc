@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -33,14 +33,17 @@ class Script(BaseGetInventory[RaisecomRCIOSProfile]):
         r = parse_kv(self.kv_map, v, sep=":")
         if "prod_version" in r:
             r["prod_version"] = r["prod_version"].split(":")[-1].strip(" .")
-        return [
-            {
-                "type": "CHASSIS",
-                "number": "0",
-                "vendor": "Raisecom",
-                "part_no": r["platform"],
-                "revision": r["prod_version"],
-                "serial": r["serial"],
-                "description": "",
-            }
-        ]
+        return cast(
+            "list[GetInventory]",
+            [
+                {
+                    "type": "CHASSIS",
+                    "number": "0",
+                    "vendor": "Raisecom",
+                    "part_no": r["platform"],
+                    "revision": r["prod_version"],
+                    "serial": r["serial"],
+                    "description": "",
+                }
+            ],
+        )

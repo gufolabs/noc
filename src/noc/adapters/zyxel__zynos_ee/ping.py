@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -37,4 +37,6 @@ class Script(BasePing[ZyxelZyNOSEEProfile]):
             min = match.group("min")
             avg = match.group("avg")
             max = match.group("max")
-        return {"success": success, "count": count, "min": min, "avg": avg, "max": max}
+        return cast(
+            "Ping", {"success": success, "count": count, "min": min, "avg": avg, "max": max}
+        )

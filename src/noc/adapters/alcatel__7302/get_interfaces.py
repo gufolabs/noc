@@ -9,7 +9,7 @@
 import re
 from collections import defaultdict
 from itertools import chain
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -340,7 +340,7 @@ class Script(BaseGetInterfaces[Alcatel7302Profile]):
                 mgmt["subinterfaces"].append(sub)
             interfaces["mgmt"] = mgmt
 
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])
 
     def get_boards_status(self):
         r = {}
@@ -501,7 +501,7 @@ class Script(BaseGetInterfaces[Alcatel7302Profile]):
                 iface["aggregated_interface"] = ifaces[portchannels[ifindex]]["name"]
                 iface["enabled_protocols"] = ["LACP"]
             interfaces[iface["name"]] = iface
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])
 
     def get_port_id(self, ifindex: int) -> tuple[int, int, int, int]:
         # Convert ifindex to rack, shelf, slot, port

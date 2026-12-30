@@ -159,7 +159,7 @@ class BERDecoder:
             r = r[:-unused]
         return r
 
-    def parse_p_octetstring(self, msg: bytes) -> str:
+    def parse_p_octetstring(self, msg: bytes) -> str | bytes:
         if self.last_oid:
             return mib.render(self.last_oid, msg, self.display_hints)
         return msg

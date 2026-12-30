@@ -8,7 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -56,4 +56,4 @@ class Script(BaseGetSwitchport[Alcatel7324RUProfile]):
             }
             for i in range(up)
         )
-        return r
+        return cast("list[GetSwitchportItem]", r)

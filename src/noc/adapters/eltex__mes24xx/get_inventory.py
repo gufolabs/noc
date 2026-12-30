@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -91,4 +92,4 @@ class Script(BaseGetInventory[EltexMES24xxProfile]):
                         raise self.NotSupportedError
                 r["part_no"] = part_no
                 res.append(r)
-        return res
+        return cast("list[GetInventory]", res)

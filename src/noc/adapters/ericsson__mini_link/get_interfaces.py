@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -72,4 +72,4 @@ class Script(BaseGetInterfaces[EricssonMINILINKProfile]):
                 s0: dict[str, Any] = i["subinterfaces"][0]
                 s0["ipv4_addresses"].append(match.group("ip_address"))
             interfaces.append(i)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

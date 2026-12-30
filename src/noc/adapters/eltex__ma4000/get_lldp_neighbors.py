@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -105,4 +105,4 @@ class Script(BaseGetLLDPNeighbors[EltexMA4000Profile]):
             neighbor["remote_capabilities"] = caps
 
             r.append({"local_interface": i[0], "neighbors": [neighbor]})
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

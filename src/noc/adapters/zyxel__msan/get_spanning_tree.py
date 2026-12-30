@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -124,7 +124,7 @@ class Script(BaseGetSpanningTree[ZyxelMSANProfile]):
             mode = "rstp"
         match = self.ensure_search(self.rx_status, v)
         if match.group("status") != "enable":
-            return {"mode": "None", "instances": []}
+            return cast("GetSpanningTree", {"mode": "None", "instances": []})
         if mode == "rstp":
             r = {"mode": "RSTP", "instances": [self.process_rstp()]}
         else:
@@ -141,4 +141,4 @@ class Script(BaseGetSpanningTree[ZyxelMSANProfile]):
             }
             for match1 in self.rx_mstid.finditer(v):
                 r["instances"].append(self.process_mstp(match1.group("id"), match1.group("vlans")))
-        return r
+        return cast("GetSpanningTree", r)

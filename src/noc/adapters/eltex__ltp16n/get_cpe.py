@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
@@ -96,7 +97,7 @@ class Script(BaseGetCPE[EltexLTP16NProfile]):
                                     ),
                                 }
                             )
-        return r
+        return cast("list[GetCPE]", r)
 
     def execute_snmp(self, **kwargs) -> list[GetCPE]:
         r = []
@@ -125,4 +126,4 @@ class Script(BaseGetCPE[EltexLTP16NProfile]):
                 }
             )
 
-        return r
+        return cast("list[GetCPE]", r)

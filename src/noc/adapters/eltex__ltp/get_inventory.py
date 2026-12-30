@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -43,7 +44,7 @@ class Script(BaseGetInventory[EltexLTPProfile]):
         pwr_pn = self.snmp.get("1.3.6.1.4.1.35265.1.22.1.17.1.3.1")
         pwr_pn = pwr_pn.split()[0]
         r.append({"type": "PWR", "vendor": "ELTEX", "part_no": pwr_pn, "number": pwr_num})
-        return r
+        return cast("list[GetInventory]", r)
 
     def execute_cli(self, **kwargs) -> list[GetInventory]:
         try:
@@ -77,4 +78,4 @@ class Script(BaseGetInventory[EltexLTPProfile]):
             }
             for match in self.rx_pwr.finditer(v)
         )
-        return r
+        return cast("list[GetInventory]", r)

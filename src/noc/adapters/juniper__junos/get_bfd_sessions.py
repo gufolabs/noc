@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_bfd_sessions import BaseGetBFDSessions, GetBFDSessions
@@ -56,4 +56,4 @@ class Script(BaseGetBFDSessions[JuniperJUNOSProfile]):
                         "detect_time": float(match.group("detect_time")) * 1000000,
                     }
                 )
-        return r
+        return cast("list[GetBFDSessions]", r)

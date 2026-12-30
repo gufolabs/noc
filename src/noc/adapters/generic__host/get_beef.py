@@ -11,7 +11,7 @@ import datetime as dt
 import uuid
 from collections import OrderedDict
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_beef import BaseGetBeef, GetBeef
@@ -56,7 +56,7 @@ class Script(BaseGetBeef[GenericHostProfile]):
         # Apply MIB snapshot
         self.logger.debug("Collecting MIB snapshot")
         result["mib"] = self.get_snmp_results(spec)
-        return result
+        return cast("GetBeef", result)
 
     def get_cli_results(self, spec):
         """

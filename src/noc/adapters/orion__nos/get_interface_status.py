@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -27,29 +27,35 @@ class Script(BaseGetInterfaceStatus[OrionNOSProfile]):
             c = self.cli(f"show interface port-list 1-{int(port_count)}", cached=True)
             for match in self.rx_port.finditer(c):
                 if (interface is not None) and (interface == match.group("port")):
-                    return [
-                        {
-                            "interface": match.group("port"),
-                            "status": "down" not in match.group("oper_status"),
-                        }
-                    ]
+                    return cast(
+                        "list[GetInterfaceStatusItem]",
+                        [
+                            {
+                                "interface": match.group("port"),
+                                "status": "down" not in match.group("oper_status"),
+                            }
+                        ],
+                    )
                 r.append(
                     {
                         "interface": match.group("port"),
                         "status": "down" not in match.group("oper_status"),
                     }
                 )
-            return r
+            return cast("list[GetInterfaceStatusItem]", r)
 
         for match in self.rx_port.finditer(self.cli("show interface port")):
             if (interface is not None) and (interface == match.group("port")):
-                return [
-                    {
-                        "interface": match.group("port"),
-                        "status": match.group("oper_status") != "down",
-                    }
-                ]
+                return cast(
+                    "list[GetInterfaceStatusItem]",
+                    [
+                        {
+                            "interface": match.group("port"),
+                            "status": match.group("oper_status") != "down",
+                        }
+                    ],
+                )
             r.append(
                 {"interface": match.group("port"), "status": match.group("oper_status") != "down"}
             )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

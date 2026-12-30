@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -20,4 +20,7 @@ class Script(BaseGetVlans[HPProCurveProfile]):
 
     def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         v = self.cli("show vlans")
-        return [{"vlan_id": int(row[0]), "name": row[1]} for row in parse_table(v)]
+        return cast(
+            "list[GetVlansItem]",
+            [{"vlan_id": int(row[0]), "name": row[1]} for row in parse_table(v)],
+        )

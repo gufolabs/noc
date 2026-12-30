@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_dot11_associations import (
@@ -40,4 +40,4 @@ class Script(BaseGetDot11Associations[ZTEZXDSL531Profile]):
             m = rx_mac.search(l)
             if m:
                 r.append({"mac": m.group("mac")})
-        return r
+        return cast("list[GetDot11AssociationsItem]", r)

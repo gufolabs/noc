@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -94,7 +94,7 @@ class Script(BaseGetMACAddressTable[EltexLTEProfile]):
                     }
                 )
             if r:
-                return r
+                return cast("list[GetMACAddressTableItem]", r)
             for match in self.rx_olt.finditer(c):
                 interface = match.group("interface")
                 mtype = {"dynamic": "D", "static": "S", "permanent": "S", "self": "S"}[
@@ -110,4 +110,4 @@ class Script(BaseGetMACAddressTable[EltexLTEProfile]):
                         "type": mtype,
                     }
                 )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

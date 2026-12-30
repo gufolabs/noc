@@ -8,7 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -156,4 +156,6 @@ class Script(BaseGetInterfaces[f5BIGIPProfile]):
             if i in aggregated:
                 iface["aggregated_interface"] = aggregated[i]
             ifaces.append(iface)
-        return [{"interfaces": sorted(ifaces, key=lambda x: x["name"])}]
+        return cast(
+            "list[GetInterfaces]", [{"interfaces": sorted(ifaces, key=lambda x: x["name"])}]
+        )

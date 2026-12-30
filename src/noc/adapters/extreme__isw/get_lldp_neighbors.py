@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
 from noc.core.lldp import (
@@ -56,4 +59,4 @@ class Script(BaseGetLLDPNeighbors[ExtremeISWProfile]):
             neighbors.append(n)
             if neighbors:
                 r.append({"local_interface": loca_iface, "neighbors": neighbors})
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -63,4 +63,4 @@ class Script(BaseGetVersion[HuaweiMA5600TProfile]):
             r["attributes"] = {
                 "Patch Version": self.ensure_search(self.rx_patch, v).group("patch").strip()
             }
-        return r
+        return cast("GetVersion", r)

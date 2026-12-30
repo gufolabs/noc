@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -53,4 +53,4 @@ class Script(BaseGetLACPNeighbors[EltexMA4000Profile]):
                     i["bundle"].append(bundle)
                 if i["bundle"]:
                     r.append(i)
-        return r
+        return cast("list[GetLACPNeighbors]", r)

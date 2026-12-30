@@ -107,7 +107,7 @@ class Endpoint(ModelIdMixin, Document):
         """Resource path."""
         return resource_path(self.resource)
 
-    def as_resource_path(self) -> list[str]:
+    def as_resource_path(self) -> list[str | None]:
         """Convert to resource path."""
         return [self.channel.as_resource(), self.resource]
 

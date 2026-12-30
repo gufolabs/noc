@@ -8,7 +8,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -30,4 +30,4 @@ class Script(BaseGetVlans[NSNhiX56xxProfile]):
                 r.append({"vlan_id": match.group("vlan_id")})
             else:
                 r.append(match.groupdict())
-        return r
+        return cast("list[GetVlansItem]", r)

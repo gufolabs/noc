@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -84,4 +85,4 @@ class Script(BaseGetMPLSVPN[JuniperJUNOSProfile]):
                     for rd in self.rx_vrf_target.finditer(c):
                         vpn["rt_export"].append(rd.group("rd"))
             vpns.append(vpn)
-        return vpns
+        return cast("list[GetMPLSVPNItem]", vpns)

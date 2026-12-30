@@ -22,4 +22,4 @@ class Script(BaseGetFQDN[CiscoSMBProfile]):
     def execute_cli(self, **kwargs: Any) -> str:
         v = self.cli("show system")
         match = self.ensure_search(self.rx_hostname, v)
-        return [match.group("hostname")]
+        return match.group("hostname")

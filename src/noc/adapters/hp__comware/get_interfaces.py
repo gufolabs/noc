@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -196,4 +196,4 @@ class Script(BaseGetInterfaces[HPComwareProfile]):
                     sub["tagged_vlans"] = self.expand_rangelist(r["vlan_permitted"])
             interfaces[ifname]["subinterfaces"].append(sub)
 
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])

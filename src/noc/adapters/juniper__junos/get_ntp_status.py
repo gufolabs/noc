@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_ntp_status import BaseGetNTPStatus, GetNTPStatus
@@ -49,4 +49,4 @@ class Script(BaseGetNTPStatus[JuniperJUNOSProfile]):
                 assoc["is_synchronized"] = True
 
             r.append(assoc)
-        return r
+        return cast("list[GetNTPStatus]", r)

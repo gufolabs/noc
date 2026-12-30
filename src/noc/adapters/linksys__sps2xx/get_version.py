@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -82,4 +83,4 @@ class Script(BaseGetVersion[LinksysSPS2xxProfile]):
         serial = self.rx_serial.search(plat)
         if serial:
             r["attributes"]["Serial Number"] = serial.group("serial")
-        return r
+        return cast("GetVersion", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import DES3200
@@ -157,4 +157,4 @@ class Script(BaseGetCopperTDRDiag[DLinkDxSProfile]):
                 i -= 1
 
             i += 1
-        return r
+        return cast("list[GetCopperTDRDiagItem]", r)

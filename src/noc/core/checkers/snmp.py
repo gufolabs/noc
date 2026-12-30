@@ -217,7 +217,7 @@ class SNMPProtocolChecker(BaseChecker):
         port: int | None = None,
         protocol: Protocol | None = None,
         timeout: int | None = None,  # noqa: ASYNC109  # SNMP request timeout, passed to SnmpSession
-    ) -> tuple[dict[str, str] | None, CheckError | None]:
+    ) -> tuple[dict[str, str | bytes | int | float | None] | None, CheckError | None]:
         cfg = self.get_session_config(address, cred, timeout=timeout)
         self.logger.debug(
             "Trying community '%s': %s, version: %s",

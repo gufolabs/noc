@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -27,4 +27,4 @@ class Script(BaseGetVlans[DLinkDxSCiscoCLIProfile]):
                 r.append({"vlan_id": 1})
             else:
                 r.append({"vlan_id": vlanid, "name": match.group("name")})
-        return r
+        return cast("list[GetVlansItem]", r)

@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -37,7 +37,7 @@ class Script(BaseGetInterfaceStatus[SupertelK2XProfile]):
                                 r.append({"interface": n, "status": int(s) == 1})
                         else:
                             r.append({"interface": n, "status": int(s) == 1})
-                return r
+                return cast("list[GetInterfaceStatusItem]", r)
 
         # Fallback to CLI
         if interface:
@@ -48,4 +48,4 @@ class Script(BaseGetInterfaceStatus[SupertelK2XProfile]):
             {"interface": match.group("interface"), "status": match.group("status") == "Up"}
             for match in self.rx_interface_status.finditer(self.cli(cmd))
         )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

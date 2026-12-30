@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.adapters.dlink__dgs3100.profile import DGS3100
@@ -43,19 +44,22 @@ class Script(BaseGetMACAddressTable[DLinkDGS3100Profile]):
                     if v["vlan_id"] == vlan:
                         cmd += f" vlan {v['name']}"
                         break
-        return [
-            {
-                "vlan_id": match.group("vlan_id"),
-                "mac": match.group("mac"),
-                "interfaces": [match.group("interfaces")],
-                "type": {
-                    "dynamic": "D",
-                    "static": "S",
-                    "deleteontimeout": "D",
-                    "deleteonreset": "D",
-                    "permanent": "S",
-                    "self": "S",
-                }[match.group("type").lower()],
-            }
-            for match in self.rx_line.finditer(self.cli(cmd))
-        ]
+        return cast(
+            "list[GetMACAddressTableItem]",
+            [
+                {
+                    "vlan_id": match.group("vlan_id"),
+                    "mac": match.group("mac"),
+                    "interfaces": [match.group("interfaces")],
+                    "type": {
+                        "dynamic": "D",
+                        "static": "S",
+                        "deleteontimeout": "D",
+                        "deleteonreset": "D",
+                        "permanent": "S",
+                        "self": "S",
+                    }[match.group("type").lower()],
+                }
+                for match in self.rx_line.finditer(self.cli(cmd))
+            ],
+        )

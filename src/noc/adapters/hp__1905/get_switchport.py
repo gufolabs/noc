@@ -8,7 +8,7 @@
 # Python modules
 import time
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -162,7 +162,7 @@ class Script(BaseGetSwitchport[HP1905Profile]):
                         swp["members"] = members
                         r.append(swp)
                         write = False
-                return r
+                return cast("list[GetSwitchportItem]", r)
 
         # Fallback to CLI
         msg = "Not implemented"

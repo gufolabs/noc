@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -45,4 +46,4 @@ class Script(BaseGetPortchannel[HPArubaProfile]):
             )
             prev = match
 
-        return r
+        return cast("list[GetPortchannelItem]", r)

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -67,7 +68,7 @@ class Script(BaseGetCDPNeighbors[CiscoIOSProfile]):
                         neighbors[-1]["remote_ip"] = (
                             f"{ord(msg[0])}.{ord(msg[1])}.{ord(msg[2])}.{ord(msg[3])}"
                         )
-        return {"device_id": device_id, "neighbors": neighbors}
+        return cast("GetCDPNeighbors", {"device_id": device_id, "neighbors": neighbors})
 
     def execute_cli(self, **kwargs) -> GetCDPNeighbors:
         device_id = self.scripts.get_fqdn()
@@ -81,4 +82,4 @@ class Script(BaseGetCDPNeighbors[CiscoIOSProfile]):
             }
             for match in self.rx_entry.finditer(self.cli("show cdp neighbors detail"))
         ]
-        return {"device_id": device_id, "neighbors": neighbors}
+        return cast("GetCDPNeighbors", {"device_id": device_id, "neighbors": neighbors})

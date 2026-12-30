@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -93,4 +93,4 @@ class Script(BaseGetSwitchport[AlcatelAOSProfile]):
                 if interface in iface_vlans and "untagged" in iface_vlans[interface]:
                     i["untagged"] = iface_vlans[interface]["untagged"]
                 r.append(i)
-        return r
+        return cast("list[GetSwitchportItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -40,4 +40,4 @@ class Script(BaseGetARP[DLinkDxSProfile]):
             if (interface is not None) and (interface != iface):
                 continue
             r.append({"interface": iface, "ip": match.group("ip"), "mac": mac})
-        return r
+        return cast("list[GetARPItem]", r)

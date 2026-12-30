@@ -23,7 +23,7 @@ class ModeItem(EmbeddedDocument):
     is_default = BooleanField(default=False)
 
     def __str__(self) -> str:
-        return self.name
+        return str(self.name)
 
     @property
     def json_data(self) -> dict[str, Any]:

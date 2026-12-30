@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -50,7 +50,7 @@ class Script(BaseGetInventory[CiscoASAProfile]):
                     "builtin": False,
                 }
             )
-        return objects
+        return cast("list[GetInventory]", objects)
 
     def get_type(self, name, pid, descr, lo) -> tuple[str | None, str | None, str | None]:
         """

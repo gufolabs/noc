@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -73,4 +74,4 @@ class Script(BaseGetVersion[H3CVRPProfile]):
             r["attributes"]["HW version"] = hw.group("hardware")
         if boot:
             r["attributes"]["Boot PROM"] = boot.group("bootprom")
-        return r
+        return cast("GetVersion", r)

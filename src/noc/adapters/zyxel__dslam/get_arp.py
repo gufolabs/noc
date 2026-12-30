@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -38,4 +38,4 @@ class Script(BaseGetARP[ZyxelDSLAMProfile]):
         r.extend(match.groupdict() for match in self.rx_arp1.finditer(v))
         if not r:
             r.extend(match.groupdict() for match in self.rx_arp2.finditer(v))
-        return r
+        return cast("list[GetARPItem]", r)

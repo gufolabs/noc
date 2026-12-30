@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -41,7 +41,7 @@ class Script(BaseGetLLDPNeighbors[QtechQSW2500Profile]):
         try:
             c = self.cli("show lldp remote detail")
         except self.CLISyntaxError:
-            return {}
+            return cast("list[GetLLDPNeighbors]", {})
         for match in self.rx_int.finditer(c):
             r = {
                 "local_interface": match.group("interface"),
@@ -73,4 +73,4 @@ class Script(BaseGetLLDPNeighbors[QtechQSW2500Profile]):
             # Dummy stub
             r["neighbors"][0]["remote_capabilities"] = cap
             result.append(r)
-        return result
+        return cast("list[GetLLDPNeighbors]", result)

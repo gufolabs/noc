@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -36,13 +36,15 @@ class Script(BaseGetMACAddressTable[IBMNOSProfile]):
             v = self.cli(cmd)
         except self.CLISyntaxError as e:
             raise self.NotSupportedError from e
-        return [
-            {
-                "vlan_id": match.group("vlan_id"),
-                "mac": match.group("mac"),
-                "interfaces": [match.group("port")],
-                "type": "D",
-            }
-            for match in self.rx_mac.finditer(v)
-            if match
-        ]
+        return cast(
+            "list[GetMACAddressTableItem]",
+            [
+                {
+                    "vlan_id": match.group("vlan_id"),
+                    "mac": match.group("mac"),
+                    "interfaces": [match.group("port")],
+                    "type": "D",
+                }
+                for match in self.rx_mac.finditer(v)
+            ],
+        )

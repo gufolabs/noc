@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any, TypedDict
+from typing import Any, TypedDict, cast
 
 
 class _HPPortVlans(TypedDict):
@@ -181,4 +181,4 @@ class Script(BaseGetInterfaces[HPProCurveProfile]):
                     }
                 ],
             }
-        return [{"interfaces": interfaces.values()}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces.values()}])

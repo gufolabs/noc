@@ -40,5 +40,5 @@ class Script(BaseGetIPv6Neighbor[SupertelK2XProfile]):
             r += self.cli(cmd, list_re=self.rx_line)
         # Remap states
         #        for n in r:
-        #            n["state"] = self.s_map[n["state"]]
+        #            n["state"] = NeighborState(self.s_map[n["state"]])
         return r

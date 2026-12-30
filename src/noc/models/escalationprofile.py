@@ -216,7 +216,7 @@ class EscalationProfile(ModelIdMixin, DocumentByIdMixin, Document):
         )
 
     def get_delay(self) -> int:
-        return self.escalations[0].delay
+        return self.escalations[0].delay or 0
 
     @classmethod
     def get_config(cls, profile: EscalationProfile) -> dict[str, Any]:
@@ -259,7 +259,7 @@ class EscalationProfile(ModelIdMixin, DocumentByIdMixin, Document):
             return
         # After
         delay = profile.get_delay()
-        if profile.alarm_consequence_policy == "a":
+        if profile.alarm_consequence_policy == "a" and delay is not None:
             after = alarm.timestamp + dt.timedelta(seconds=delay)
         else:
             after = dt.datetime.now().replace(microsecond=0)

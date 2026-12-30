@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -32,12 +32,17 @@ class Script(BaseGetMACAddressTable[RaisecomROSProfile]):
             v = self.cli("show mac-address-table l2-address")
         else:
             v = self.cli("show mac-address all")
-        return [
-            {
-                "vlan_id": match.group("vlan_id"),
-                "mac": match.group("mac"),
-                "interfaces": [match.group("interface")],
-                "type": {"hit": "D", "dynamic": "D", "static": "S"}[match.group("type").lower()],
-            }
-            for match in self.rx_line.finditer(v)
-        ]
+        return cast(
+            "list[GetMACAddressTableItem]",
+            [
+                {
+                    "vlan_id": match.group("vlan_id"),
+                    "mac": match.group("mac"),
+                    "interfaces": [match.group("interface")],
+                    "type": {"hit": "D", "dynamic": "D", "static": "S"}[
+                        match.group("type").lower()
+                    ],
+                }
+                for match in self.rx_line.finditer(v)
+            ],
+        )

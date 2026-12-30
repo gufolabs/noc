@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -82,4 +82,4 @@ class Script(BaseGetLLDPNeighbors[ZTEZXR10Profile]):
             if "sysname" in r:
                 neighbor["remote_system_name"] = r["sysname"]
             result.append({"local_interface": r["port"], "neighbors": [neighbor]})
-        return result
+        return cast("list[GetLLDPNeighbors]", result)

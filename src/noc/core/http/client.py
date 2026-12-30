@@ -120,7 +120,7 @@ async def fetch(
     else:
         addr = await resolver(host)
     if not addr:
-        return ERR_TIMEOUT, {}, f"Cannot resolve host: {host}"
+        return ERR_TIMEOUT, {}, f"Cannot resolve host: {host}".encode()
     # Detect proxy server
     if allow_proxy:
         proxy = (proxies or SYSTEM_PROXIES).get(u.scheme)
@@ -183,7 +183,7 @@ async def fetch(
             code = parser.get_status_code()
             logger.debug("Proxy response: %s", code)
             if not 200 <= code <= 299:
-                return code, parser.get_headers(), f"Proxy error: {code}"
+                return code, parser.get_headers(), f"Proxy error: {code}".encode()
         # Process request
         body = body or ""
         content_type = "application/binary"

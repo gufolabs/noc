@@ -5,7 +5,8 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC modules
+# Python modules
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -73,4 +74,4 @@ class Script(BaseGetInventory[BewardDoorphoneProfile]):
         sensors = self.get_sensors()
         if sensors:
             result["sensors"] = sensors
-        return [result]
+        return cast("list[GetInventory]", [result])

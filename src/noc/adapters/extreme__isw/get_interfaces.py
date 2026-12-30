@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.text import parse_kv, parse_table, ranges_to_list
@@ -107,4 +110,4 @@ class Script(BaseGetInterfaces[ExtremeISWProfile]):
             }
         interfaces.update(self.get_ip_interfaces())
 
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])

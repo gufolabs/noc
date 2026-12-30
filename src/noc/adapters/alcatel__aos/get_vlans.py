@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -34,4 +34,4 @@ class Script(BaseGetVlans[AlcatelAOSProfile]):
                 match = rx_vlan1_line.match(l.strip())
                 if match:
                     r.append({"vlan_id": int(match.group("vlan_id")), "name": match.group("name")})
-        return r
+        return cast("list[GetVlansItem]", r)

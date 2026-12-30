@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
 
@@ -20,4 +23,4 @@ class Script(BaseGetInterfaceStatus[DLinkDVGProfile]):
         for i, n, s in self.snmp.join(["1.3.6.1.2.1.2.2.1.2", "1.3.6.1.2.1.2.2.1.8"]):
             if n[:3] == "eth" or n[:3] == "gre":
                 r.append({"interface": n, "status": int(s) == 1})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

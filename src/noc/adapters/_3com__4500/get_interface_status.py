@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -65,4 +65,4 @@ class Script(BaseGetInterfaceStatus[_3Com4500Profile]):
                 {"interface": match.group("interface"), "status": match.group("status") == "UP"}
                 for match in self.rx_interface_status.finditer(self.cli(cmd))
             )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

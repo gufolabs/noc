@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -43,4 +43,4 @@ class Script(BaseGetCDPNeighbors[MikroTikRouterOSProfile]):
                     "platform": platform,
                 }
             )
-        return {"device_id": device_id, "neighbors": neighbors}
+        return cast("GetCDPNeighbors", {"device_id": device_id, "neighbors": neighbors})

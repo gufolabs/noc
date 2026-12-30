@@ -8,7 +8,7 @@
 # Python modules
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
-from typing import Self
+from typing import Self, cast
 
 from .base import BaseConstraint
 
@@ -32,7 +32,7 @@ class ConstraintSet:
             List of constraints: If found.
             None: otherwise.
         """
-        return self._data.get(item)
+        return cast("list[BC] | None", self._data.get(item))
 
     @classmethod
     def from_iter(cls, iter: Iterable[BaseConstraint]) -> Self:

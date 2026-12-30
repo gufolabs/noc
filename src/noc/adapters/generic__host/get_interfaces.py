@@ -14,6 +14,7 @@ from itertools import chain
 from typing import (
     Any,
     TypedDict,
+    cast,
 )
 
 
@@ -85,7 +86,7 @@ class Script(BaseGetInterfaces[GenericHostProfile]):
 
     def get_switchport(self) -> defaultdict[int, _GenericPortVlans]:
         # noc::interface::bridge_mode:: access/trunk/hybrid
-        result: defaultdict[int, dict[str, Any]] = defaultdict(
+        result: defaultdict[int, _GenericPortVlans] = defaultdict(
             lambda: {"tagged_vlans": [], "untagged_vlan": None}
         )
         pid_ifindex_mappings = self.get_bridge_ifindex_mappings()
@@ -386,7 +387,7 @@ class Script(BaseGetInterfaces[GenericHostProfile]):
                     )
                 else:
                     interfaces[i]["subinterfaces"].append(s)
-        return list(vrfs.values())
+        return cast("list[GetInterfaces]", list(vrfs.values()))
 
     def merge_tables(self, *args: Iterable | None) -> dict[int, dict[str, int | bool | str]]:
         """

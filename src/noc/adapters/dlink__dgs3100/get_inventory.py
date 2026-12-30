@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -37,14 +37,17 @@ class Script(BaseGetInventory[DLinkDGS3100Profile]):
         serial = self.ensure_search(self.rx_ser, s).group("serial")
         description = self.ensure_search(self.rx_des, s).group("descr")
 
-        return [
-            {
-                "type": "CHASSIS",
-                "number": "1",
-                "vendor": "DLINK",
-                "part_no": [part_no],
-                "revision": revision,
-                "serial": serial,
-                "description": description,
-            }
-        ]
+        return cast(
+            "list[GetInventory]",
+            [
+                {
+                    "type": "CHASSIS",
+                    "number": "1",
+                    "vendor": "DLINK",
+                    "part_no": [part_no],
+                    "revision": revision,
+                    "serial": serial,
+                    "description": description,
+                }
+            ],
+        )

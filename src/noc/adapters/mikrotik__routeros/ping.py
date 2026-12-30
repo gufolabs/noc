@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -45,12 +45,15 @@ class Script(BasePing[MikroTikRouterOSProfile]):
         c = self.cli(cmd)
         match = self.rx_result.search(c)
         if match:
-            return {
-                "success": match.group("received"),
-                "count": match.group("sent"),
-                "min": float(match.group("min")),
-                "avg": float(match.group("avg")),
-                "max": float(match.group("max")),
-            }
+            return cast(
+                "Ping",
+                {
+                    "success": match.group("received"),
+                    "count": match.group("sent"),
+                    "min": float(match.group("min")),
+                    "avg": float(match.group("avg")),
+                    "max": float(match.group("max")),
+                },
+            )
         match = self.ensure_search(self.rx_result1, c)
         return {"success": int(match.group("received")), "count": int(match.group("sent"))}

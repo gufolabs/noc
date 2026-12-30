@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -33,7 +33,7 @@ class Script(BaseGetVlans[ZyxelZyNOSProfile]):
                         r.append({"vlan_id": vid, "name": name})
                     else:
                         r.append({"vlan_id": vid})
-                return r
+                return cast("list[GetVlansItem]", r)
 
         vlans = self.cli("show vlan")
         r = []
@@ -46,4 +46,4 @@ class Script(BaseGetVlans[ZyxelZyNOSProfile]):
                 r.append({"vlan_id": vid, "name": name})
             else:
                 r.append({"vlan_id": vid})
-        return r
+        return cast("list[GetVlansItem]", r)

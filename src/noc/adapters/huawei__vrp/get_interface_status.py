@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -39,7 +39,7 @@ class Script(BaseGetInterfaceStatus[HuaweiVRPProfile]):
             if interface and interface == iface:
                 return [{"interface": iface, "status": int(s) == 1}]
             r.append({"interface": iface, "status": int(s) == 1})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)
 
     def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Fallback to CLI
@@ -92,4 +92,4 @@ class Script(BaseGetInterfaceStatus[HuaweiVRPProfile]):
                                 "status": match_int.group("status").lower() == "up",
                             }
                         )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

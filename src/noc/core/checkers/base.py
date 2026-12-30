@@ -213,7 +213,7 @@ class CheckResult:
         return "&".join(r)
 
     @property
-    def arg0(self) -> str:
+    def arg0(self) -> str | None:
         if self.args:
             return self.args.get("arg0")
         return None

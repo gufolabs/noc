@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -23,19 +23,22 @@ class Script(BaseGetInterfaces[QtechQFCProfile]):
         else:
             mac = self.snmp.get("1.3.6.1.4.1.27514.102.0.4.0")
 
-        return [
-            {
-                "interfaces": [
-                    {
-                        "type": "physical",
-                        "name": "eth0",
-                        "admin_status": True,
-                        "oper_status": True,
-                        "mac": mac,
-                        "hints": ["noc::interface::role::uplink"],
-                        "snmp_ifindex": 100,
-                        "subinterfaces": [],
-                    }
-                ]
-            }
-        ]
+        return cast(
+            "list[GetInterfaces]",
+            [
+                {
+                    "interfaces": [
+                        {
+                            "type": "physical",
+                            "name": "eth0",
+                            "admin_status": True,
+                            "oper_status": True,
+                            "mac": mac,
+                            "hints": ["noc::interface::role::uplink"],
+                            "snmp_ifindex": 100,
+                            "subinterfaces": [],
+                        }
+                    ]
+                }
+            ],
+        )

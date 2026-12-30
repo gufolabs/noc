@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_resolver_config import BaseGetResolverConfig, GetResolverConfig
@@ -34,4 +34,4 @@ class Script(BaseGetResolverConfig[SupertelK2XProfile]):
         match = self.rx_nameserver.search(s)
         if match:
             r["nameservers"] += match.group("server").strip().split(" ")
-        return r
+        return cast("GetResolverConfig", r)

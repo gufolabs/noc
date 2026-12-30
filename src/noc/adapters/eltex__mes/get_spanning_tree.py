@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -278,4 +279,4 @@ class Script(BaseGetSpanningTree[EltexMESProfile]):
             return self.process_pvst(v, proto="RSTP", sep="###### RST ")
         if "Spanning tree enabled mode MSTP" in v:
             return self.process_mstp(v, sep="###### MST ")
-        return {"mode": "None", "instances": []}
+        return cast("GetSpanningTree", {"mode": "None", "instances": []})

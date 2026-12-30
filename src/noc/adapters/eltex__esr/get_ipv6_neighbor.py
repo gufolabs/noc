@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_ipv6_neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
@@ -44,4 +44,4 @@ class Script(BaseGetIPv6Neighbor[EltexESRProfile]):
                 r.append({"ip": ip, "interface": ifname, "state": self.s_map[state]})
             else:
                 r.append({"ip": ip, "mac": mac, "interface": ifname, "state": self.s_map[state]})
-        return r
+        return cast("list[GetIPv6NeighborItem]", r)

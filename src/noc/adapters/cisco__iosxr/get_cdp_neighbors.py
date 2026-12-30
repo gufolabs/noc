@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -34,4 +34,4 @@ class Script(BaseGetCDPNeighbors[CiscoIOSXRProfile]):
                 elif sl.startswith("port id"):
                     neighbor["remote_interface"] = l.split(":", 1)[-1].strip()
             r.append(neighbor)
-        return {"device_id": device_id, "neighbors": r}
+        return cast("GetCDPNeighbors", {"device_id": device_id, "neighbors": r})

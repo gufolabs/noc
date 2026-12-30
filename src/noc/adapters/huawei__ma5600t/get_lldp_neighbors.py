@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import (
@@ -80,7 +81,7 @@ class Script(BaseGetLLDPNeighbors[HuaweiMA5600TProfile]):
             raise NotImplementedError from e
         il = self.rx_iface_sep.findall(v)
         if not il:
-            return r
+            return cast("list[GetLLDPNeighbors]", r)
         for local_iface in il:
             neighbors = []
             ne = self.cli(f"display lldp neighbor port {local_iface}")
@@ -123,4 +124,4 @@ class Script(BaseGetLLDPNeighbors[HuaweiMA5600TProfile]):
             neighbors.append(n)
             if neighbors:
                 r.append({"local_interface": local_iface, "neighbors": neighbors})
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

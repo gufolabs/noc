@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -30,4 +30,4 @@ class Script(BaseGetInterfaceStatus[NAGSNReNOSProfile]):
                     r.append({"interface": n, "status": int(s) == 1})
             else:
                 r.append({"interface": n, "status": int(s) == 1})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -98,4 +98,4 @@ class Script(BaseGetInterfaces[AristaEOSProfile]):
                     si["tagged_vlans"] = tagged
                 iface["subinterfaces"].append(si)
             interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

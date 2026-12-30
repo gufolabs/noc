@@ -7,6 +7,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -145,4 +146,4 @@ class Script(BaseGetInventory[Alstec24xxProfile]):
             sensors = self.get_sensors()
             if sensors:
                 r["sensors"] = sensors
-        return [r]
+        return cast("list[GetInventory]", [r])

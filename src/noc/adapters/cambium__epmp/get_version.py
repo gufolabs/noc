@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -50,12 +50,15 @@ class Script(BaseGetVersion[CambiumePMPProfile]):
             else:
                 r[e[0]] = None
 
-        return {
-            "vendor": "Cambium",
-            "platform": "ePMP1000",
-            "version": r["cambiumCurrentuImageVersion"],
-            "attributes": {
-                "Boot PROM": r["cambiumUbootVersion"],
-                "Serial Number": r["cambiumEPMPMSN"],
+        return cast(
+            "GetVersion",
+            {
+                "vendor": "Cambium",
+                "platform": "ePMP1000",
+                "version": r["cambiumCurrentuImageVersion"],
+                "attributes": {
+                    "Boot PROM": r["cambiumUbootVersion"],
+                    "Serial Number": r["cambiumEPMPMSN"],
+                },
             },
-        }
+        )

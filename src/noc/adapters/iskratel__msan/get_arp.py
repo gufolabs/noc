@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -35,4 +35,4 @@ class Script(BaseGetARP[IskratelMSANProfile]):
         except self.CLISyntaxError:
             c = self.cli("show arp switch")
             r.extend(match.groupdict() for match in self.rx_line2.finditer(c))
-        return r
+        return cast("list[GetARPItem]", r)

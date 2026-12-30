@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -100,7 +100,7 @@ class Script(BaseGetInterfaces[EltexMES24xxProfile]):
                     i["subinterfaces"][0]["enabled_afi"] = ["IPv4"]
                     i["subinterfaces"][0]["ipv4_addresses"] = [match.group("ip")]
                     break
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])
 
     def execute(self, **kwargs) -> list[GetInterfaces] | None:
         if self.is_mes14_24:

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -209,4 +209,4 @@ class Script(BaseGetSpanningTree[ZyxelZyNOSProfile]):
                 r = self.process_rstp()
             else:
                 r = {"mode": "None", "instances": []}
-        return r
+        return cast("GetSpanningTree", r)

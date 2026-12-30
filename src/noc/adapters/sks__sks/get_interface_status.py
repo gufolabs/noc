@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -37,16 +37,19 @@ class Script(BaseGetInterfaceStatus[SKSSKSProfile]):
             rx_port = self.rx_port2
         for match in rx_port.finditer(c):
             if (interface is not None) and (interface == match.group("port")):
-                return [
-                    {
-                        "interface": match.group("port"),
-                        "status": match.group("oper_status").lower() == "up",
-                    }
-                ]
+                return cast(
+                    "list[GetInterfaceStatusItem]",
+                    [
+                        {
+                            "interface": match.group("port"),
+                            "status": match.group("oper_status").lower() == "up",
+                        }
+                    ],
+                )
             r.append(
                 {
                     "interface": match.group("port"),
                     "status": match.group("oper_status").lower() == "up",
                 }
             )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

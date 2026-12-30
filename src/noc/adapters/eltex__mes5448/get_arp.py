@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -24,4 +24,4 @@ class Script(BaseGetARP[EltexMES5448Profile]):
             if interface is not None and interface != i[2]:
                 continue
             r.append({"ip": i[0], "mac": i[1], "interface": i[2]})
-        return r
+        return cast("list[GetARPItem]", r)

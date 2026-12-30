@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 import orjson
@@ -87,4 +87,4 @@ class Script(BaseGetSLAProbes[JuniperJUNOSProfile]):
                     r[-1]["hw_timestamp"] = (
                         match.group("hw_timestamp").strip() != "No hardware timestamps"
                     )
-        return r
+        return cast("list[GetSLAProbes]", r)

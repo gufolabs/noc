@@ -5,7 +5,8 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC modules
+# Python modules
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -28,4 +29,4 @@ class Script(BaseGetVlans[HPComwareProfile]):
             if int(v) == 1:
                 continue
             r.append({"vlan_id": int(v)})
-        return r
+        return cast("list[GetVlansItem]", r)

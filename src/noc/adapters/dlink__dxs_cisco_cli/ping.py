@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -49,10 +49,13 @@ class Script(BasePing[DLinkDxSCiscoCLIProfile]):
         match = self.rx_result.search(self.cli(cmd))
         if not match:
             raise self.NotSupportedError
-        return {
-            "success": int(match.group("success")),
-            "count": int(match.group("count")),
-            "min": match.group("min"),
-            "avg": match.group("avg"),
-            "max": match.group("max"),
-        }
+        return cast(
+            "Ping",
+            {
+                "success": int(match.group("success")),
+                "count": int(match.group("count")),
+                "min": match.group("min"),
+                "avg": match.group("avg"),
+                "max": match.group("max"),
+            },
+        )

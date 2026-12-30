@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import get_platform
@@ -118,7 +118,7 @@ class Script(BaseGetVersion[DLinkDxSProfile]):
             r["attributes"]["Serial Number"] = serial
         if fwt and fwt != version:
             r["attributes"]["Firmware Type"] = fwt
-        return r
+        return cast("GetVersion", r)
 
     def execute_cli(self, **kwargs: Any) -> GetVersion:
         s = self.scripts.get_switch()
@@ -144,4 +144,4 @@ class Script(BaseGetVersion[DLinkDxSProfile]):
         fwt = self.rx_fwt.search(s)
         if fwt and fwt.group("fwt") != match.group("version"):
             r["attributes"]["Firmware Type"] = fwt.group("fwt")
-        return r
+        return cast("GetVersion", r)

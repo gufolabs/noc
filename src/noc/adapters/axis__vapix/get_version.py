@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -36,4 +36,4 @@ class Script(BaseGetVersion[AxisVAPIXProfile]):
             r["attributes"]["Serial Number"] = c["root.Properties.System.SerialNumber"]
         if "root.Properties.Firmware.BuildDate" in c:
             r["attributes"]["Build Date"] = c["root.Properties.Firmware.BuildDate"]
-        return r
+        return cast("GetVersion", r)

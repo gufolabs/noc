@@ -9,7 +9,7 @@
 import re
 import time
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -512,7 +512,7 @@ class Script(BaseGetInterfaces[MikroTikRouterOSProfile]):
                     if has_cdp:
                         ifaces[i]["enabled_protocols"].append("CDP")
 
-        return [{"interfaces": list(ifaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(ifaces.values())}])
 
     INTERFACE_TYPES = {
         1: "physical",

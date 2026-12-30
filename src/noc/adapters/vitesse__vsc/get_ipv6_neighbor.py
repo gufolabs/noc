@@ -7,10 +7,14 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
-from noc.core.adapters.get_ipv6_neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
+from noc.core.adapters.get_ipv6_neighbor import (
+    BaseGetIPv6Neighbor,
+    GetIPv6NeighborItem,
+    NeighborState,
+)
 
 from .profile import VitesseVSCProfile
 
@@ -33,8 +37,8 @@ class Script(BaseGetIPv6Neighbor[VitesseVSCProfile]):
     def execute(self, vrf=None, **kwargs: Any) -> list[GetIPv6NeighborItem]:
         # Get states
         cmd = "show ipv6 neighbor"
-        r = self.cli(cmd, list_re=self.rx_line)
+        r = cast("list[GetIPv6NeighborItem]", self.cli(cmd, list_re=self.rx_line))
         # Remap states
         for n in r:
-            n["state"] = self.s_map[n["state"]]
+            n["state"] = NeighborState(self.s_map[n["state"]])
         return r

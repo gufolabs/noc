@@ -9,7 +9,7 @@
 import re
 from collections import defaultdict
 from contextlib import suppress
-from typing import NamedTuple
+from typing import NamedTuple, cast
 
 # Third-party modules
 # Third party modules
@@ -394,7 +394,7 @@ class Script(BaseGetInventory[HuaweiMA5600TProfile]):
         sensors = self.get_chassis_sensors()
         if r and sensors:
             r[0]["sensors"] = sensors
-        return r
+        return cast("list[GetInventory]", r)
 
     def execute_inventory_board(self, **kwargs):
         """
@@ -506,4 +506,4 @@ class Script(BaseGetInventory[HuaweiMA5600TProfile]):
         sensors = self.get_chassis_sensors()
         if r and sensors:
             r[0]["sensors"] = sensors
-        return r
+        return cast("list[GetInventory]", r)

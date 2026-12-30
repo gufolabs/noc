@@ -8,7 +8,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -45,4 +45,4 @@ class Script(BasePing[AlcatelOS62xxProfile]):
             r.update(
                 {"min": match.group("min"), "avg": match.group("avg"), "max": match.group("max")}
             )
-        return r
+        return cast("Ping", r)

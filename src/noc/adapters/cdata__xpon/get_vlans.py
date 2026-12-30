@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -27,4 +27,4 @@ class Script(BaseGetVlans[CDataxPONProfile]):
         with self.configure():
             v = self.cli("show vlan all")
             r.extend(match.groupdict() for match in self.rx_vlan.finditer(v))
-        return r
+        return cast("list[GetVlansItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -25,7 +25,7 @@ class Script(BaseGetInterfaceStatus[BrocadeIronWareProfile]):
         for i, n, s in self.snmp.join(["1.3.6.1.2.1.31.1.1.1.1", "1.3.6.1.2.1.2.2.1.8"]):
             # ifOperStatus up(1)
             r.append({"interface": n, "status": int(s) == 1})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)
 
     def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
@@ -46,4 +46,4 @@ class Script(BaseGetInterfaceStatus[BrocadeIronWareProfile]):
                         "status": match.group("status").lower() == "up",
                     }
                 )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

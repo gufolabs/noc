@@ -31,6 +31,8 @@ class LinkedPoP:
         Yield remote pop, layer
         """
         for c, remote, _ in self.pop.get_genderless_connections("links"):
+            if remote is None:
+                continue
             remote_level = remote.get_data("pop", "level")
             if not remote_level:
                 logger.error("[%s|%s] Object has not PoP level. Skipping", remote.id, remote)

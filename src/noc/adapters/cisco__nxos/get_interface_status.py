@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -33,7 +33,7 @@ class Script(BaseGetInterfaceStatus[CiscoNXOSProfile]):
                     if n.startswith("Stack") or n.startswith("Voice"):
                         continue
                     r.append({"interface": n, "status": int(s) == 1})
-                return r
+                return cast("list[GetInterfaceStatusItem]", r)
         # Fallback to CLI
         r = []
         if interface:
@@ -47,4 +47,4 @@ class Script(BaseGetInterfaceStatus[CiscoNXOSProfile]):
                 r.append(
                     {"interface": match.group("interface"), "status": match.group("status") == "up"}
                 )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

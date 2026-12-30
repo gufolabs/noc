@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -33,4 +33,4 @@ class Script(BaseGetPortchannel[DLinkDxSCiscoCLIProfile]):
             data1 = self.cli(f"show interfaces AggregatePort {int(port)} | i Link Status:")
             members.extend(match1.group("interface") for match1 in self.rx_line1.finditer(data1))
             r.append({"interface": f"Ag {int(port)}", "members": members, "type": "L"})
-        return r
+        return cast("list[GetPortchannelItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -206,7 +206,7 @@ class Script(BaseGetInterfaces[OrionNOSProfile]):
                         else:
                             raise self.NotSupportedError
                         break
-            return [{"interfaces": interfaces}]
+            return cast("list[GetInterfaces]", [{"interfaces": interfaces}])
 
         if self.is_beta:
             self.port_count = self.profile.get_port_count(self)
@@ -298,7 +298,7 @@ class Script(BaseGetInterfaces[OrionNOSProfile]):
                         break
             # Not implemented
             # c = self.cli("show interface ipv6")
-            return [{"interfaces": interfaces}]
+            return cast("list[GetInterfaces]", [{"interfaces": interfaces}])
 
         for line in self.cli("show interface port description").split("\n"):
             match = self.rx_descr.match(line.strip())
@@ -391,4 +391,4 @@ class Script(BaseGetInterfaces[OrionNOSProfile]):
             interfaces.append(iface)
             # Not implemented
             # v = self.cli("show interface ipv6")
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

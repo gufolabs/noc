@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -103,4 +103,4 @@ class Script(BaseGetSwitchport[HPProCurveProfile]):
 
             i = i + step
 
-        return sports
+        return cast("list[GetSwitchportItem]", sports)

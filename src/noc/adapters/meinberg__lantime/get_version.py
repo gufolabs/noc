@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -42,13 +42,16 @@ class Script(BaseGetVersion[MeinbergLANTIMEProfile]):
         plat = self.cli("uname -p", cached=True)
         kernel = self.cli("uname -r")
 
-        return {
-            "vendor": "MEINBERG",
-            "platform": "".join(plat.strip()),
-            "version": version,
-            "attributes": {
-                "codename": codename,
-                "distro": distr,
-                "kernel": kernel.strip(),
+        return cast(
+            "GetVersion",
+            {
+                "vendor": "MEINBERG",
+                "platform": "".join(plat.strip()),
+                "version": version,
+                "attributes": {
+                    "codename": codename,
+                    "distro": distr,
+                    "kernel": kernel.strip(),
+                },
             },
-        }
+        )

@@ -173,7 +173,7 @@ class EscalationItem(BaseModel):
         self._status = EscalationStatus.FAIL
         self._message = msg
 
-    def get_status(self) -> EscalationStatus:
+    def get_status(self) -> EscalationStatus | None:
         """
         Get escalation status.
 

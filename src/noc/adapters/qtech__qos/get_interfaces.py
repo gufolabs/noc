@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -85,4 +85,4 @@ class Script(BaseGetInterfaces[QtechQOSProfile]):
                 if i["name"] == ifname:
                     i["subinterfaces"][0]["vlan_ids"] = vlan_id
                     break
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

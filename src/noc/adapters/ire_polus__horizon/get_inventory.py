@@ -8,7 +8,7 @@
 # Python modules
 import re
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 import orjson
@@ -222,7 +222,7 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
             r[match.group("pname")] = match.group("pvalue").strip()
         return r
 
-    def parse_cross_roadm2x9(self, config) -> list[dict[str, str]]:
+    def parse_cross_roadm2x9(self, config) -> tuple[list[dict[str, Any]], str | None]:
         src: dict[str, str] = {}
         dst: dict[str, str] = {}
         gain: dict[str, str] = {}
@@ -272,7 +272,7 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
 
         return crossings, None
 
-    def parse_cross_roadm2(self, config) -> list[dict[str, str]]:
+    def parse_cross_roadm2(self, config) -> tuple[list[dict[str, Any]], str | None]:
         client_src: list[str] = []
         dir_src: list[str] = []
 
@@ -350,7 +350,7 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
 
         return crossings, None
 
-    def parse_cross_atp(self, config) -> list[dict[str, str]]:
+    def parse_cross_atp(self, config) -> tuple[list[dict[str, Any]], str | None]:
         src: dict[str, str] = {}
         dst: dict[str, str] = {}
         datatypes: dict[str, str] = {}
@@ -416,7 +416,7 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
 
         return crossings, None
 
-    def parse_cross_adm200(self, config) -> list[dict[str, str]]:
+    def parse_cross_adm200(self, config) -> tuple[list[dict[str, Any]], str | None]:
         src: dict[str, str] = {}
         dst: dict[str, str] = {}
         datatypes: dict[str, str] = {}
@@ -489,7 +489,7 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
 
         return crossings, card_mode
 
-    def parse_cross_default(self, config) -> list[dict[str, str]]:
+    def parse_cross_default(self, config) -> tuple[list[dict[str, Any]], str | None]:
         src: dict[str, str] = {}
         dst: dict[str, str] = {}
         datatypes: dict[str, str] = {}
@@ -548,7 +548,7 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
 
     def get_crossings(
         self, config: dict[str, Any], crate_num: int, slot: int
-    ) -> list[dict[str, str]]:
+    ) -> tuple[list[dict[str, Any]], str | None]:
         card_mode = None
         crossings = []
 
@@ -572,7 +572,7 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
 
         return crossings, card_mode
 
-    def execute_http(self, **kwargs) -> list[GetInventory]:
+    def execute_http(self, **kwargs) -> list[GetInventory] | None:
         r = []
         c = self.http.get("/api/crates", json=True)
         if not c:
@@ -723,10 +723,11 @@ class Script(BaseGetInventory[IREPolusHorizonProfile]):
                         "revision": fru.revision,
                     }
                 )
-        return r
+        return cast("list[GetInventory]", r)
 
     def execute_cli(self, **kwargs) -> list[GetInventory]:
-        return self.execute_http(**kwargs)
+        r = self.execute_http(**kwargs)
+        return r if r is not None else []
 
     # def execute_cli(self):
     #     r = [{"type": "CHASSIS", "number": "1", "vendor": "Polus", "part_no": "K8"}]

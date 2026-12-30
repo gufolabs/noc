@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -45,7 +45,7 @@ class Script(BaseGetARP[ZyxelZyNOSEEProfile]):
                     )  # IF-MIB
                     with suppress(KeyError):
                         r.append({"ip": mac_ip[mac], "mac": mac, "interface": interface})
-                return r
+                return cast("list[GetARPItem]", r)
 
         # Fallback to CLI
         arp = self.cli("ip arp status")
@@ -57,4 +57,4 @@ class Script(BaseGetARP[ZyxelZyNOSEEProfile]):
             }
             for match in self.rx_arp.finditer(arp)
         )
-        return r
+        return cast("list[GetARPItem]", r)

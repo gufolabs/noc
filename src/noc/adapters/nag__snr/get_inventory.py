@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -69,7 +70,7 @@ class Script(BaseGetInventory[NAGSNRProfile]):
                 }
             ]
             r += self.get_transceivers(1)
-            return r
+            return cast("list[GetInventory]", r)
         try:
             slot = self.cli("show slot")
         except self.CLISyntaxError:
@@ -103,7 +104,7 @@ class Script(BaseGetInventory[NAGSNRProfile]):
                 }
             ]
             r += self.get_transceivers(1)
-        return r
+        return cast("list[GetInventory]", r)
 
     def convert_t_data_to_speed(self, mbd: int, description: str = "") -> str:
         speed = "0"

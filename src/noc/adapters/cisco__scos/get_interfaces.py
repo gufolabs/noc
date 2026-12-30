@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces, MACAddressParameter
@@ -43,7 +43,7 @@ class Script(BaseGetInterfaces[CiscoSCOSProfile]):
         try:
             c = self.cli("sh snmp MIB MIB-II interfaces")
         except self.CLISyntaxError:
-            return {}
+            return cast("list[GetInterfaces]", {})
         for l in c.split("\n\n"):
             ip_addr = []
             if l.startswith("ifName"):
@@ -100,7 +100,7 @@ class Script(BaseGetInterfaces[CiscoSCOSProfile]):
             else:
                 afi_b["interfaces"].append(ifaces[i])
 
-        return [afi_m, afi_b]
+        return cast("list[GetInterfaces]", [afi_m, afi_b])
 
     def get_ipaddr(self, name):
         try:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_bfd_sessions import BaseGetBFDSessions, GetBFDSessions
@@ -81,4 +82,4 @@ class Script(BaseGetBFDSessions[HuaweiVRPProfile]):
             }
             for match in self.rx_neigh.finditer(s)
         )
-        return r
+        return cast("list[GetBFDSessions]", r)

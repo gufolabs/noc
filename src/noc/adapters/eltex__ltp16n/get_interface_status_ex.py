@@ -5,7 +5,8 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC modules
+# Python modules
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
@@ -52,4 +53,4 @@ class Script(BaseGetInterfaceStatusEx[EltexLTP16NProfile]):
                     "full_duplex": True,
                 }
             interfaces_ex.append(iface)
-        return interfaces_ex
+        return cast("list[GetInterfaceStatusEx]", interfaces_ex)

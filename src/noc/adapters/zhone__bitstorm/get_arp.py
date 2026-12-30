@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -33,4 +33,4 @@ class Script(BaseGetARP[ZhoneBitstormProfile]):
                 if interface and interface != iface:
                     continue
                 r.append({"interface": iface, "ip": match.group("ip"), "mac": match.group("mac")})
-        return r
+        return cast("list[GetARPItem]", r)

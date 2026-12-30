@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -23,7 +23,10 @@ class Script(BaseGetVlans[_3ComSuperStackProfile]):
 
     def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("bridge vlan summary all")
-        return [
-            {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
-            for match in self.rx_vlan.finditer(vlans)
-        ]
+        return cast(
+            "list[GetVlansItem]",
+            [
+                {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
+                for match in self.rx_vlan.finditer(vlans)
+            ],
+        )

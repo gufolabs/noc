@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_cdp_neighbors import BaseGetCDPNeighbors, GetCDPNeighbors
@@ -52,7 +52,7 @@ class Script(BaseGetCDPNeighbors[CiscoSANOSProfile]):
                                 "platform": res[ii]["8"],
                             }
                         )
-                return {"device_id": device_id, "neighbors": neighbors}
+                return cast("GetCDPNeighbors", {"device_id": device_id, "neighbors": neighbors})
         neighbors.extend(
             {
                 "device_id": match.group("device_id"),
@@ -62,4 +62,4 @@ class Script(BaseGetCDPNeighbors[CiscoSANOSProfile]):
             }
             for match in self.rx_entry.finditer(self.cli("show cdp neighbors detail"))
         )
-        return {"device_id": device_id, "neighbors": neighbors}
+        return cast("GetCDPNeighbors", {"device_id": device_id, "neighbors": neighbors})

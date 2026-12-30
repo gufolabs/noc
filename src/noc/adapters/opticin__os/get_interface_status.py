@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -54,7 +54,7 @@ class Script(BaseGetInterfaceStatus[OpticinOSProfile]):
                     "mac": MACAddressParameter().clean(m),
                 }
             )  # ifOperStatus up(1)
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)
 
     def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
@@ -66,7 +66,7 @@ class Script(BaseGetInterfaceStatus[OpticinOSProfile]):
                 interface = match.group("interface")
                 linestatus = match.group("status")
                 r.append({"interface": interface, "status": linestatus.lower() == "up"})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)
 
     #
     # Generator returning a rows of 4 snmp tables joined by index

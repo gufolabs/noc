@@ -28,7 +28,7 @@ from mongoengine.fields import (
 # NOC modules
 from noc.core.change.decorator import change
 from noc.core.collection.config import CollectionConfig
-from noc.core.ip import IP, IPv4
+from noc.core.ip import IP, IPv4, IPv6
 from noc.core.model.decorator import on_delete_check, on_save
 from noc.core.model.mixins.by_id.document import DocumentByIdMixin
 from noc.core.model.mixins.collection import CollectionMixin
@@ -305,7 +305,7 @@ class ObjectDiscoveryRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Docu
         return any(c.is_match(labels, data, checks, groups) for c in self.conditions)
 
     @cachetools.cachedmethod(operator.attrgetter("_prefix_cache"), lock=lambda _: id_lock)
-    def get_prefixes(self, pool: Pool | None = None) -> list[IPv4]:
+    def get_prefixes(self, pool: Pool | None = None) -> list[IPv4 | IPv6]:
         """Return configured prefixes"""
         r = []
         for net in self.network_ranges:
@@ -350,11 +350,11 @@ class ObjectDiscoveryRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Docu
             groups: Groups
         """
         checks = self.parse_check(checks)
-        action = None
+        action: str | None = None
         for c in self.conditions:
             if c.is_match(labels, data, checks, groups or set()) and c.action:
                 action = c.action
-        return action or self.default_action
+        return action or str(self.default_action)
 
     def get_sync_settings(
         self,

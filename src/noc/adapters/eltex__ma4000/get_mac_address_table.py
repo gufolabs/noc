@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -29,4 +29,4 @@ class Script(BaseGetMACAddressTable[EltexMA4000Profile]):
             cmd += " all"
         t = parse_table(self.cli(cmd))
         r.extend({"vlan_id": int(i[1]), "mac": i[2], "interfaces": [i[3]], "type": "D"} for i in t)
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

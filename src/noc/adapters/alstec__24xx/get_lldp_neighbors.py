@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -112,4 +113,4 @@ class Script(BaseGetLLDPNeighbors[Alstec24xxProfile]):
                     "neighbors": [neighbor],
                 }
             )
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

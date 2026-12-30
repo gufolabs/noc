@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -33,7 +33,7 @@ class Script(BaseGetInterfaceStatus[PlanetWGSDProfile]):
                         r.append({"interface": n, "status": int(s) == 1})
                 else:
                     r.append({"interface": n, "status": int(s) == 1})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)
 
     def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
@@ -47,4 +47,4 @@ class Script(BaseGetInterfaceStatus[PlanetWGSDProfile]):
                 r.append(
                     {"interface": match.group("interface"), "status": match.group("status") == "Up"}
                 )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

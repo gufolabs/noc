@@ -7,7 +7,7 @@
 
 # Python modules
 import codecs
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -143,4 +143,4 @@ class Script(BaseGetInterfaces[DCNDCWLProfile]):
 
                     if ifname in ["wlan0", "wlan1"]:
                         interfaces[bss_ifname]["hints"] = ["technology::radio::802.11"]
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])

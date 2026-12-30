@@ -14,7 +14,7 @@ class AggregateFunction:
         self.params = params
 
     def __repr__(self) -> str:
-        return self.function
+        return self.function or ""
 
     # get expression
     def get_expression(self, field, combinator: str | None = None, **params) -> str:

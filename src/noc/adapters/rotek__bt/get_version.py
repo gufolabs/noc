@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -87,4 +87,4 @@ class Script(BaseGetVersion[RotekBTProfile]):
         sn = self.snmp.get(sn_oid)
         if sn:
             r["attributes"]["Serial Number"] = sn
-        return r
+        return cast("GetVersion", r)

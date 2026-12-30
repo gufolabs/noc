@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -81,4 +82,4 @@ class Script(BaseGetMACAddressTable[ZyxelMSANProfile]):
                     }
                     for match in self.rx_port2.finditer(macs)
                 )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

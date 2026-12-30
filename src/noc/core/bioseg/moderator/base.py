@@ -168,7 +168,7 @@ def get_collision_policy(
     is_persistent: bool,
     attacker_object: ManagedObject | None = None,
     target_object: ManagedObject | None = None,
-) -> type[BioCollisionPolicy] | None:
+) -> BioCollisionPolicy | None:
     attacker_level = attacker_object.object_profile.level if attacker_object else None
     target_level = target_object.object_profile.level if target_object else None
     for cp in seg.profile.bio_collision_policy:

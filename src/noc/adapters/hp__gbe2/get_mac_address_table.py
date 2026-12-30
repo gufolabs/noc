@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -42,4 +42,4 @@ class Script(BaseGetMACAddressTable[HPGbE2Profile]):
                 if v == "4095":  # Built-in vlans on port 19
                     continue
                 r.append({"vlan_id": v, "mac": m, "interfaces": [p], "type": "D"})
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

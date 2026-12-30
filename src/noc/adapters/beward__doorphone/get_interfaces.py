@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -79,4 +79,4 @@ class Script(BaseGetInterfaces[BewardDoorphoneProfile]):
                 interface["mac"] = mac_address[index]
             interfaces.append(interface)
 
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

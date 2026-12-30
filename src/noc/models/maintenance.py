@@ -169,7 +169,7 @@ class Maintenance(ModelIdMixin, DocumentByIdMixin, Document):
         return self.start <= now
 
     @property
-    def active_interval(self) -> tuple[dt.datetime, dt.datetime]:
+    def active_interval(self) -> tuple[dt.datetime, dt.datetime | None]:
         """For old fixes, String to datetime fields"""
         m_start, m_stop = self.start, self.stop
         if isinstance(m_start, str):
@@ -267,7 +267,7 @@ class Maintenance(ModelIdMixin, DocumentByIdMixin, Document):
         now = dt.datetime.now()
         _m_start, m_stop = self.active_interval
         # Auto completed
-        if self.auto_confirm and m_stop > now:
+        if self.auto_confirm and m_stop is not None and m_stop > now:
             delay = (m_stop - now).total_seconds()
             call_later(self.MAINTENANCE_STOP_HANDLER, delay, maintenance_id=self.id)
 
@@ -287,7 +287,7 @@ class Maintenance(ModelIdMixin, DocumentByIdMixin, Document):
                 pool=self.escalate_managed_object.escalator_shard,
                 maintenance_id=self.id,
             )
-            if self.auto_confirm:
+            if self.auto_confirm and stop is not None:
                 call_later(
                     "noc.services.escalator.maintenance.close_maintenance",
                     delay=max(

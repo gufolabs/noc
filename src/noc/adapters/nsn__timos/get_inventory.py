@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -115,7 +115,7 @@ class Script(BaseGetInventory[NSNTIMOSProfile]):
                     if v[3].isdigit():
                         p["mfg_date"] = self.get_date(v[3])
                     r.append(p)
-        return r
+        return cast("list[GetInventory]", r)
 
     def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
         r = []
@@ -250,4 +250,4 @@ class Script(BaseGetInventory[NSNTIMOSProfile]):
                         "revision": match1.group("revision"),
                     }
                     r.append(p)
-        return r
+        return cast("list[GetInventory]", r)

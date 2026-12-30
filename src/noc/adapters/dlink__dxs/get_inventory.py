@@ -9,6 +9,7 @@
 import datetime as dt
 import re
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -207,4 +208,4 @@ class Script(BaseGetInventory[DLinkDxSProfile]):
                     i = self.build_xcvr(match)
                     r.append(i)
 
-        return r
+        return cast("list[GetInventory]", r)

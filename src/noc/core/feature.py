@@ -1,7 +1,7 @@
 # ----------------------------------------------------------------------
 # Feature Gate implementation
 # ----------------------------------------------------------------------
-# Copyright (C) 2007-2025 The NOC Project
+# Copyright (C) 2007-2026 The NOC Project
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
@@ -64,7 +64,7 @@ _FEATURE_DEFAULT = {
     Feature.FGALARMS: False,
     Feature.SMARTREFRESH: False,
 }
-_current_features: set[Feature] | None = None
+_current_features: frozenset[Feature] | None = None
 
 
 def active_features() -> list[Feature]:
@@ -85,7 +85,7 @@ def has_feature(feature: Feature) -> bool:
     return feature in _get_features()
 
 
-def _get_features() -> set[Feature]:
+def _get_features() -> frozenset[Feature]:
     """Parse features and populate _CURRENT_FEATURES"""
     global _current_features
 

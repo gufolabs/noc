@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -28,4 +28,4 @@ class Script(BaseGetVlans[CiscoNXOSProfile]):
             if match:
                 name = match.group("name")
                 r.append({"vlan_id": int(match.group("vlan_id")), "name": name})
-        return r
+        return cast("list[GetVlansItem]", r)

@@ -8,7 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -105,7 +105,7 @@ class Script(BaseGetInterfaces[VyattaVyattaProfile]):
             macs = {si.get("mac") for si in i.get("subinterfaces", [])}
             if len(macs) == 1 and None not in macs:
                 i["mac"] = macs.pop()
-        return [{"interfaces": r}]
+        return cast("list[GetInterfaces]", [{"interfaces": r}])
 
     def get_si(self, si):
         if si["ipv4_addresses"]:

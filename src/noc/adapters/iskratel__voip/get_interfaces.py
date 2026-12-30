@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -65,4 +65,4 @@ class Script(BaseGetInterfaces[IskratelVOIPProfile]):
                 i["subinterfaces"][0]["ipv4_addresses"] = [ip_address]
                 i["subinterfaces"][0]["enabled_afi"] = ["IPv4"]
             interfaces.append(i)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

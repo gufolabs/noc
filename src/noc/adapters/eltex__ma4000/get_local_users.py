@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -29,4 +29,4 @@ class Script(BaseGetLocalUsers[EltexMA4000Profile]):
             else:
                 user_class = "operator"
             r.append({"username": i[0], "class": user_class, "is_active": True})
-        return r
+        return cast("list[GetLocalUsersItem]", r)

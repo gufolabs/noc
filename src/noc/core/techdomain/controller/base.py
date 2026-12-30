@@ -398,7 +398,7 @@ class BaseController:
         # Check restrictions
         if not self.can_pass_endpoint(e):
             self.logger.info("Cannot pass through endpoint %s. Skipping", e)
-            return False
+            return None
         ch = e.channel
         if ch.topology == ChannelTopology.P2P.value:
             endpoints = list(DBEndpoint.objects.filter(channel=ch.id))

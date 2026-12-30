@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -90,7 +90,7 @@ class Script(BaseGetPortchannel[LinksysSPS2xxProfile]):
                             "members": members,
                         }
                     )
-                return r
+                return cast("list[GetPortchannelItem]", r)
 
         # Fallback to CLI
         port_channel = self.cli("show interfaces port-channel")
@@ -124,4 +124,4 @@ class Script(BaseGetPortchannel[LinksysSPS2xxProfile]):
                     "members": members,
                 }
             )
-        return r
+        return cast("list[GetPortchannelItem]", r)

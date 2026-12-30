@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,4 +23,4 @@ class Script(BaseGetARP[HPProCurveProfile]):
     name = "HP.ProCurve.get_arp"
 
     def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
-        return self.cli("show arp", list_re=rx_line)
+        return cast("list[GetARPItem]", self.cli("show arp", list_re=rx_line))

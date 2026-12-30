@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -183,7 +183,7 @@ class Script(BaseGetInterfaces[CiscoIOSXRProfile]):
                 rr["interfaces"].append(p)
             r.append(rr)
         # Return result
-        return r
+        return cast("list[GetInterfaces]", r)
 
     def get_ifindex_map(self):
         """

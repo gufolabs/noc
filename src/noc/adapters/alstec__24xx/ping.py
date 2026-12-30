@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -36,4 +36,4 @@ class Script(BasePing[Alstec24xxProfile]):
         else:
             cmd += " count 5"
         match = self.ensure_search(self.rx_line, self.cli(cmd))
-        return match.groupdict()
+        return cast("Ping", match.groupdict())

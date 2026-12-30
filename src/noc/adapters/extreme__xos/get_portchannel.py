@@ -8,7 +8,7 @@
 # Python module
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -84,4 +84,4 @@ class Script(BaseGetPortchannel[ExtremeXOSProfile]):
                             "type": "L" if match.group("type").lower() == "lacp" else "S",
                         }
                     )
-        return r
+        return cast("list[GetPortchannelItem]", r)

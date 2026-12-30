@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -43,13 +43,16 @@ class Script(BaseGetVersion[OSLinuxProfile]):
         bit = self.cli("uname -m").strip()
         kernel = self.cli("uname -r").strip()
 
-        return {
-            "vendor": distr,
-            "platform": name,
-            "version": version,
-            "attributes": {
-                "codename": codename,
-                "architecture": bit,
-                "kernel": kernel.strip(),
+        return cast(
+            "GetVersion",
+            {
+                "vendor": distr,
+                "platform": name,
+                "version": version,
+                "attributes": {
+                    "codename": codename,
+                    "architecture": bit,
+                    "kernel": kernel.strip(),
+                },
             },
-        }
+        )

@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -42,16 +42,19 @@ class Script(BaseGetVersion[PlanetWGSDProfile]):
                 bootprom = self.snmp.get("1.3.6.1.4.1.89.2.10.0", cached=True)
                 hardware = self.snmp.get("1.3.6.1.4.1.89.2.11.1.0", cached=True)
                 serial = self.snmp.get("1.3.6.1.2.1.47.1.1.1.1.11.67108992", cached=True)
-                return {
-                    "vendor": "Planet",
-                    "platform": platform,
-                    "version": version,
-                    "attributes": {
-                        "Boot PROM": bootprom,
-                        "HW version": hardware,
-                        "Serial Number": serial,
+                return cast(
+                    "GetVersion",
+                    {
+                        "vendor": "Planet",
+                        "platform": platform,
+                        "version": version,
+                        "attributes": {
+                            "Boot PROM": bootprom,
+                            "HW version": hardware,
+                            "Serial Number": serial,
+                        },
                     },
-                }
+                )
 
         # Fallback to CLI
         stacked = False
@@ -102,4 +105,4 @@ class Script(BaseGetVersion[PlanetWGSDProfile]):
         if bootprom and hardware:
             r["attributes"]["Boot PROM"] = bootprom.group("bootprom")
             r["attributes"]["HW version"] = hardware.group("hardware")
-        return r
+        return cast("GetVersion", r)

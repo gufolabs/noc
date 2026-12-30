@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -55,4 +55,4 @@ class Script(BaseGetPortchannel[DLinkDGS3100Profile]):
                             if i["interface"] == "ch" + match.group("group_id"):
                                 i["type"] = "L"
 
-        return r
+        return cast("list[GetPortchannelItem]", r)

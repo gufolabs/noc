@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -54,7 +54,7 @@ class Script(BaseGetVersion[MikroTikRouterOSProfile]):
                 r["attributes"]["Boot PROM"] = match.group("boot")
             if arch:
                 r["attributes"]["Arch"] = arch
-        return r
+        return cast("GetVersion", r)
 
     def execute_snmp(self, **kwargs: Any) -> GetVersion:
         try:
@@ -79,4 +79,4 @@ class Script(BaseGetVersion[MikroTikRouterOSProfile]):
         if serial:
             r["attributes"]["Serial Number"] = serial
 
-        return r
+        return cast("GetVersion", r)

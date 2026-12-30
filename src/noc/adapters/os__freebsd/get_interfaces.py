@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -175,4 +175,4 @@ class Script(BaseGetInterfaces[OSFreeBSDProfile]):
                         i["aggregated_interface"] = s["parent"]
                     if "STP" in s:
                         i["enabled_protocols"].append("STP")
-        return [{"interfaces": self.interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": self.interfaces}])

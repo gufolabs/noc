@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
@@ -161,7 +162,7 @@ class Script(BaseGetCPE[BDCOMxPONProfile]):
                 if i[0].startswith("EPON"):
                     r[i[0]]["version"] = i[1]
 
-        return sorted(r.values(), key=lambda x: x["id"])
+        return cast("list[GetCPE]", sorted(r.values(), key=lambda x: x["id"]))
 
     def execute_snmp(self, **kwargs) -> list[GetCPE]:
         r = {}
@@ -305,4 +306,4 @@ class Script(BaseGetCPE[BDCOMxPONProfile]):
                 if ifindex in r and r[ifindex].get("vendor") is not None and value != "":
                     value = self.get_onu_model(r[ifindex]["vendor"], value)
                     r[ifindex]["model"] = value
-        return list(r.values())
+        return cast("list[GetCPE]", list(r.values()))

@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -142,7 +142,7 @@ class Script(BaseGetLLDPNeighbors[OSFreeBSDProfile]):
             neighbors.append({"local_interface": match1.group("local_interface"), "neighbors": [n]})
 
         if neighbors:
-            return neighbors
+            return cast("list[GetLLDPNeighbors]", neighbors)
 
         # Last resort
         with suppress(self.CLISyntaxError):
@@ -184,4 +184,4 @@ class Script(BaseGetLLDPNeighbors[OSFreeBSDProfile]):
             elif tlv == "HOLDTIME":  # last TLV
                 if n["remote_chassis_id"] != "":
                     neighbors.append({"local_interface": local_interface, "neighbors": [n]})
-        return neighbors
+        return cast("list[GetLLDPNeighbors]", neighbors)

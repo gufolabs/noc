@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -20,7 +20,10 @@ class Script(BaseGetVlans[UbiquitiAirOSProfile]):
     rx_vlan = re.compile(r"vlan.\d+.id=(?P<vlan>\d+)", re.MULTILINE)
 
     def execute(self, **kwargs: Any) -> list[GetVlansItem]:
-        return [
-            {"vlan_id": int(match.group("vlan"))}
-            for match in self.rx_vlan.finditer(self.cli("cat /tmp/system.cfg"))
-        ]
+        return cast(
+            "list[GetVlansItem]",
+            [
+                {"vlan_id": int(match.group("vlan"))}
+                for match in self.rx_vlan.finditer(self.cli("cat /tmp/system.cfg"))
+            ],
+        )

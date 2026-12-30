@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -39,7 +39,7 @@ class Script(BaseGetInterfaceStatus[CiscoSMBProfile]):
                         "status": match.group("status").lower() == "up",
                     }
                 )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)
 
     def execute_snmp(self, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         # Get interface status
@@ -52,4 +52,4 @@ class Script(BaseGetInterfaceStatus[CiscoSMBProfile]):
             if self.rx_digit.match(n):
                 n = "Vlan" + n
             r.append({"interface": n, "status": bool(int(s) == 1)})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

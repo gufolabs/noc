@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -31,4 +31,4 @@ class Script(BasePing[AlstecMSPUProfile]):
         if size is not None:
             cmd += f" size {int(size)}"
         match = self.ensure_search(self.rx_line, self.cli(cmd))
-        return match.groupdict()
+        return cast("Ping", match.groupdict())

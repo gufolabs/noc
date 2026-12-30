@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -209,4 +209,4 @@ class Script(BaseGetInterfaces[MellanoxOnyxProfile]):
             }
             vrfs[0]["interfaces"].append(iface)
 
-        return vrfs
+        return cast("list[GetInterfaces]", vrfs)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -140,9 +141,9 @@ class Script(BaseGetVersion[CiscoIOSProfile]):
                 if s:
                     r["attributes"] = {}
                     r["attributes"]["Serial Number"] = s
-                return r
+                return cast("GetVersion", r)
 
-    def execute_inventory_raw(self) -> tuple[str, str | None]:
+    def execute_inventory_raw(self) -> tuple[str | None, str | None]:
         v = self.cli("show inventory raw")
         i = 0
         serial, platform = None, None
@@ -220,4 +221,4 @@ class Script(BaseGetVersion[CiscoIOSProfile]):
         if bool(serial):
             r["attributes"] = {}
             r["attributes"]["Serial Number"] = serial
-        return r
+        return cast("GetVersion", r)

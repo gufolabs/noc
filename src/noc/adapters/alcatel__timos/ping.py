@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -44,8 +45,8 @@ class Script(BasePing[AlcatelTIMOSProfile]):
         v = self.cli(cmd)
         match = self.rx_result.search(v)
         if match:
-            return match.groupdict()
+            return cast("Ping", match.groupdict())
         match = self.rx_result1.search(v)
         if match:
-            return match.groupdict()
+            return cast("Ping", match.groupdict())
         raise self.NotSupportedError

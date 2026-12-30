@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -37,4 +37,4 @@ class Script(BasePing[DLinkDFLProfile]):
 
         result = self.cli(cmd)
         match = self.ensure_search(self.rx_result, result)
-        return match.groupdict()
+        return cast("Ping", match.groupdict())

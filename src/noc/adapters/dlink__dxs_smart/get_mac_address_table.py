@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -59,7 +60,7 @@ class Script(BaseGetMACAddressTable[DLinkDxSSmartProfile]):
                             "type": self.T_MAP[match.group("type")],
                         }
                     )
-            return r
+            return cast("list[GetMACAddressTableItem]", r)
         cmd = "show fdb"
         if mac is not None:
             cmd += f" mac_address {mac}"
@@ -80,4 +81,4 @@ class Script(BaseGetMACAddressTable[DLinkDxSSmartProfile]):
                     "type": self.T_MAP[match.group("type")],
                 }
             )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

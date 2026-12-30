@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
 
@@ -41,4 +44,4 @@ class Script(BaseGetInterfaceStatus[EltexLTP16NProfile]):
         for i in ifname:
             iface = {"interface": ifname[i], "status": ifstatus[i]}
             interfaces.append(iface)
-        return interfaces
+        return cast("list[GetInterfaceStatusItem]", interfaces)

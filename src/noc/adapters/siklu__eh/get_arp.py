@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -24,4 +24,4 @@ class Script(BaseGetARP[SikluEHProfile]):
             parts = l.split()
             if len(parts) == 3 and parts[2] == "dynamic":
                 r.append({"ip": parts[0], "mac": parts[1]})
-        return r
+        return cast("list[GetARPItem]", r)

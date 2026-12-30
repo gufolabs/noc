@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -77,4 +78,4 @@ class Script(BaseGetLLDPNeighbors[IskratelMSANProfile]):
                     caps |= {"repeater": 2, "bridge": 4, "router": 16}[c]
                 n["remote_capabilities"] = caps
                 r.append({"local_interface": interface, "neighbors": [n]})
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

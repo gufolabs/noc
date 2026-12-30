@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -65,7 +66,7 @@ class Script(BaseGetInventory[Alcatel7302Profile]):
                 slot["serial"] = match.group("serial").replace('"', "")
             r.append(slot)
 
-        return r
+        return cast("list[GetInventory]", r)
 
     def execute_snmp(self, **kwargs) -> list[GetInventory]:
         r = []
@@ -104,4 +105,4 @@ class Script(BaseGetInventory[Alcatel7302Profile]):
                 "part_no": platform,
             },
         )
-        return r
+        return cast("list[GetInventory]", r)

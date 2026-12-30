@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -113,4 +113,4 @@ class Script(BaseGetSwitchport[ZyxelZyNOSProfile]):
                         portchannels.remove(p)
                         break
 
-        return r
+        return cast("list[GetSwitchportItem]", r)

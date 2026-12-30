@@ -8,7 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -182,4 +182,4 @@ class Script(BaseGetInterfaces[NAGSNReNOSProfile]):
                 iface["enabled_protocols"] = ["LLDP"]
             interfaces[ifname] = iface
 
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -45,4 +45,4 @@ class Script(BaseGetPortchannel[QtechQSW2800Profile]):
                 if pc["interface"] == match.group("pc"):
                     pc["members"].append(match.group("interface"))
 
-        return r
+        return cast("list[GetPortchannelItem]", r)

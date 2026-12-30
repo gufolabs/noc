@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -42,4 +42,4 @@ class Script(BaseGetSwitchport[Alstec24xxProfile]):
                 r[-1]["tagged"] = self.expand_rangelist(
                     self.ensure_search(self.rx_tagged, body).group("tagged")
                 )
-        return r
+        return cast("list[GetSwitchportItem]", r)

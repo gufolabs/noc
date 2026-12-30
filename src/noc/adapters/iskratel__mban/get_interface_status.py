@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -33,4 +33,4 @@ class Script(BaseGetInterfaceStatus[IskratelMBANProfile]):
             {"interface": match.group("port"), "status": match.group("oper_status") != "No"}
             for match in self.rx_port.finditer(self.cli(cmd))
         )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

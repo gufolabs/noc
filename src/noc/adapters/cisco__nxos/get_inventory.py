@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -112,7 +112,7 @@ class Script(BaseGetInventory[CiscoNXOSProfile]):
                         if int(t["number"].split("/")[1]) == int(str(number)):
                             objects.append(t)
                             objects[-1]["number"] = objects[-1]["number"].split("/")[-1]
-        return objects
+        return cast("list[GetInventory]", objects)
 
     def get_type(self, name, pid, descr, lo) -> tuple[str | None, int | str | None, str | None]:
         """
