@@ -15,7 +15,7 @@ from noc.core.confdb.syntax.patterns import INTEGER, IP_ADDRESS
 from noc.core.validators import is_int
 
 
-def iter_ports(port_list):
+def iter_ports(port_list) -> Iterator[str]:
     port_list = port_list.replace("/", ":")
 
     raw_port_ranges = port_list.split(",")

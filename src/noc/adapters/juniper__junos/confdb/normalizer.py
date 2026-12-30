@@ -126,7 +126,7 @@ class JunOSNormalizer(BaseNormalizer):
         yield self.make_forwarding_instance_rd(instance=tokens[1], rd=tokens[3])
 
     @match("routing-instances", ANY, "instance-type", ANY)
-    def make_routing_instances_type(self, tokens):
+    def make_routing_instances_type(self, tokens) -> Iterator[tuple[Any, ...]]:
         vrf_type = tokens[3]
         if tokens[3] == "virtual-router":
             vrf_type = "vrf"
