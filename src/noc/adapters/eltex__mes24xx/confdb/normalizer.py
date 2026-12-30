@@ -5,6 +5,10 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from collections.abc import Iterator
+from typing import Any
+
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, match
 from noc.core.confdb.syntax.patterns import INTEGER, IP_ADDRESS
@@ -12,35 +16,35 @@ from noc.core.confdb.syntax.patterns import INTEGER, IP_ADDRESS
 
 class MES24xxNormalizer(BaseNormalizer):
     @match("hostname", ANY)
-    def normalize_hostname(self, tokens):
+    def normalize_hostname(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_hostname(tokens[1].strip('"'))
 
     @match("username", ANY, "password", "encrypted", ANY, "privilege", ANY)
-    def normalize_username_access_level(self, tokens):
+    def normalize_username_access_level(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_user_encrypted_password(username=tokens[1], password=" ".join(tokens[4]))
         yield self.make_user_class(username=tokens[1], class_name=f"level-{tokens[6]}")
 
     @match("no", "spanning-tree")
-    def normalize_no_spanning_tree(self, tokens):
+    def normalize_no_spanning_tree(self, tokens) -> Iterator[tuple[Any, ...]]:
         self.set_context("spanning_tree_disabled", True)
         yield self.make_global_spanning_tree_status(status=False)
 
     @match("interface", "gigabitethernet", ANY)
     @match("interface", "vlan", ANY)
-    def normalize_interface(self, tokens):
+    def normalize_interface(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1], tokens[2])
         yield self.make_interface(interface=if_name)
 
     @match("interface", "gigabitethernet", ANY, "no", "shutdown")
     @match("interface", "vlan", ANY, "no", "shutdown")
-    def normalize_interface_shutdown(self, tokens):
+    def normalize_interface_shutdown(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_admin_status(
             interface=self.interface_name(tokens[1], tokens[2]), admin_status="on"
         )
 
     @match("interface", "gigabitethernet", ANY, "description", REST)
     @match("interface", "vlan", ANY, "description", REST)
-    def normalize_interface_description(self, tokens):
+    def normalize_interface_description(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_description(
             interface=self.interface_name(tokens[1], tokens[2]), description=" ".join(tokens[4:])
         )
@@ -48,7 +52,7 @@ class MES24xxNormalizer(BaseNormalizer):
     @match(
         "interface", "gigabitethernet", ANY, "storm-control", "broadcast", "level", "kbps", INTEGER
     )
-    def normalize_port_storm_control_broadcast(self, tokens):
+    def normalize_port_storm_control_broadcast(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_storm_control_broadcast_level(
             interface=self.interface_name(tokens[1], tokens[2]), level=tokens[-1]
         )
@@ -56,33 +60,33 @@ class MES24xxNormalizer(BaseNormalizer):
     @match(
         "interface", "gigabitethernet", ANY, "storm-control", "multicast", "level", "kbps", INTEGER
     )
-    def normalize_port_storm_control_multicast(self, tokens):
+    def normalize_port_storm_control_multicast(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_storm_control_multicast_level(
             interface=self.interface_name(tokens[1], tokens[2]), level=tokens[-1]
         )
 
     @match("interface", "gigabitethernet", ANY, "loopback-detection", "enable")
-    def normalize_interface_no_loop_detect(self, tokens):
+    def normalize_interface_no_loop_detect(self, tokens) -> Iterator[tuple[Any, ...]]:
         if not self.get_context("loop_detect_disabled"):
             if_name = self.interface_name(tokens[1], tokens[2])
             yield self.make_loop_detect_interface(interface=if_name)
 
     @match("interface", "vlan", ANY, "ip", "address", ANY, ANY)
-    def normalize_vlan_ip(self, tokens):
+    def normalize_vlan_ip(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1], tokens[2])
         yield self.make_unit_inet_address(
             interface=if_name, unit=if_name, address=self.to_prefix(tokens[-2], tokens[-1])
         )
 
     @match("ip", "route", "0.0.0.0", "0.0.0.0", IP_ADDRESS)
-    def normalize_default_gateway(self, tokens):
+    def normalize_default_gateway(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_inet_static_route_next_hop(route="0.0.0.0/0", next_hop=tokens[-1])
 
     @match("clock", "time", "source", ANY)
-    def normalize_timesource(self, tokens):
+    def normalize_timesource(self, tokens) -> Iterator[tuple[Any, ...]]:
         clock_source = "ntp" if tokens[-1] == "sntp" else tokens[-1]
         yield self.make_clock_source(source=clock_source)
 
     @match("sntp", "set", "sntp", "unicast-server", "ipv4", IP_ADDRESS)
-    def normalize_ntp_server(self, tokens):
+    def normalize_ntp_server(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_ntp_server_address(name=tokens[-1], address=tokens[-1])

@@ -7,6 +7,7 @@
 
 # Python modules
 from collections.abc import Iterator
+from typing import Any
 
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, REST, BaseNormalizer, match
@@ -57,40 +58,40 @@ AUDIO_CODEC_MAPPER = {
 
 class BDNormalizer(BaseNormalizer):
     @match("root", "Network", "HostName", ANY)
-    def normalize_hostname(self, tokens):
+    def normalize_hostname(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_hostname(tokens[3])
 
     @match("root", "Time", "TimeZone", ANY)
-    def normalize_timezone(self, tokens):
+    def normalize_timezone(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_tz_offset(tz_name="", tz_offset=tokens[3])
 
     @match("root", "Time", "SynSource", "NTP")
-    def normalize_timesource(self, tokens):
+    def normalize_timesource(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_clock_source(source="ntp")
 
     @match("root", "Time", "NTP", "Server", REST)
-    def normalize_ntp_server(self, tokens):
+    def normalize_ntp_server(self, tokens) -> Iterator[tuple[Any, ...]]:
         if is_ipv4(".".join(tokens[4:])):
             yield self.make_ntp_server_address(name="0", address=".".join(tokens[4:]))
 
     @match("root", "ImageSource", "I0", "Sensor", "Wdr", ANY)
-    def normalize_image_wdr(self, tokens):
+    def normalize_image_wdr(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_video_wide_dynamic_range_admin_status(
             name="default", admin_status=tokens[5] != "off"
         )
 
     @match("root", "ImageSource", "I0", "Sensor", "Backlight", ANY)
-    def normalize_image_blc(self, tokens):
+    def normalize_image_blc(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_video_black_light_compensation_admin_status(
             name="default", admin_status=tokens[5] == "on"
         )
 
     @match("root", "ImageSource", "I0", "Sensor", "Sharpness", ANY)
-    def normalize_image_sharpness(self, tokens):
+    def normalize_image_sharpness(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_video_sharpness(name="default", sharpness=tokens[5])
 
     @match("root", "ImageSource", "I0", "Sensor", "WhiteBalance", ANY)
-    def normalize_image_wb(self, tokens):
+    def normalize_image_wb(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_video_white_balance_admin_status(
             name="default", admin_status=tokens[5] != "off"
         )
@@ -98,7 +99,7 @@ class BDNormalizer(BaseNormalizer):
             yield self.make_video_white_balance_auto(name="default")
 
     @match("root", "Image", "I0", "Appearance", "Resolution", ANY)
-    def normalize_resolution(self, tokens):
+    def normalize_resolution(self, tokens) -> Iterator[tuple[Any, ...]]:
         for index, resolution_name in enumerate(tokens[5].split(",")):
             if not index:
                 # <resolution_mjpeg>,<resolution_h264> main, <resolution_h264_2> extra 1 ...
@@ -136,7 +137,7 @@ class BDNormalizer(BaseNormalizer):
         # yield self.make_video_encoder_ratecontrol_mode(name="h264_2", mode=tokens[5].upper())
 
     @match("root", "Image", "I0", "Appearance", "H264_2Bitrate", ANY)
-    def normalize_bitrate_h264_2(self, tokens):
+    def normalize_bitrate_h264_2(self, tokens) -> Iterator[tuple[Any, ...]]:
         if self.get_context("h264_2_use_vbr"):
             yield self.make_media_streams_video_rate_control_vbr_max_bitrate(
                 name="h264_2", max_bitrate=tokens[5]
@@ -147,7 +148,7 @@ class BDNormalizer(BaseNormalizer):
             )
 
     @match("root", "Image", "I0", "Appearance", "H264Bitrate", ANY)
-    def normalize_bitrate_h264(self, tokens):
+    def normalize_bitrate_h264(self, tokens) -> Iterator[tuple[Any, ...]]:
         if self.get_context("h264_use_vbr"):
             yield self.make_media_streams_video_rate_control_vbr_max_bitrate(
                 name="h264", max_bitrate=tokens[5]
@@ -158,37 +159,37 @@ class BDNormalizer(BaseNormalizer):
             )
 
     @match("root", "Image", "I0", "Appearance", "H264_2VideoKeyFrameInterval", ANY)
-    def normalize_keyframe_h264_2(self, tokens):
+    def normalize_keyframe_h264_2(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_media_streams_video_codec_h264_profile_gov_length(
             name="h264_2", gov_length=tokens[5]
         )
 
     @match("root", "Image", "I0", "Appearance", "H264VideoKeyFrameInterval", ANY)
-    def normalize_keyframe_h264(self, tokens):
+    def normalize_keyframe_h264(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_media_streams_video_codec_h264_profile_gov_length(
             name="h264", gov_length=tokens[5]
         )
 
     @match("root", "Audio", "DuplexMode", ANY)
-    def normalize_stream_audio_enable(self, tokens):
+    def normalize_stream_audio_enable(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_media_streams_audio_admin_status(
             name="h264", admin_status=tokens[3] != "disable"
         )
 
     @match("root", "AudioSource", ANY, "BitRate", ANY)
-    def normalize_stream_audio_encoder(self, tokens):
+    def normalize_stream_audio_encoder(self, tokens) -> Iterator[tuple[Any, ...]]:
         #  yield self.make_audio_encoder_bitratelimit(name="h264", bitratelimit=tokens[4])
         yield self.make_media_streams_audio_codec(name="h264", codec=AUDIO_CODEC_MAPPER[tokens[4]])
 
     @match("root", "Image", "I0", "Text", "String", REST)
-    def normalize_overlay_text_text(self, tokens):
+    def normalize_overlay_text_text(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_media_streams_overlay_status(overlay_name="channel_name", admin_status=True)
         yield self.make_media_streams_overlay_text(
             overlay_name="channel_name", text=" ".join(tokens[5:])
         )
 
     @match("user", ANY)
-    def normalize_username(self, tokens):
+    def normalize_username(self, tokens) -> Iterator[tuple[Any, ...]]:
         tk = tokens[1].split(":")
         if tk[0] != "Username":
             yield self.make_user_class(username=tk[0], class_name=":".join(tk[1:]))

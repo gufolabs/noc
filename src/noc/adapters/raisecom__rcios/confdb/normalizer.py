@@ -5,6 +5,10 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from collections.abc import Iterator
+from typing import Any
+
 # NOC modules
 from noc.core.confdb.normalizer.base import ANY, BaseNormalizer, match
 from noc.core.confdb.syntax.patterns import INTEGER, IP_ADDRESS
@@ -12,39 +16,39 @@ from noc.core.confdb.syntax.patterns import INTEGER, IP_ADDRESS
 
 class RCIOSNormalizer(BaseNormalizer):
     @match("hostname", ANY)
-    def normalize_hostname(self, tokens):
+    def normalize_hostname(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_hostname(tokens[1])
 
     @match("user", ANY, ANY, "local", "secret", ANY, "authorized-table", ANY, ANY)
-    def normalize_username_access_level(self, tokens):
+    def normalize_username_access_level(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_user_encrypted_password(username=tokens[2], password=tokens[5])
 
     @match("interface", ANY)
-    def normalize_interface(self, tokens):
+    def normalize_interface(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_interface(interface=if_name)
 
     @match("interface", ANY, "aliasname", ANY)
-    def normalize_interface_description(self, tokens):
+    def normalize_interface_description(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_description(
             interface=self.interface_name(tokens[1]), description=tokens[3]
         )
 
     @match("interface", ANY, "switchport", "trunk", "permit", "vlan", ANY)
-    def normalize_switchport_tagged(self, tokens):
+    def normalize_switchport_tagged(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_switchport_tagged(interface=if_name, unit=if_name, vlan_filter=tokens[-1])
 
     @match("interface", ANY, "ip", "address", ANY)
-    def normalize_vlan_ip(self, tokens):
+    def normalize_vlan_ip(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_unit_inet_address(interface=if_name, unit=if_name, address=tokens[4])
 
     @match("interface", ANY, "mtu", INTEGER)
-    def normalize_interfce_mtu(self, tokens):
+    def normalize_interfce_mtu(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_interface_mtu(interface=if_name, mtu=tokens[3])
 
     @match("ip", "route", ANY, IP_ADDRESS)
-    def normalize_default_gateway(self, tokens):
+    def normalize_default_gateway(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_inet_static_route_next_hop(route=tokens[2], next_hop=tokens[3])

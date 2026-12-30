@@ -5,6 +5,10 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from collections.abc import Iterator
+from typing import Any
+
 # NOC modules
 from noc.core.confdb.normalizer.base import BaseNormalizer, match
 from noc.core.confdb.syntax.patterns import ANY, INTEGER, REST
@@ -13,31 +17,31 @@ from noc.core.text import ranges_to_list
 
 class Qtech2800Normalizer(BaseNormalizer):
     @match("hostname", ANY)
-    def normalize_hostname(self, tokens):
+    def normalize_hostname(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_hostname(tokens[1])
 
     @match("no", "ip", "http", "server")
-    def normalize_http_server(self, tokens):
+    def normalize_http_server(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_protocols_http()
 
     @match("username", ANY, "privilege", ANY)
-    def normalize_username_access_level(self, tokens):
+    def normalize_username_access_level(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_user_class(username=tokens[1], class_name=f"level-{tokens[3]}")
 
     @match("username", ANY, "password", REST)
-    def normalize_username_password(self, tokens):
+    def normalize_username_password(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_user_encrypted_password(username=tokens[1], password=" ".join(tokens[3:]))
 
     @match("snmp-server", "community", "ro", INTEGER, REST)
     @match("snmp-server", "community", "rw", INTEGER, REST)
-    def normalize_snmp_community_with_acl(self, tokens):
+    def normalize_snmp_community_with_acl(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_snmp_community_level(
             community=tokens[4].strip('"'), level={"rw": "read-write", "ro": "read-only"}[tokens[2]]
         )
 
     # snmp-server community "COMMUNITY" rw encrypted
     @match("snmp-server", "community", ANY, REST)
-    def normalize_snmp_community_simple(self, tokens):
+    def normalize_snmp_community_simple(self, tokens) -> Iterator[tuple[Any, ...]]:
         if len(tokens) == 4:
             yield self.make_snmp_community_level(community=tokens[2].strip('"'), level="read-only")
         else:
@@ -48,11 +52,11 @@ class Qtech2800Normalizer(BaseNormalizer):
             yield self.make_snmp_community_level(community=tokens[2].strip('"'), level=level)
 
     @match("vlan", ANY, "name", ANY)
-    def normalize_vlan_name(self, tokens):
+    def normalize_vlan_name(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_vlan_name(vlan_id=tokens[1], name=tokens[3])
 
     @match("vlan", ANY)
-    def normalize_vlan_id(self, tokens):
+    def normalize_vlan_id(self, tokens) -> Iterator[tuple[Any, ...]]:
         if tokens[1] == "database":
             return
         splitter = ";"
@@ -63,24 +67,24 @@ class Qtech2800Normalizer(BaseNormalizer):
 
     @match("interface", ANY)
     @match("Interface", ANY)
-    def normalize_interface(self, tokens):
+    def normalize_interface(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_interface(interface=if_name)
 
     @match("Interface", ANY, "description", REST)
-    def normalize_interface_description(self, tokens):
+    def normalize_interface_description(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_description(
             interface=self.interface_name(tokens[1]), description=" ".join(tokens[3:])
         )
 
     @match("Interface", ANY, "shutdown")
-    def normalize_interface_shutdown(self, tokens):
+    def normalize_interface_shutdown(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_admin_status(
             interface=self.interface_name(tokens[1]), admin_status=False
         )
 
     @match("lldp", "enable")
-    def normalize_enable_lldp(self, tokens):
+    def normalize_enable_lldp(self, tokens) -> Iterator[tuple[Any, ...]]:
         self.set_context("lldp_disabled", False)
         yield self.make_global_lldp_status(status=True)
 
@@ -90,40 +94,40 @@ class Qtech2800Normalizer(BaseNormalizer):
     #     yield self.make_global_stp_status(status=True)
 
     @match("Interface", ANY, "lldp", "disable")
-    def normalize_interface_lldp_enable(self, tokens):
+    def normalize_interface_lldp_enable(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_lldp_interface_disable(interface=self.interface_name(tokens[1]))
 
     @match("Interface", ANY, "switchport", "security", "maximum", ANY)
-    def normalize_port_security(self, tokens):
+    def normalize_port_security(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_unit_port_security_max_mac(
             interface=self.interface_name(tokens[1]), limit=tokens[5]
         )
 
     @match("Interface", ANY, "storm-control", "broadcast", ANY)
-    def normalize_port_storm_control_broadcast(self, tokens):
+    def normalize_port_storm_control_broadcast(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_storm_control_broadcast_level(
             interface=self.interface_name(tokens[1]), level=tokens[4]
         )
 
     @match("Interface", ANY, "storm-control", "multicast", ANY)
-    def normalize_port_storm_control_multicast(self, tokens):
+    def normalize_port_storm_control_multicast(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_storm_control_multicast_level(
             interface=self.interface_name(tokens[1]), level=tokens[4]
         )
 
     @match("Interface", ANY, "storm-control", "unicast", ANY)
-    def normalize_port_storm_control_unicast(self, tokens):
+    def normalize_port_storm_control_unicast(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_interface_storm_control_unicast_level(
             interface=self.interface_name(tokens[1]), level=tokens[4]
         )
 
     @match("Interface", ANY, "switchport", "access", "vlan", ANY)
-    def normalize_switchport_untagged(self, tokens):
+    def normalize_switchport_untagged(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_switchport_untagged(interface=if_name, unit=if_name, vlan_filter=tokens[5])
 
     @match("Interface", ANY, "switchport", "trunk", "allowed", "vlan", ANY)
-    def normalize_switchport_tagged(self, tokens):
+    def normalize_switchport_tagged(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_switchport_tagged(
             interface=if_name,
@@ -133,19 +137,19 @@ class Qtech2800Normalizer(BaseNormalizer):
 
     @match("interface", ANY, "ip", "address", ANY, ANY)
     @match("Interface", ANY, "ip", "address", ANY, ANY)
-    def normalize_vlan_ip(self, tokens):
+    def normalize_vlan_ip(self, tokens) -> Iterator[tuple[Any, ...]]:
         if_name = self.interface_name(tokens[1])
         yield self.make_unit_inet_address(
             interface=if_name, unit=if_name, address=self.to_prefix(tokens[4], tokens[5])
         )
 
     @match("ip", "default-gateway", ANY)
-    def normalize_default_gateway(self, tokens):
+    def normalize_default_gateway(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_inet_static_route_next_hop(route="0.0.0.0/0", next_hop=tokens[2])
 
     @match("ntp", "enable")
     @match("sntp", "polltime", ANY)
-    def normalize_timesource(self, tokens):
+    def normalize_timesource(self, tokens) -> Iterator[tuple[Any, ...]]:
         yield self.make_clock_source(source="ntp")
 
     @match("ntp", "server", ANY)
@@ -154,6 +158,6 @@ class Qtech2800Normalizer(BaseNormalizer):
     @match("sntp", "server", ANY, ANY)
     @match("ntp", "server", ANY, ANY, ANY)
     @match("sntp", "server", ANY, ANY, ANY)
-    def normalize_ntp_server(self, tokens):
+    def normalize_ntp_server(self, tokens) -> Iterator[tuple[Any, ...]]:
         addr = tokens[2].strip('"')
         yield self.make_ntp_server_address(name=addr, address=addr)

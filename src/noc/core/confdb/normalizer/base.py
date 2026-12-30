@@ -9,6 +9,7 @@
 import itertools
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from functools import partial
 from typing import Any, cast
 
@@ -195,6 +196,8 @@ class BaseNormalizerMetaclass(type):
 
 
 class BaseNormalizer(metaclass=BaseNormalizerMetaclass):
+    # Matching tree (populated by the metaclass at class creation)
+    mtree: RootNode
     # Custom syntax to enrich ConfDB
     SYNTAX = []
 
@@ -207,6 +210,18 @@ class BaseNormalizer(metaclass=BaseNormalizerMetaclass):
     def ensure_match(cls, pattern: str | re.Pattern[str], s: str) -> re.Match[str]:
         """Run re.match, raising UnexpectedResultError on no match."""
         return ensure_match(pattern, s)
+
+    def __getattr__(self, name: str) -> Callable[..., tuple[Any, ...]]:
+        """Static typing for metaclass-generated make_* methods.
+
+        BaseNormalizerMetaclass.contribute_gen() creates make_* methods
+        on the class at creation time. They exist at runtime but are
+        invisible to static analysis, so declare them here. Each make_*
+        method returns a confdb path tuple.
+        """
+        if not name.startswith("make_"):
+            raise AttributeError(name)
+        raise AttributeError(name)
 
     def __init__(self, object, tokenizer, errors_policy: str = "strict") -> None:
         self.object = object
