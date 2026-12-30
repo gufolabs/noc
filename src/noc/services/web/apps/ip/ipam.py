@@ -9,7 +9,7 @@
 from operator import itemgetter
 
 # Third-party modules modules
-from typing import cast
+from typing import Any, cast
 
 # Third-party modules
 import orjson
@@ -131,7 +131,7 @@ class IPAMApplication(ExtApplication):
             return {"id": prefix.id}
         return self.response_redirect_to_referrer(request)
 
-    def prefix_contents(self, request: HttpRequest, prefix):
+    def prefix_contents(self, request: HttpRequest, prefix) -> dict[str, Any]:
         vrf = prefix.vrf
         # List of nested prefixes
         # @todo: prefetch_related

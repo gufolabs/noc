@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 import orjson
 from django.http import HttpRequest
@@ -25,7 +28,7 @@ class JSONImportApplication(ExtApplication):
     menu = [t("app-group-setup"), t("nav-jsonimport")]
 
     @api.post("^$", access="launch", validate={"json": StringParameter(required=True)})
-    def api_import(self, request: HttpRequest, json):
+    def api_import(self, request: HttpRequest, json) -> dict[str, Any]:
         try:
             jdata = orjson.loads(json)
         except Exception as e:

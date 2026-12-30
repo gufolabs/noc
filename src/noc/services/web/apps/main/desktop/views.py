@@ -8,6 +8,7 @@
 # Python modules
 import datetime as dt
 import os
+from typing import Any
 
 # Third-party modules
 from django.http import HttpRequest
@@ -62,7 +63,7 @@ class DesktopApplication(ExtApplication):
         return config.language.value
 
     @api.get("^settings/$", access=True)
-    def api_settings(self, request: HttpRequest):
+    def api_settings(self, request: HttpRequest) -> dict[str, Any]:
         cp = CPClient()
         if request.user.is_authenticated():
             enable_search = Permission.has_perm(request.user, "main:search:launch")
@@ -148,7 +149,7 @@ class DesktopApplication(ExtApplication):
         return request.user.is_authenticated()
 
     @api.get("^user_settings/$", access=PermitLogged())
-    def api_user_settings(self, request: HttpRequest):
+    def api_user_settings(self, request: HttpRequest) -> dict[str, Any]:
         """
         Get user settings
         """

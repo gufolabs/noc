@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.models.phonenumber import PhoneNumber
 from noc.models.phonerange import PhoneRange
@@ -18,7 +21,7 @@ class PhoneRangeCard(BaseCard):
     default_template_name = "phonerange"
     model = PhoneRange
 
-    def get_data(self):
+    def get_data(self) -> dict[str, Any]:
         # Resource groups
         # Service groups (i.e. server)
         static_services = set(self.object.static_service_groups)

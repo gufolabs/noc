@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from django.http import HttpRequest
 
@@ -40,7 +43,7 @@ class AccountApplication(ExtApplication):
         access="launch",
         validate={"name": StringParameter(), "password": StringParameter(required=False)},
     )
-    def api_attach_account(self, request: HttpRequest, name, password):
+    def api_attach_account(self, request: HttpRequest, name, password) -> dict[str, Any]:
         c = CPClient()
         if c.has_account():
             self.response_forbidden()
@@ -73,7 +76,7 @@ class AccountApplication(ExtApplication):
         language=None,
         *args,
         **kwargs,
-    ):
+    ) -> dict[str, Any]:
         industries = [k[4:] for k in kwargs if k.startswith("ind_") and kwargs[k]]
         c = CPClient()
         if c.has_account():
@@ -126,7 +129,7 @@ class AccountApplication(ExtApplication):
     )
     def api_save_system(
         self, request: HttpRequest, name, type=None, description=None, *args, **kwargs
-    ):
+    ) -> dict[str, Any]:
         c = CPClient()
         if c.has_system():
             try:

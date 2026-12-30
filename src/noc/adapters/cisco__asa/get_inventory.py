@@ -52,7 +52,7 @@ class Script(BaseGetInventory[CiscoASAProfile]):
             )
         return objects
 
-    def get_type(self, name, pid, descr, lo):
+    def get_type(self, name, pid, descr, lo) -> tuple[str | None, str | None, str | None]:
         """
         Get type, number and part_no
         """

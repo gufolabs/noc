@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from django.http import HttpRequest
 
@@ -15,11 +18,11 @@ class LogPlugin(InvPlugin):
     name = "log"
     js = "NOC.inv.inv.plugins.log.LogPanel"
 
-    def get_data(self, request: HttpRequest, o):
+    def get_data(self, request: HttpRequest, object) -> dict[str, Any]:
         return {
-            "id": str(o.id),
-            "name": o.name,
-            "model": o.model.name,
+            "id": str(object.id),
+            "name": object.name,
+            "model": object.model.name,
             "log": [
                 {
                     "ts": x.ts.isoformat(),
@@ -29,6 +32,6 @@ class LogPlugin(InvPlugin):
                     "op": x.op,
                     "message": x.message,
                 }
-                for x in o.get_log()
+                for x in object.get_log()
             ],
         }

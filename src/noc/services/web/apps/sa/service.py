@@ -304,7 +304,7 @@ class ServiceApplication(WatchMixin, CapsApiMixin, StateMixin, ExtDocApplication
         i_type: str,
         name: str | None = None,
         fqdn: str | None = None,
-    ):
+    ) -> dict[str, Any]:
         o = self.get_object_or_404(Service, id=sid)
         try:
             i_type = InstanceType(i_type)

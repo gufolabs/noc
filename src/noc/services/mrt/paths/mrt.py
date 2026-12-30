@@ -8,7 +8,7 @@
 # Python modules
 import asyncio
 import logging
-from typing import Annotated
+from typing import Annotated, Any
 
 # Third-party modules
 import orjson
@@ -41,7 +41,9 @@ async def _write_chunk(obj):
     return data_str
 
 
-async def _run_script(current_user, oid, script, args, span_id: int = 0, bi_id=None):
+async def _run_script(
+    current_user, oid, script, args, span_id: int = 0, bi_id=None
+) -> dict[str, Any]:
     service = get_service()
     with Span(
         server="MRT",

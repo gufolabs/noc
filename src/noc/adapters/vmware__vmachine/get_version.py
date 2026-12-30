@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.adapters.get_version import IGetVersion
 from noc.core.error import ERR_CLI_AUTH_FAILED, NOCError
@@ -17,7 +20,7 @@ class Script(VIMScript):
     cache = True
     interface = IGetVersion
 
-    def execute_controller(self, hid: int | None):
+    def execute_controller(self, hid: int | None) -> dict[str, Any]:
         vm = self.vim.get_vm_by_id(hid)
         return {
             "vendor": "VMWare",

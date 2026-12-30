@@ -19,7 +19,7 @@ class Script(VIMScript):
     cache = True
     interface = IGetVersion
 
-    def execute_cli(self, **kwargs: Any):
+    def execute_cli(self, **kwargs: Any) -> dict[str, Any]:
         v = self.vim.content.about
         return {
             "vendor": "VMWare",

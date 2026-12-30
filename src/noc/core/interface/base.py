@@ -9,7 +9,6 @@
 from typing import Any, cast
 
 # NOC modules
-from noc.core.checkers.base import CheckResult
 from noc.core.interface.parameter import BaseParameter as Parameter
 
 from .schema import from_annotation
@@ -183,7 +182,7 @@ class BaseInterface[T = Any](metaclass=BaseInterfaceMetaclass):
         """Convert check args to script param"""
         return {}
 
-    def clean_check_result(self, check: Any, result: Any) -> CheckResult:
+    def clean_check_result(self, check: Any, result: Any) -> dict[str, Any]:
         """"""
         msg = "Check not supported with script"
         raise NotImplementedError(msg)

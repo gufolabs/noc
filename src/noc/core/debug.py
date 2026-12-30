@@ -69,7 +69,9 @@ if config.features.sentry:
         )
 
 
-def get_lines_from_file(filename, lineno, context_lines, loader=None, module_name=None):
+def get_lines_from_file(
+    filename, lineno, context_lines, loader=None, module_name=None
+) -> tuple[int | None, list[str], str | None, list[str]]:
     """
     Returns context_lines before and after lineno from file.
     Returns (pre_context_lineno, pre_context, context_line, post_context).

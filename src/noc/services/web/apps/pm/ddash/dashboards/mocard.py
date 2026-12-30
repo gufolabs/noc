@@ -8,6 +8,7 @@
 # Third-Party modules
 # Python modules
 import json
+from typing import Any
 
 # NOC modules
 from noc.models.interface import Interface
@@ -23,7 +24,7 @@ class MOCardDashboard(MODashboard):
     name = "mocard"
     template = "dash_mo_card.j2"
 
-    def resolve_object_data(self, object):
+    def resolve_object_data(self, object) -> dict[str, Any]:
         if self.extra_template is None:
             return {
                 "object_metrics": [],
@@ -168,7 +169,7 @@ class MOCardDashboard(MODashboard):
             "extra_vars": data,
         }
 
-    def get_context(self):
+    def get_context(self) -> dict[str, Any]:
         return {
             "port_types": self.object_data["port_types"],
             "object_metrics": self.object_data["object_metrics"],

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.clickhouse.fields import StringField, UInt64Field
 from noc.core.clickhouse.model import DictionaryModel
@@ -33,7 +36,7 @@ class ManagedObject(DictionaryModel):
     project = StringField()
 
     @classmethod
-    def extract(cls, item: ManagedObjectModel):
+    def extract(cls, item: ManagedObjectModel) -> dict[str, Any]:
         return {
             "id": item.id,
             "name": ch_escape(item.name),

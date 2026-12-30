@@ -261,7 +261,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
             data["mappings"] = [m.get_object_form(o) for m in o.iter_remote_mappings()]
         return data
 
-    def instance_to_dict_list(self, o: ManagedObject, fields=None):
+    def instance_to_dict_list(self, o: ManagedObject, fields=None) -> dict[str, Any]:
         """ """
         if not o.is_managed or not o.object_profile.enable_ping:
             ostate = "disabled"
@@ -1011,7 +1011,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         return r
 
     @api.post(r"^(?P<id>\d+)/scripts/(?P<name>[^/]+)/$", access="script")
-    def api_run_script(self, request: HttpRequest, id, name):
+    def api_run_script(self, request: HttpRequest, id, name) -> dict[str, Any]:
         o = self.get_object_or_404(ManagedObject, id=id)
         if not o.has_access(request.user):
             return {"error": "Access denied"}
@@ -1025,7 +1025,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         return {"result": result}
 
     @api.post(r"^(?P<id>\d+)/console/$", access="console")
-    def api_console_command(self, request: HttpRequest, id):
+    def api_console_command(self, request: HttpRequest, id) -> dict[str, Any]:
         o = self.get_object_or_404(ManagedObject, id=id)
         if not o.has_access(request.user):
             return {"error": "Access denied"}
@@ -1080,7 +1080,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
             )
         },
     )
-    def api_update_mappings(self, request: HttpRequest, id, mappings):
+    def api_update_mappings(self, request: HttpRequest, id, mappings) -> dict[str, Any]:
         o = self.get_object_or_404(ManagedObject, id=id)
         mappings = {m["remote_system"]: m["remote_id"] for m in mappings}
         try:

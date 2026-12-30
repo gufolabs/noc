@@ -7,6 +7,7 @@
 
 # Python modules
 import operator
+from typing import Any
 
 # NOC modules
 from noc.models.activealarm import ActiveAlarm
@@ -25,7 +26,7 @@ class L2DomainCard(BaseCard):
     def get_object(self, id):
         return L2Domain.objects.get(id=id)
 
-    def get_data(self):
+    def get_data(self) -> dict[str, Any]:
         # Calculate contained objects
         objects = []
         for mo in self.object.managed_objects.filter(is_managed=True):

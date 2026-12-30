@@ -7,6 +7,7 @@
 
 # Python modules
 import logging
+from typing import Any
 
 # Third-party modules
 import orjson
@@ -45,7 +46,7 @@ class AuditTrailApplication(ExtApplication):
         except AssertionError:
             return smart_text(o.object)
 
-    def instance_to_dict(self, o):
+    def instance_to_dict(self, o) -> dict[str, Any]:
         return {
             "timestamp": o["timestamp"],
             "user": o["user"],

@@ -72,7 +72,7 @@ class Script(BaseGetInventory[CiscoIOSProfile]):
     rx_stack1 = re.compile(r"StackPort\d+/(?P<number>\d+)$")
     rx_stack_switch = re.compile(r"^Switch (\d+)\s*$")
 
-    slot_id = 0
+    slot_id: int | str | None = 0
 
     IGNORED_SERIAL = {"H22L714"}
 
@@ -256,7 +256,7 @@ class Script(BaseGetInventory[CiscoIOSProfile]):
         except self.CLISyntaxError:
             return None, None, None, None
 
-    def get_type(self, name, pid, descr, lo):
+    def get_type(self, name, pid, descr, lo) -> tuple[str | None, int | str | None, str | None]:
         """
         Get type, number and part_no
         """

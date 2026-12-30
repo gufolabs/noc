@@ -7,6 +7,7 @@
 
 # Python modules
 from functools import partial
+from typing import Any
 
 # Third-party modules
 from django.contrib.postgres.fields import ArrayField
@@ -273,7 +274,7 @@ def on_delete_check(
             return
         yield from model.objects.filter(name__startswith=f"noc::{category}::{instance.name}::")
 
-    def get_related_query(o, model, field):
+    def get_related_query(o, model, field) -> dict[str, Any]:
         """
         Prepare query for request related objects
         Returns:

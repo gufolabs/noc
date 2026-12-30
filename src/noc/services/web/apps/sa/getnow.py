@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.dateutils import humanize_distance
 from noc.core.i18n import t
@@ -21,14 +24,14 @@ class GetNowApplication(ObjectListApplication):
     menu = t("nav-getnow")
     icon = "icon_monitor"
 
-    def instance_to_dict(self, mo, fields=None):
+    def instance_to_dict(self, o, fields=None) -> dict[str, Any]:
         job = Job.get_job_data(
             "discovery",
             jcls="noc.services.discovery.jobs.box.job.BoxDiscoveryJob",
-            key=mo.id,
-            pool=mo.pool.name,
+            key=o.id,
+            pool=o.pool.name,
         )
-        last_update = mo.config.get_revisions(reverse=True)
+        last_update = o.config.get_revisions(reverse=True)
         if last_update:
             last_update = humanize_distance(last_update[0].ts)
         last_success = "--"
@@ -37,9 +40,9 @@ class GetNowApplication(ObjectListApplication):
             last_success = humanize_distance(job["last"]) if "last" in job else "--"
             last_status = job.get("ls", None)
         return {
-            "id": str(mo.id),
-            "name": mo.name,
-            "profile_name": mo.profile.name,
+            "id": str(o.id),
+            "name": o.name,
+            "profile_name": o.profile.name,
             "last_success": last_success,
             "status": job["s"] if job else "--",
             "last_status": last_status,

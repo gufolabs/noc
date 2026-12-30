@@ -87,7 +87,7 @@ class BaseCard:
                 raise self.NotFoundError from e
         return None
 
-    def get_data(self) -> dict[str, Any]:
+    def get_data(self) -> dict[str, Any] | None:
         """
         Returns template data
         """
@@ -134,7 +134,8 @@ class BaseCard:
         template = self.get_template()
         if template:
             data = self.get_data()
-            return template.render(**data)
+            if data is not None:
+                return template.render(**data)
         return None
 
     @classmethod

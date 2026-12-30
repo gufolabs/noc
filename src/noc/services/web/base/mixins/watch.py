@@ -5,8 +5,11 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
-from django.http import HttpRequest
+from django.http import HttpRequest, HttpResponse
 
 # NOC modules
 from noc.core.adapters.base import BooleanParameter, DictListParameter, StringParameter
@@ -183,7 +186,7 @@ class WatchMixin:
     )
     def api_unsubscribe_group(
         self: WebAppHost, request: HttpRequest, object_id: str, group_id: str
-    ):
+    ) -> dict[str, Any] | HttpResponse:
         """
         Unsubscribe current user from object notifications
         """
@@ -201,7 +204,9 @@ class WatchMixin:
         r"^(?P<object_id>[^/]+)/object_subscription/(?P<group_id>\d+)/suppress/$",
         access="update_subscription",
     )
-    def api_suppress_group(self: WebAppHost, request: HttpRequest, object_id: str, group_id: str):
+    def api_suppress_group(
+        self: WebAppHost, request: HttpRequest, object_id: str, group_id: str
+    ) -> dict[str, Any] | HttpResponse:
         """
         Suppress object notifications for current user
         """

@@ -72,7 +72,7 @@ class MapApplication(ExtApplication):
     ST_MAINTENANCE = 32  # Maintenance bit
 
     @api.get(r"^(?P<gen_type>\w+)/(?P<gen_id>[0-9a-f]{24}|\d+)/data/$", access="read")
-    def api_data(self, request: HttpRequest, gen_type, gen_id):
+    def api_data(self, request: HttpRequest, gen_type, gen_id) -> dict[str, Any] | None:
         """
         Return data for render map
         """
@@ -106,7 +106,7 @@ class MapApplication(ExtApplication):
 
     # Inspectors
 
-    def inspector_managedobject(self, request: HttpRequest, id, mo_id):
+    def inspector_managedobject(self, request: HttpRequest, id, mo_id) -> dict[str, Any]:
         # segment = self.get_object_or_404(NetworkSegment, id=id)
         if is_objectid(id):
             segment = NetworkSegment.get_by_id(str(id))
@@ -131,7 +131,7 @@ class MapApplication(ExtApplication):
             "console_url": f"{s}://{object.address}/",
         }
 
-    def inspector_objectgroup(self, request: HttpRequest, id, rg_id):
+    def inspector_objectgroup(self, request: HttpRequest, id, rg_id) -> dict[str, Any]:
         object = self.get_object_or_404(ResourceGroup, id=rg_id)
         return {
             "id": str(object.id),
@@ -141,7 +141,7 @@ class MapApplication(ExtApplication):
             "external_segment": {},
         }
 
-    def inspector_objectsegment(self, request: HttpRequest, id, rg_id):
+    def inspector_objectsegment(self, request: HttpRequest, id, rg_id) -> dict[str, Any]:
         object = self.get_object_or_404(NetworkSegment, id=rg_id)
         return {
             "id": str(object.id),

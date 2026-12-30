@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from django.http import HttpRequest
 
@@ -25,7 +28,7 @@ class RunCommandsApplication(ExtApplication):
 
     implied_permissions = {"launch": ["sa:objectlist:read"]}
 
-    def get_launch_info(self, request: HttpRequest):
+    def get_launch_info(self, request: HttpRequest) -> dict[str, Any]:
         """
         Return Alias to ManagedObject
         """

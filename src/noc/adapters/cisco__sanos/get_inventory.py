@@ -25,7 +25,7 @@ class Script(BaseGetInventory[CiscoSANOSProfile]):
         re.MULTILINE | re.DOTALL,
     )
 
-    def get_type(self, name, pid, descr):
+    def get_type(self, name, pid, descr) -> tuple[str | None, str | None, str | None]:
         """
         Get type, number and part_no
         """

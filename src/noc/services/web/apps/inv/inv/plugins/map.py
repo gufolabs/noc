@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from django.http import Http404, HttpRequest
 
@@ -83,7 +86,7 @@ class MapPlugin(InvPlugin):
                 return p
             p = p.parent
 
-    def get_data(self, request: HttpRequest, o):
+    def get_data(self, request: HttpRequest, object) -> dict[str, Any]:
         layers = [
             {
                 "name": layer.name,
@@ -101,18 +104,18 @@ class MapPlugin(InvPlugin):
             }
             for layer in Layer.objects.order_by("zindex")
         ]
-        x, y = o.get_data_tuple("geopoint", ("x", "y"))
+        x, y = object.get_data_tuple("geopoint", ("x", "y"))
         if x is None or y is None:
-            p = self.get_parent(o)
+            p = self.get_parent(object)
             if p:
                 x, y = p.get_data_tuple("geopoint", ("x", "y"))
         # Feed result
         return {
-            "id": str(o.id),
-            "zoom": map.get_default_zoom(o.get_data("geopoint", "layer"), object=o),
+            "id": str(object.id),
+            "zoom": map.get_default_zoom(object.get_data("geopoint", "layer"), object=object),
             "x": x if x is not None else config.web.map_lon,
             "y": y if y is not None else config.web.map_lat,
-            "layer": o.get_data("geopoint", "layer"),
+            "layer": object.get_data("geopoint", "layer"),
             "layers": layers,
             "add_menu": self.get_add_menu(),
         }

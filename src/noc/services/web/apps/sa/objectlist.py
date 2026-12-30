@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from django.db.models import Q as d_Q
 from django.http import HttpRequest
@@ -117,7 +120,7 @@ class ObjectListApplication(ExtApplication):
             queryset = queryset.extra(where=jp_clauses)
         return queryset
 
-    def instance_to_dict(self, o, fields=None):
+    def instance_to_dict(self, o, fields=None) -> dict[str, Any]:
         return {
             "id": str(o.id),
             "name": o.name,

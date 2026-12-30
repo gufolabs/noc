@@ -38,7 +38,7 @@ class VIM:
             return self.script.controller.address
         return self.script.credentials["address"]
 
-    def get_args(self):
+    def get_args(self) -> dict[str, Any]:
         if self.script.controller:
             return {
                 "host": self.script.controller.address,

@@ -108,7 +108,7 @@ class BaseParameter:
         except ValueError as e:
             raise ValidationError(e) from e
 
-    def get_form_field(self, label=None):
+    def get_form_field(self, label=None) -> dict[str, Any]:
         """
         Get appropriative form field
         """

@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.core.clickhouse.fields import StringField, UInt64Field
 from noc.core.clickhouse.model import DictionaryModel
@@ -28,7 +31,7 @@ class SLAProbe(DictionaryModel):
     service = UInt64Field()
 
     @classmethod
-    def extract(cls, item: SLAProbeModel):
+    def extract(cls, item: SLAProbeModel) -> dict[str, Any]:
         return {
             "bi_id": item.bi_id,
             "name": item.name,

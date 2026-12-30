@@ -9,6 +9,7 @@
 import datetime as dt
 import operator
 from collections import defaultdict
+from typing import Any
 
 # Third-party modules
 from django.db.models import Q
@@ -50,7 +51,7 @@ class ManagedObjectCard(BaseCard):
         return self.object.object_profile.card or "managedobject"
 
     # get data function
-    def get_data(self):
+    def get_data(self) -> dict[str, Any] | None:
         def get_container_path(self):
             # Get container path
             if not self.object:

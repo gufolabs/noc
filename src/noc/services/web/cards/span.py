@@ -8,6 +8,7 @@
 # Python modules
 import datetime as dt
 import operator
+from typing import Any
 
 # NOC modules
 from noc.core.clickhouse.connect import connection
@@ -55,7 +56,7 @@ class SpanCard(BaseCard):
 
     GRAPH_WIDTH = 400
 
-    def get_data(self):
+    def get_data(self) -> dict[str, Any]:
         # Get span data
         ch = connection()
         data = [

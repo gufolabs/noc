@@ -39,7 +39,7 @@ class Script(BaseGetCopperTDRDiag[DLinkDxSProfile]):
     )
     variance = 0
 
-    def parce_pair(self, pair, status, distance=None):
+    def parce_pair(self, pair, status, distance=None) -> dict[str, Any]:
         pair = int(pair)
         if status == "OK":
             st = "T"

@@ -170,7 +170,7 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
             r.append(v.group("patch_version"))
         return r
 
-    def parse_version(self, v):
+    def parse_version(self, v) -> tuple[str | None, str | None, str | None]:
         match_re_list = [
             self.rx_ver,
             self.rx_ver_snmp_cx_ex_atn,  # More specific OID

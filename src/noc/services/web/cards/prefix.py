@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # NOC modules
 from noc.models.ipaddress import IPAddress
 from noc.models.prefix import Prefix
@@ -19,7 +22,7 @@ class PrefixCard(BaseCard):
 
     SOURCES = {"M": "Manual", "i": "Interface", "w": "Whois", "n": "Neighbor"}
 
-    def get_data(self):
+    def get_data(self) -> dict[str, Any]:
         # Build upwards path
         path = []
         current = self.object.parent

@@ -10,7 +10,7 @@ import bisect
 import codecs
 import itertools
 from io import StringIO
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 # Third-party modules
 import orjson
@@ -138,7 +138,7 @@ class Beef:
         self.cli_encoding = self.get_or_die(data, "cli_encoding")
         self._cli_decoder = getattr(self, f"cli_decode_{self.cli_encoding}")
 
-    def get_data(self, decode: bool = False):
+    def get_data(self, decode: bool = False) -> dict[str, Any]:
         return {
             "version": "1",
             "uuid": self.uuid,

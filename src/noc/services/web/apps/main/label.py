@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import Any
 
 # Third-party modules
 from django.http import HttpRequest
@@ -89,7 +90,7 @@ class LabelApplication(ExtDocApplication):
         return super().clean(data)
 
     @api.get("^ac_lookup/", access=True)
-    def api_ac_lookup(self, request: HttpRequest):
+    def api_ac_lookup(self, request: HttpRequest) -> dict[str, Any]:
         """
         Legacy AutoCompleteTags widget support
         """
