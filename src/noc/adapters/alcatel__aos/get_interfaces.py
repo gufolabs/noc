@@ -335,12 +335,12 @@ class Script(BaseGetInterfaces[AlcatelAOSProfile]):
             if ":" in ip:
                 ip_interfaces = "ipv6_addresses"
                 enabled_afi.append("IPv6")
-                ip = IPv6(ip, netmask=match.group("mask")).prefix
+                ip = IPv6(ip, netmask=match.group("mask")).prefix_str
                 ip_list = [ip]
             else:
                 ip_interfaces = "ipv4_addresses"
                 enabled_afi.append("IPv4")
-                ip = IPv4(ip, netmask=match.group("mask")).prefix
+                ip = IPv4(ip, netmask=match.group("mask")).prefix_str
                 ip_list = [ip]
             vlan = match.group("vlan")
             # a_stat = "UP"

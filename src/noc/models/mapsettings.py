@@ -215,15 +215,15 @@ class MapSettings(ModelIdMixin, Document):
         q = Q(gen_type=gen_type, gen_id=gen_id)
         if kwargs:
             q |= Q(gen_type=gen_type, gen_params=kwargs)
-        settings = cast("Self", MapSettings.objects.filter(q).first())
-        if settings:
-            logger.info("[%s|%s|%s] Using stored positions", gen_type, gen_id, kwargs)
+        settings = MapSettings.objects.filter(q).first()
+        if settings is None:
+            logger.info("[%s|%s|%s] Create new settings", gen_type, gen_id, kwargs)
+            settings = cls(gen_type=gen_type, gen_id=gen_id, nodes=[], links=[])
+            if kwargs:
+                settings.gen_params = kwargs.copy()
             return settings
-        logger.info("[%s|%s|%s] Create new settings", gen_type, gen_id, kwargs)
-        settings = cls(gen_type=gen_type, gen_id=gen_id, nodes=[], links=[])
-        if kwargs:
-            settings.gen_params = kwargs.copy()
-        return settings
+        logger.info("[%s|%s|%s] Using stored positions", gen_type, gen_id, kwargs)
+        return cast("Self", settings)
 
     def is_change_layout(self, topology: TopologyBase) -> bool:
         """

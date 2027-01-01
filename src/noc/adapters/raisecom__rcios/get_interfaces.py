@@ -79,7 +79,7 @@ class Script(BaseGetInterfaces[RaisecomRCIOSProfile]):
             if match.group("ipv6_addr"):
                 ip = match.group("ipv6_addr")
                 netmask = match.group("ipv6_mask")
-                ip = IPv6(ip, netmask=match.group("ipv6_mask")).prefix
+                ip = IPv6(ip, netmask=match.group("ipv6_mask")).prefix_str
                 ip_list = [ip]
                 s0["ipv6_addresses"] = ip_list
                 s0["enabled_afi"].append("IPv6")

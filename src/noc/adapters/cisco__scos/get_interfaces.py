@@ -109,4 +109,4 @@ class Script(BaseGetInterfaces[CiscoSCOSProfile]):
             return None
         match = self.rx_ip.match(v)
         if match:
-            return [IPv4(match.group("ip"), netmask=match.group("mask")).prefix]
+            return [IPv4(match.group("ip"), netmask=match.group("mask")).prefix_str]

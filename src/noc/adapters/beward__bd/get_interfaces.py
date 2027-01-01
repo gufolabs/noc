@@ -42,7 +42,7 @@ class Script(BaseGetInterfaces[BewardBDProfile]):
         mac = r["root.Network.eth0.MACAddress"]
         ip = r["root.Network.eth0.IPAddress"]
         mask = r["root.Network.eth0.SubnetMask"]
-        ip_addr = IPv4(ip, netmask=mask).prefix
+        ip_addr = IPv4(ip, netmask=mask).prefix_str
 
         iface = {
             "name": ifname,

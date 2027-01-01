@@ -91,7 +91,7 @@ class Script(BaseGetInterfaces[CiscoASAProfile]):
                 }
                 match = self.rx_ip.search(s)
                 if match:
-                    ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix
+                    ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix_str
                     sub["ipv4_addresses"] = [ip]
                     sub["enabled_afi"].append("IPv4")
                 match = self.rx_vlan.search(s)

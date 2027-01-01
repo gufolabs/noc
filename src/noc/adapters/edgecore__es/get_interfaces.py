@@ -127,7 +127,7 @@ class Script(BaseGetInterfaces[EdgeCoreESProfile]):
                 if match:
                     ip = match.group("ip")
                     mask = match.group("mask")
-                    ip_addr.append(IPv4(ip, netmask=mask).prefix)
+                    ip_addr.append(IPv4(ip, netmask=mask).prefix_str)
 
                 if ls.strip().startswith("Split"):
                     if not ip_addr:
@@ -171,7 +171,7 @@ class Script(BaseGetInterfaces[EdgeCoreESProfile]):
                     if match:
                         ip = match.group("ip")
                         mask = match.group("mask")
-                        ip_addr = [IPv4(ip, netmask=mask).prefix]
+                        ip_addr = [IPv4(ip, netmask=mask).prefix_str]
                         type = "SVI"
                         enabled_afi = ["IPv4"]
                         vlan_ids = [int(namesviif[5:])]
@@ -204,7 +204,7 @@ class Script(BaseGetInterfaces[EdgeCoreESProfile]):
                     ip = match.group("ip")
                     mask = match.group("mask")
                     namesviif = match.group("name")
-                    ip_addr = IPv4(ip, netmask=mask).prefix
+                    ip_addr = IPv4(ip, netmask=mask).prefix_str
                     status = "Up"
                     type = "SVI"
                     enabled_afi = ["IPv4"]

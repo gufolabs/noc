@@ -77,7 +77,7 @@ class ReportSummary(SimpleReport):
                     ("Average allocated mask", avg_allocated_mask, ""),
                 ]
             return self.from_dataset(
-                title=t("title-summary-for-vrf", vrf=vrf.name, afi=afi, prefix=p.prefix),
+                title=t("title-summary-for-vrf", vrf=vrf.name, afi=afi, prefix=p.prefix_str),
                 columns=[
                     "",
                     TableColumn(t("header-size"), format="numeric", align="right"),

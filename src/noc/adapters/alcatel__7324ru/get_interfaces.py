@@ -36,7 +36,7 @@ class Script(BaseGetInterfaces[Alcatel7324RUProfile]):
         sys_mac = self.cli("sys info show")
         mac = self.rx_mac.findall(sys_mac)[0]
         vl = mgmt_vlan.splitlines()[0].split(":")[1].strip()
-        ip = [IPv4(parse_table(ipif)[0][1], netmask=parse_table(ipif)[0][2]).prefix]
+        ip = [IPv4(parse_table(ipif)[0][1], netmask=parse_table(ipif)[0][2]).prefix_str]
         i = [
             {
                 "admin_status": True,

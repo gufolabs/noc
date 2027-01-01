@@ -86,7 +86,7 @@ class Script(BaseGetInterfaces[OpticinOSProfile]):
             match = self.rx_ip_mask.search(ls)
             if match:
                 mask = match.group("mask")
-                ip_addr.append(IPv4(ip, netmask=mask).prefix)
+                ip_addr.append(IPv4(ip, netmask=mask).prefix_str)
             match = self.rx_ip_mac.search(ls)
             if match:
                 mac_svi = MACAddressParameter().clean(match.group("mac"))

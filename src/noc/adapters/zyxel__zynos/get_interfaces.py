@@ -81,7 +81,7 @@ class Script(BaseGetInterfaces[ZyxelZyNOSProfile]):
         except self.CLISyntaxError:
             return set()
         return {
-            IPv4(match.group("ip"), netmask=match.group("mask")).prefix
+            IPv4(match.group("ip"), netmask=match.group("mask")).prefix_str
             for match in self.rx_rip_status.finditer(v)
             if match.group("direction").lower() != "none"
         }
@@ -185,7 +185,7 @@ class Script(BaseGetInterfaces[ZyxelZyNOSProfile]):
         ipifarr = {}
         for match in self.rx_ipif.finditer(self.cli("show ip")):
             vid = int(match.group("vid"))
-            ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix
+            ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix_str
             if vid not in ipifarr:
                 ipifarr[vid] = [ip]
             else:
