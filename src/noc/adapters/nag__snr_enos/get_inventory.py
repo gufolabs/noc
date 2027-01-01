@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import cast
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -51,8 +51,8 @@ class Script(BaseGetInventory[NAGSNReNOSProfile]):
         "Dec": "12",
     }
 
-    def execute_cli(self, **kwargs) -> list[GetInventory]:
-        r = []
+    def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
+        r: list[GetInventory] = []
         s = self.scripts.get_version()
         serial = self.capabilities.get("Chassis | Serial Number")
         revision = self.capabilities.get("Chassis | HW Version")
@@ -60,17 +60,20 @@ class Script(BaseGetInventory[NAGSNReNOSProfile]):
         vendor = s["vendor"]
         if self.is_foxgate_cli:
             r = [
-                {
-                    "type": "CHASSIS",
-                    "vendor": vendor,
-                    "part_no": part_no,
-                    "revision": revision,
-                    "serial": serial,
-                    "description": "",
-                }
+                cast(
+                    "GetInventory",
+                    {
+                        "type": "CHASSIS",
+                        "vendor": vendor,
+                        "part_no": [part_no],
+                        "revision": str(revision),
+                        "serial": str(serial),
+                        "description": "",
+                    },
+                )
             ]
-            r += self.get_transceivers(1)
-            return cast("list[GetInventory]", r)
+        r += self.get_transceivers(1)
+        return r
         try:
             slot = self.cli("show slot")
         except self.CLISyntaxError:
@@ -79,32 +82,38 @@ class Script(BaseGetInventory[NAGSNReNOSProfile]):
             mfg_date = match.group("mfg_date")
             date = mfg_date.replace("/", "-")
             r.append(
-                {
-                    "type": "CHASSIS",
-                    "number": slot_id,
-                    "vendor": vendor,
-                    "mfg_date": date,
-                    "part_no": part_no,
-                    "revision": match.group("hardware"),
-                    "serial": match.group("serial"),
-                    "description": "",
-                }
+                cast(
+                    "GetInventory",
+                    {
+                        "type": "CHASSIS",
+                        "number": str(slot_id),
+                        "vendor": vendor,
+                        "mfg_date": date,
+                        "part_no": [part_no],
+                        "revision": str(match.group("hardware")),
+                        "serial": str(match.group("serial")),
+                        "description": "",
+                    },
+                )
             )
             r += self.get_transceivers(slot_id)
         # Some devices do not have `show slot` command
         if not r:
             r = [
-                {
-                    "type": "CHASSIS",
-                    "vendor": vendor,
-                    "part_no": part_no,
-                    "revision": revision,
-                    "serial": serial,
-                    "description": "",
-                }
+                cast(
+                    "GetInventory",
+                    {
+                        "type": "CHASSIS",
+                        "vendor": vendor,
+                        "part_no": [part_no],
+                        "revision": str(revision),
+                        "serial": str(serial),
+                        "description": "",
+                    },
+                )
             ]
             r += self.get_transceivers(1)
-        return cast("list[GetInventory]", r)
+        return r
 
     def convert_t_data_to_speed(self, mbd: int, description: str = "") -> str:
         speed = "0"

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -76,12 +76,15 @@ class Script(BaseGetLACPNeighbors[QtechQSW2800Profile]):
                 )
 
             r.append(
-                {
-                    "lag_id": int(pc_name),
-                    "interface": "Port-Channel" + pc_name,
-                    "system_id": out["lacp"]["System ID"].split(",")[1],
-                    "bundle": bundle,
-                }
+                cast(
+                    "GetLACPNeighbors",
+                    {
+                        "lag_id": int(pc_name),
+                        "interface": "Port-Channel" + pc_name,
+                        "system_id": out["lacp"]["System ID"].split(",")[1],
+                        "bundle": bundle,
+                    },
+                )
             )
             first = True
 

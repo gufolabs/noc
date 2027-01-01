@@ -9,7 +9,11 @@
 from typing import Any, cast
 
 # NOC modules
-from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
+from noc.core.adapters.get_lacp_neighbors import (
+    BaseGetLACPNeighbors,
+    GetLACPNeighbors,
+    GetLACPNeighborsBundle,
+)
 from noc.core.text import parse_table
 
 from .profile import EltexMES5448Profile
@@ -23,7 +27,7 @@ class Script(BaseGetLACPNeighbors[EltexMES5448Profile]):
         if not p:
             return []
         mac = self.scripts.get_chassis_id()[0]["first_chassis_mac"]
-        r = []
+        r: list[GetLACPNeighbors] = []
         for i in parse_table(self.cli("show lacp partner all")):
             if i[2] == "00:00:00:00:00:00":
                 continue
@@ -37,7 +41,7 @@ class Script(BaseGetLACPNeighbors[EltexMES5448Profile]):
             found = False
             for iface in r:
                 if iface["lag_id"] == i[3]:
-                    iface["bundle"].append(bundle)
+                    iface["bundle"].append(cast("GetLACPNeighborsBundle", bundle))
                     found = True
                     break
             if not found:
@@ -45,15 +49,18 @@ class Script(BaseGetLACPNeighbors[EltexMES5448Profile]):
                     for member in iface["members"]:
                         if member == i[0]:
                             r.append(
-                                {
-                                    "lag_id": i[3],  # XXX check this
-                                    "interface": iface["interface"],
-                                    "system_id": mac,
-                                    "bundle": [bundle],
-                                }
+                                cast(
+                                    "GetLACPNeighbors",
+                                    {
+                                        "lag_id": i[3],  # XXX check this
+                                        "interface": iface["interface"],
+                                        "system_id": mac,
+                                        "bundle": [bundle],
+                                    },
+                                )
                             )
                             found = True
                             break
                     if found:
                         break
-        return cast("list[GetLACPNeighbors]", r)
+        return r

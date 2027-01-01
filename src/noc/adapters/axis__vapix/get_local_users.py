@@ -24,7 +24,9 @@ class Script(BaseGetLocalUsers[AxisVAPIXProfile]):
         for user in users:
             if user not in self.userlist:
                 self.userlist.append(user)
-                self.r.append({"username": user, "class": userclass})
+                self.r.append(
+                    GetLocalUsersItem(username=user, **{"class": userclass, "is_active": True})
+                )
 
     def execute(self, **kwargs: Any) -> list[GetLocalUsersItem]:
         self.r: list[GetLocalUsersItem] = []
