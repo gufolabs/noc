@@ -215,7 +215,7 @@ class ObjectModel(
         for cc in ModelConnectionsCache.objects.filter(type__in=c_types, gender=og):
             yield cc.model, cc.name
 
-    def get_model_connection(self, name: str) -> ObjectModelConnection | None:
+    def get_model_connection(self, name: str | None) -> ObjectModelConnection | None:
         for c in self.connections:
             if c.name == name or (c.internal_name and c.internal_name == name):
                 return c

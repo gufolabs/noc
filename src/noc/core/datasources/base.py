@@ -166,6 +166,8 @@ class ParamInfo:
 
     def clean_nested_model(self, values: list[Any]) -> list[Any]:
         r = set()
+        if self.model is None:
+            return []
         m = get_model(self.model)
         for v in values:
             v = self.clean_model(m, v)

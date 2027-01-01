@@ -1147,9 +1147,9 @@ class CorrelatorService(BaseService):
         ts = self.parse_timestamp(req.timestamp)
         # Get alarm class
         alarm_class, event_class, managed_object, remote_system = None, None, None, None
-        if req.alarm_class:
+        if req.alarm_class is not None:
             alarm_class = AlarmClass.get_by_name(req.alarm_class)
-        if req.event:
+        if req.event and req.event.event_class is not None:
             event_class = EventClass.get_by_name(req.event.event_class)
         # Get Managed Object
         if req.managed_object:
@@ -1547,7 +1547,9 @@ class CorrelatorService(BaseService):
 
         event_id = str(e.id)
         self.logger.info("[%s] Disposing", event_id)
-        event_class = EventClass.get_by_name(e.type.event_class)
+        event_class = (
+            EventClass.get_by_name(e.type.event_class) if e.type.event_class is not None else None
+        )
         if not e.target.id:
             self.logger.info(
                 "[%s] No Managed Object for event %s, Try raise reference",

@@ -347,7 +347,10 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
                 origin = o
         # Current systems
         origin_rids = {
-            (RemoteSystem.get_by_name(d.remote_system), d.remote_id): d.ts
+            (
+                RemoteSystem.get_by_name(d.remote_system) if d.remote_system is not None else None,
+                d.remote_id,
+            ): d.ts
             for d in data
             if d.source == ETL_SOURCE
         }

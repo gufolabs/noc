@@ -83,7 +83,7 @@ class Scheduler:
         self.logger = logging.getLogger(f"scheduler.{name}")
         self.name = name
         self.collection_name = self.COLLECTION_BASE + self.name
-        self.pool = pool
+        self.pool: str | None = pool
         if pool:
             self.collection_name += f".{pool}"
         self.to_reset_running = reset_running

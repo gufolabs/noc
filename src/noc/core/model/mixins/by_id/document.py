@@ -43,7 +43,7 @@ class DocumentByIdMixin(ByIdMixin):
     """
 
     @classmethod
-    def get_by_id(cls, oid: str | ObjectId) -> Self | None:
+    def get_by_id(cls, oid: str | int | ObjectId) -> Self | None:
         """
         Return object by its id.
 
@@ -64,7 +64,7 @@ class DocumentByIdMixin(ByIdMixin):
         return r
 
     @classmethod
-    def get_by_id_uncached(cls, oid: str | ObjectId) -> Self | None:
+    def get_by_id_uncached(cls, oid: str | int | ObjectId) -> Self | None:
         """
         Return object by its id without using caches.
 

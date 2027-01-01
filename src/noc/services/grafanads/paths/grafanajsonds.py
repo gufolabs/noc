@@ -76,7 +76,7 @@ class GrafanaJsonDS(JsonDSAPI):
             for f in scope.key_fields:
                 if f.field_name not in cls.ALLOWED_KEY_FIELDS:
                     continue
-                m = get_model(f.model)
+                m = get_model(f.model or "")
                 if m.objects.count() > cls.MAX_OBJECTS:
                     payloads.append(
                         {

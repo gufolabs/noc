@@ -184,6 +184,8 @@ class RuleSet:
     @classmethod
     def resolve_resource(cls, v: VarItem, vv: dict[str, Any], managed_object: Any):
         """"""
+        if v.resource_model is None:
+            return None
         m = cast("type[NOCModel]", get_model(v.resource_model))
         x = m.get_component(managed_object=managed_object, **vv)
         if x:

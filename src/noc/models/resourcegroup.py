@@ -230,7 +230,7 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
 
     @classmethod
     def get_model_instance_ids(
-        cls, model_id: str, resource_group: str, is_client: bool = False
+        cls, model_id: str, resource_group: str | int, is_client: bool = False
     ) -> list[int | str]:
         """
         Getting model instance ids that setting ResourceGroup
@@ -521,7 +521,7 @@ class ResourceGroup(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Docume
             if so.startswith("@"):
                 # ResourceGroup expression: @<resource group name>
                 o: ResourceGroup = ResourceGroup.objects.get(name=so[1:])
-                model = get_model(o.technology.service_model)
+                model = get_model(o.technology.service_model or "")
                 oo = model.objects.filter(
                     effective_service_groups__overlap=ResourceGroup.get_nested_ids(o)
                 )
