@@ -72,7 +72,7 @@ class VLANTemplate(ModelIdMixin, DocumentByIdMixin, Document):
             for vlan in ranges_to_list(vi.vlan):
                 yield (
                     int(vlan),
-                    Template(vi.name).render({"vlan": int(vlan)}),
+                    Template(str(vi.name)).render({"vlan": int(vlan)}),
                     vi.description,
                     vi.profile,
                 )

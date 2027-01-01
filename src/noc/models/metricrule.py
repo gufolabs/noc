@@ -208,7 +208,7 @@ class MetricRule(ModelIdMixin, DocumentByIdMixin, Document):
                 a_config = action.get_config(rule_id=rule.id)
                 actions.append(
                     {
-                        "id": str(action.metric_type.id),
+                        "id": str(action.metric_type.id or 0),
                         "name": str(f"Threshold_{action.metric_type.name}"),
                         "graph_config": a_config.model_dump(),
                         "inputs": [

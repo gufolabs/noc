@@ -152,8 +152,10 @@ class NodeItem(EmbeddedDocument):
             # New settings
             gen = topo_loader[self.portal_generator](**self.get_generator_settings())
             self.portal_id = str(gen.gen_id)
+        if not self.portal_id:
+            return
         settings = MapSettings.ensure_settings(
-            self.portal_generator, str(self.portal_id), **self.get_generator_settings()
+            str(self.portal_generator), str(self.portal_id), **self.get_generator_settings() or {}
         )
         # if settings.gen_hints != self.get_generator_settings():
         # changed settings
