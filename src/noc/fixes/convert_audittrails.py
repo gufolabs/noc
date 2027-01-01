@@ -54,7 +54,7 @@ def fix():
             model = get_model(mid)
             o = None
             if model and hasattr(model, "get_by_id"):
-                o = model.get_by_id(int(row["object"]))
+                o = model.get_by_id(row["object"])
             name = str(o) if o else ""
         ts: dt.datetime = row["timestamp"].replace(microsecond=0)
         out[key].append(
