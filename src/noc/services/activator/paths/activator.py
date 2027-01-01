@@ -289,7 +289,7 @@ class ActivatorAPI(JSONRPCAPI):
             user=user,
             version=SnmpVersion.v3,
             tos=config.activator.tos,
-            timeout=int(timeout),
+            timeout=int(str(timeout)),
         )
         try:
             await session.refresh()

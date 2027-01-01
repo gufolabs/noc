@@ -227,7 +227,8 @@ class BERDecoder:
             r.append(v)
         if self.include_raw and not msg and len(r) == 2:
             # last value
-            self.raw_varbinds.append((self.last_oid, r[-1], self.oid_msg))
+            raw_msg = self.oid_msg or b""
+            self.raw_varbinds.append((self.last_oid, str(r[-1]), raw_msg))
         return r
 
     def parse_implicit(self, msg, tag):

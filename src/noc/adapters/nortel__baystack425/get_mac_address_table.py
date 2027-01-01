@@ -49,10 +49,10 @@ class Script(BaseGetMACAddressTable[NortelBayStack425Profile]):
                 skip1 = skip2 = 0
                 if vlan is not None:
                     skip1 = skip2 = 1
-                    if int(pvids.get(match.group("port1"))) == int(vlan):
+                    if pvids.get(match.group("port1")) == str(vlan):
                         skip1 = 0
                     if match.group("port2"):
-                        if int(pvids.get(match.group("port2"))) == int(vlan):
+                        if pvids.get(match.group("port2")) == str(vlan):
                             skip2 = 0
 
                 if not skip1:
@@ -85,7 +85,7 @@ class Script(BaseGetMACAddressTable[NortelBayStack425Profile]):
                     skip = 1
                 if interface is not None and match.group("port") != interface:
                     skip = 1
-                if vlan is not None and int(pvids.get(match.group("port"))) != int(vlan):
+                if vlan is not None and pvids.get(match.group("port")) != str(vlan):
                     skip = 1
                 if not skip:
                     r.append(

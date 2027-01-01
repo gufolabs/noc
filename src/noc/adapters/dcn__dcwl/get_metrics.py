@@ -183,7 +183,7 @@ class Script(GetMetricsScript):
                     units = "pkt"
                 else:
                     units = ""
-                if metric == "Interface | Speed":
+                if metric == "Interface | Speed" and iface_speed is not None:
                     self.set_metric(
                         id=(metric, [f"noc::interface::{iface}"]),
                         value=iface_speed,
@@ -293,9 +293,11 @@ class Script(GetMetricsScript):
             if data.get("channel-util") is not None:
                 self.set_metric(
                     id=("Radio | Channel | Util", [f"noc::interface::{iface}"]),
-                    value=data["channel-util"],
+                    value=float(data["channel-util"]),
                 )
                 r_metrics[iface]["channel-util"] = (27 / 100) * int(data["channel-util"].strip())
             if data.get("mode") is not None:
-                r_metrics[iface]["interface-speed"] = int(speed_dict.get(data["mode"].strip()))
+                speed = speed_dict.get(data["mode"].strip())
+                if speed is not None:
+                    r_metrics[iface]["interface-speed"] = int(speed)
         return r_metrics

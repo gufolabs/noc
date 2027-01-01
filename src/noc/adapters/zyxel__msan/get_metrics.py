@@ -48,6 +48,6 @@ class Script(GetMetricsScript):
                             labels=labels,
                             value=int(v),
                             multi=True,
-                            sensor=ssi,
+                            sensor=int(ssi),
                             units="C",
                         )

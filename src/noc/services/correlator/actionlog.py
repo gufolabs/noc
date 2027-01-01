@@ -225,14 +225,14 @@ class ActionLog:
             document_id: External document
             stub_tt_system: TT system for test cases
         """
-        if user and not isinstance(user, User):
-            user = User.get_by_id(int(user))
-        elif action.assigned:
+        if action.assigned:
             user = User.get_by_id(int(action.assigned))
-        if tt_system:
-            tt_system = TTSystem.get_by_id(tt_system)
-        elif stub_tt_system:
+        elif user:
+            user = User.get_by_id(int(user))  # ty: ignore[invalid-assignment]
+        if stub_tt_system:
             tt_system = stub_tt_system
+        elif tt_system:
+            tt_system = TTSystem.get_by_id(str(tt_system))  # ty: ignore[invalid-assignment]
         ts = started_at + dt.timedelta(seconds=action.delay)
         return cls(
             action=action.action,

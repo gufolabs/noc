@@ -9,6 +9,7 @@
 import logging
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from contextlib import suppress
 from functools import reduce
 from pathlib import Path
@@ -342,12 +343,12 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         return result
 
     @classmethod
-    def compile_match_filter(cls, *args, **kwargs):
+    def compile_match_filter(cls, *args, **kwargs) -> Callable[[Any, Any], Any]:
         # pylint: disable=undefined-variable
         """Compile arguments into version check function
         Returns callable accepting self and version hash arguments
         """
-        c = [lambda self, x, g=f: g(x) for f in args]
+        c: list[Callable[[Any, Any], Any]] = [lambda self, x, g=f: g(x) for f in args]
         for k, v in kwargs.items():
             # Split to field name and lookup operator
             if "__" in k:
@@ -402,11 +403,12 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
                 msg = f"Invalid lookup operation: {o}"
                 raise Exception(msg)
         # Combine expressions into single lambda
-        return reduce(
+        r = reduce(
             lambda x, y: lambda self, v, x=x, y=y: x(self, v) and y(self, v),  # pylint: disable=undefined-variable
             c,
             lambda self, x: True,
         )
+        return cast("Callable[[Any, Any], Any]", r)
 
     def match_version(self, *args, **kwargs):
         """Compile and evaluate a version/platform filter inline"""

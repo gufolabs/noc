@@ -13,7 +13,7 @@ from noc.models.interface import Interface
 
 class AbductDetector:
     def __init__(self) -> None:
-        self.active: dict[int, list[tuple[int, str]]] = {}
+        self.active: dict[int, list[tuple[int | float, str]]] = {}
 
     def register_up(self, ts: int, interface: Interface) -> None:
         """
@@ -42,7 +42,7 @@ class AbductDetector:
             True, if massive outage detected
         """
         mo = interface.managed_object
-        items = self.active.get(mo.id) or []
+        items: list[tuple[int | float, str]] = self.active.get(mo.id) or []
         name = interface.name
         items = [i for i in items if i[0] > ts and i[1] != name]
         items.append((ts + mo.object_profile.abduct_detection_window, name))

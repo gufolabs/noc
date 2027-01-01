@@ -351,9 +351,14 @@ class PConfPlugin(InvPlugin):
             n_slots = sum(1 for cn in obj.parent.model.connections if cn.type.uuid == H8_CT_UUID)
             cu_n = int(obj.parent_connection[2:])
             return 2 * n_slots + cu_n
-        if obj.parent and obj.parent.model.uuid == HS_UUID:
+        pc = obj.parent_connection
+        parent = obj.parent
+        if parent and parent.model.uuid == HS_UUID:
             # Half-sized card
-            return (int(obj.parent.parent_connection) - 1) * 2 + int(obj.parent_connection)
+            parent_pc = parent.parent_connection
+            if not pc or not parent_pc:
+                return 0
+            return (int(parent_pc) - 1) * 2 + int(pc)
         return (int(obj.parent_connection) - 1) * 2 + 1
 
     def iter_headless(self, obj: Object) -> Iterable[Item]:

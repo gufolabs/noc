@@ -42,7 +42,7 @@ class MySQLExtractor(SQLExtractor):
             self.logger.info("Connecting to database")
             self.connect = pymysql.connect(
                 host=str(self.config.get("MYSQL_HOST")),
-                port=int(self.config.get("MYSQL_PORT")),
+                port=int(self.config.get("MYSQL_PORT") or 3306),
                 user=str(self.config.get("MYSQL_USER")),
                 password=str(self.config.get("MYSQL_PASSWORD")),
                 db=str(self.config.get("MYSQL_DB")),

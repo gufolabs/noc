@@ -32,7 +32,7 @@ class Script(GetMetricsScript):
                 v = 0
             self.set_metric(
                 id=("Environment | Sensor Status", None),
-                labels=(f"noc::sensor::State_{sname}"),
+                labels=[f"noc::sensor::State_{sname}"],
                 value=int(v),
                 multi=True,
             )

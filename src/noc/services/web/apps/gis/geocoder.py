@@ -25,8 +25,8 @@ class GeoCoderApplication(ExtApplication):
         self, request: HttpRequest, ref=None
     ) -> dict[str, Any] | list[dict[str, str | bool | None]]:
         q = {str(k): v[0] if len(v) == 1 else v for k, v in request.GET.lists()}
-        limit = int(q.get(self.limit_param, 0))
-        start = int(q.get(self.start_param, 0))
+        limit = int(str(q.get(self.limit_param, 0)))
+        start = int(str(q.get(self.start_param, 0)))
         fmt = q.get(self.format_param)
         query = q.get(self.query_param)
         scope = config.geocoding.ui_geocoder

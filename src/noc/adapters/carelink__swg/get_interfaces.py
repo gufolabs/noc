@@ -75,7 +75,10 @@ class Script(BaseGetInterfaces[CarelinkSWGProfile]):
             for i in interfaces:
                 if i["subinterfaces"][0]["untagged_vlan"] == vlan_id:
                     continue
-                if int(i["name"]) in ports:
+                name = i["name"]
+                if not isinstance(name, str) or not is_int(name):
+                    continue
+                if int(name) in ports:
                     if "tagged_vlans" in i["subinterfaces"][0]:
                         s0: dict[str, Any] = cast("dict[str, Any]", i["subinterfaces"][0])
                         s0["tagged_vlans"].append(vlan_id)

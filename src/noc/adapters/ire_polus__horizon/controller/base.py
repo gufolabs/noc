@@ -48,9 +48,13 @@ class HorizonMixin:
         cn = obj.parent_connection
         if not cn:
             return 0
-        if obj.parent and obj.parent.model.name.endswith("HS-H8"):
+        parent = obj.parent
+        if parent and parent.model.name.endswith("HS-H8"):
             # Half-sized card
-            return (int(obj.parent.parent_connection) - 1) * 2 + int(cn)
+            parent_cn = parent.parent_connection
+            if not parent_cn:
+                return 0
+            return (int(parent_cn) - 1) * 2 + int(cn)
         return (int(cn) - 1) * 2 + 1
 
     def set_request(self, req: SetValue, dry_run: bool = False) -> JobRequest:

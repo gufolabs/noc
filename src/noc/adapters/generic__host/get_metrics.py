@@ -661,7 +661,7 @@ class Script(BaseScript, metaclass=MetricScriptBase):
 
     def set_metric(
         self,
-        id: int | tuple[str, list[str] | None],
+        id: int | str | tuple[str, list[str] | tuple[str, ...] | None],
         metric: str | None = None,
         value: float = 0,
         ts: int | None = None,
@@ -804,7 +804,7 @@ class Script(BaseScript, metaclass=MetricScriptBase):
             try:
                 value = self.snmp.get(str(hints["oid"]))
                 self.set_metric(
-                    id=sensor.sensor,
+                    id=sensor.sensor if sensor.sensor is not None else 0,
                     metric="Sensor | Value",
                     labels=sensor.labels,
                     value=float(value),

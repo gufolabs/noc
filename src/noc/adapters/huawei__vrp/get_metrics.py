@@ -423,7 +423,7 @@ class Script(GetMetricsScript):
                     oid = mib[mc.oid, key, stat_index[key]]
                 oids[oid] = (probe, mc)
             self.set_metric(
-                id=probe.sla_probe,
+                id=probe.sla_probe if probe.sla_probe is not None else 0,
                 metric="SLA | Test | Status",
                 sla_probe=probe.sla_probe,
                 value=float(probe_status[key]),
@@ -443,7 +443,7 @@ class Script(GetMetricsScript):
                 continue
             probe, mc = oids[r]
             self.set_metric(
-                id=probe.sla_probe,
+                id=probe.sla_probe if probe.sla_probe is not None else 0,
                 sla_probe=probe.sla_probe,
                 metric=mc.metric,
                 value=float(results[r]),

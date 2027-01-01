@@ -80,8 +80,15 @@ class SourceLookup:
             mo = self.source_map[f"name:{target.name.lower()}"]
         if not mo and f"addr:{target.pool}:{target.address}" in self.source_map:
             mo = self.source_map[f"addr:{target.pool}:{target.address}"]
-        if mo:
-            return ManagedObject.get_by_id(int(mo))
+        if mo is None:
+            return None
+        if isinstance(mo, str):
+            try:
+                mo_id = int(mo)
+            except ValueError:
+                return None
+            return ManagedObject.get_by_id(mo_id)
+        return mo
 
     def resolve_target(
         self, target: Target, remote_system: str | None = None
