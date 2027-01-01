@@ -417,7 +417,7 @@ class Command(BaseCommand):
         if not max_slots:
             self.print("Unknown scheduler name or it has not slots")
             return
-        pool = Pool.get_by_name(scheduler.pool)
+        pool = Pool.get_by_name(scheduler.pool) if scheduler.pool else None
         if pool is None:
             self.print("Unknown pool")
             return

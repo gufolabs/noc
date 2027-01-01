@@ -202,7 +202,7 @@ class DatastreamAPI:
             block: int | None = None,
         ) -> Response:
             # Increase limit by 1 to detect datastream has more data
-            limit = min(limit, datastream.DEFAULT_LIMIT) + 1
+            limit = min(limit or datastream.DEFAULT_LIMIT, datastream.DEFAULT_LIMIT) + 1
             # Collect filters
             filters = ds_filter or []
             ids = ds_id or None

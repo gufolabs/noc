@@ -156,16 +156,14 @@ class SegmentTopology(TopologyBase):
         Returns:
             Result of segment's object with greater address is uplink.
         """
-        s = next(
-            sorted(
-                (
-                    (IP.prefix(self.G.nodes[i].get("address")), i)
-                    for i in self.G.nodes
-                    if self.G.nodes[i].get("role") == "segment"
-                ),
-                reverse=True,
-            )
-        )
+        candidates = [
+            (IP.prefix(str(addr)), i)
+            for i in self.G.nodes
+            if self.G.nodes[i].get("role") == "segment" and (addr := self.G.nodes[i].get("address"))
+        ]
+        if not candidates:
+            return []
+        s = max(candidates)
         return [s[1]]
 
     def load(self) -> None:

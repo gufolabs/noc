@@ -54,7 +54,7 @@ class Script(GetMetricsScript):
             }
 
             if dom_oid["Temperature"]:
-                for oid, value in self.snmp.getnext(dom_oid.get("Temperature")):
+                for oid, value in self.snmp.getnext(dom_oid["Temperature"]):
                     if value != "NULL":
                         self.set_metric(
                             id=("Interface | DOM | Temperature", None),
@@ -65,7 +65,7 @@ class Script(GetMetricsScript):
                         )
 
             if dom_oid["Voltage"]:
-                for oid, value in self.snmp.getnext(dom_oid.get("Voltage")):
+                for oid, value in self.snmp.getnext(dom_oid["Voltage"]):
                     if value != "NULL":
                         self.set_metric(
                             id=("Interface | DOM | Voltage", None),
@@ -76,7 +76,7 @@ class Script(GetMetricsScript):
                         )
 
             if dom_oid["Bias Current"]:
-                for oid, value in self.snmp.getnext(dom_oid.get("Bias Current")):
+                for oid, value in self.snmp.getnext(dom_oid["Bias Current"]):
                     if value != "NULL":
                         self.set_metric(
                             id=("Interface | DOM | Bias Current", None),
@@ -87,7 +87,7 @@ class Script(GetMetricsScript):
                         )
 
             if dom_oid["RxPower"]:
-                for oid, value in self.snmp.getnext(dom_oid.get("RxPower")):
+                for oid, value in self.snmp.getnext(dom_oid["RxPower"]):
                     if value != "NULL":
                         self.set_metric(
                             id=("Interface | DOM | RxPower", None),
@@ -98,7 +98,7 @@ class Script(GetMetricsScript):
                         )
 
             if dom_oid["TxPower"]:
-                for oid, value in self.snmp.getnext(dom_oid.get("TxPower")):
+                for oid, value in self.snmp.getnext(dom_oid["TxPower"]):
                     if value != "NULL":
                         self.set_metric(
                             id=("Interface | DOM | TxPower", None),
@@ -162,7 +162,7 @@ class Script(GetMetricsScript):
             }
 
             if poe_oid["Power"]:
-                for oid, power in self.snmp.getnext(poe_oid.get("Power")):
+                for oid, power in self.snmp.getnext(poe_oid["Power"]):
                     self.set_metric(
                         id=("Interface | PoE | Power", None),
                         labels=[f"noc::interface::Ethernet1/0/{oid.split('.')[-1]}"],
@@ -172,7 +172,7 @@ class Script(GetMetricsScript):
                     )
 
             if poe_oid["Current"]:
-                for oid, current in self.snmp.getnext(poe_oid.get("Current")):
+                for oid, current in self.snmp.getnext(poe_oid["Current"]):
                     self.set_metric(
                         id=("Interface | PoE | Current", None),
                         labels=[f"noc::interface::Ethernet1/0/{oid.split('.')[-1]}"],
@@ -182,7 +182,7 @@ class Script(GetMetricsScript):
                     )
 
             if poe_oid["Voltage"]:
-                for oid, voltage in self.snmp.getnext(poe_oid.get("Voltage")):
+                for oid, voltage in self.snmp.getnext(poe_oid["Voltage"]):
                     self.set_metric(
                         id=("Interface | PoE | Voltage", None),
                         labels=[f"noc::interface::Ethernet1/0/{oid.split('.')[-1]}"],

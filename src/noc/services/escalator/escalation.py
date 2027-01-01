@@ -359,7 +359,7 @@ class EscalationSequence(BaseSequence):
         segment = self.alarm.managed_object.segment
         if segment.is_redundant:
             uplinks = self.alarm.managed_object.uplinks
-            lost_redundancy = len(uplinks) > 1
+            lost_redundancy = len(uplinks or []) > 1
             affected_subscribers = self.summary_to_list(
                 segment.total_subscribers, SubscriberProfile
             )

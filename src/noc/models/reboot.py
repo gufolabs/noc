@@ -30,7 +30,7 @@ class Reboot(ModelIdMixin, Document):
     }
     _model_id = "fm.Reboot"
 
-    object = IntField(null=False)
+    object = IntField(required=True, null=False)
     ts = DateTimeField()  # Recovered time
     last = DateTimeField()  # Last up timestamp
 

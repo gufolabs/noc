@@ -24,7 +24,7 @@ class ReportVPNStatusApplication(SimpleReport):
             d = []
             for fi in ForwardingInstance.objects.filter(type="VRF", name=vrf.name):
                 si = [
-                    i.name
+                    i.name or ""
                     for i in SubInterface.objects.filter(forwarding_instance=fi.id).only("name")
                 ]
                 si = sorted(si)

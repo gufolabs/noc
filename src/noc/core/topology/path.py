@@ -81,7 +81,7 @@ class KSPFinder:
         # Links cache
         self.mo_links: defaultdict[int, set[Link]] = defaultdict(set)
         # Segments with valid cached links
-        self.cached_seg_links: set[ObjectId] = set()
+        self.cached_seg_links: set[ObjectId | None] = set()
 
     def find_shortest_path(self) -> list[PathInfo]:
         """
@@ -96,7 +96,7 @@ class KSPFinder:
     def _find_shortest_path(
         self,
         start: ManagedObject,
-        pruned_links: list[ObjectId] | None = None,
+        pruned_links: set[ObjectId] | None = None,
         max_depth: int = MAX_PATH_LENGTH,
     ) -> list[PathInfo]:
         """
@@ -183,7 +183,7 @@ class KSPFinder:
             return n
 
         # Effective search depth limitation
-        max_depth = min(max_depth, self.max_depth)
+        max_depth = min(max_depth, self.max_depth or max_depth)
         # Already evaluated nodes, contains MO ids
         closed_set: set[int] = set()
         # Currently discovered nodes than are not evaluated yet.
@@ -274,7 +274,7 @@ class KSPFinder:
         if self.n_shortest == 1:
             return
         # Pruned links for each spur node
-        pruned_links: defaultdict[ManagedObject, set[ObjectId]] = defaultdict(set)
+        pruned_links: dict[ManagedObject, set[ObjectId]] = defaultdict(set)
         # Alternative paths
         B: list[tuple[list[PathInfo], int]] = []
         for k in range(1, self.n_shortest):

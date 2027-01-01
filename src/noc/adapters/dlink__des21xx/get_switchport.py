@@ -58,7 +58,7 @@ class Script(BaseGetSwitchport[DLinkDES21xxProfile]):
             d = {
                 "interface": name,
                 "status": interface_status.get(name, False),
-                "802.1Q Enabled": len(port_tags[name].get("tags", None)) > 0,
+                "802.1Q Enabled": bool(port_tags[name]["tags"]),
                 "802.1ad Tunnel": False,
                 "members": [],
                 "tagged": port_tags[name]["tags"],

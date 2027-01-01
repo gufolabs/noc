@@ -392,7 +392,7 @@ class Object(
         """
         Return effective object data, including the model's defaults
         """
-        seen: set[tuple[str, str, str]] = set()  # (interface, attr, scope
+        seen: set[tuple[str | None, str, str]] = set()  # (interface, attr, scope
         r: list[ObjectAttr] = []
         # Object attributes
         for item in self.data:
@@ -412,7 +412,7 @@ class Object(
             seen.add(k)
         # Sort according to interface
         sorting_keys: dict[str, str] = {}
-        for ni, i in enumerate(sorted({x[0] for x in seen})):
+        for ni, i in enumerate(sorted(x[0] or "" for x in seen)):
             mi = ModelInterface.get_by_name(i)
             if not mi:
                 continue
@@ -443,11 +443,15 @@ class Object(
                 ObjectAttr(interface=interface, attr=attr.name, value=value, scope=scope or "")
             )
 
-    def reset_data(self, interface: str, key: str | Iterable, scope: str | None = None) -> None:
+    def reset_data(
+        self, interface: str | None, key: str | Iterable, scope: str | None = None
+    ) -> None:
         if isinstance(key, str):
             kset = {key}
         else:
             kset = set(key)
+        if interface is None:
+            return
         v = [ModelInterface.get_interface_attr(interface, k).is_const for k in kset]
         if any(v):
             msg = "Cannot reset read-only value"
@@ -460,7 +464,7 @@ class Object(
             or item.attr not in kset
         ]
 
-    def get_effective_connection_data(self, name) -> ConnectionData:
+    def get_effective_connection_data(self, name: str | None) -> ConnectionData:
         """
         Return effective connection data
         """
@@ -1501,7 +1505,9 @@ class Object(
         msg = "Invalid mode: {mode}"
         raise ValueError(msg)
 
-    def iter_connection_effective_protocols(self, name: str) -> Iterable[ProtocolVariantItem]:
+    def iter_connection_effective_protocols(
+        self, name: str | None
+    ) -> Iterable[ProtocolVariantItem]:
         """
         Iterate connection's protocol.
 

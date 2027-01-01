@@ -99,7 +99,7 @@ class Script(BaseGetInterfaces[f5BIGIPProfile]):
             if not v["tag"]:
                 continue
             enabled_afi = []
-            tag = int(v["tag"])
+            tag = int(str(v["tag"]))
             if v["ipv4_addresses"]:
                 enabled_afi.append("IPv4")
             if v["ipv6_addresses"]:

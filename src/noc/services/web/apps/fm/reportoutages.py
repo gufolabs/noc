@@ -72,9 +72,9 @@ class ReportOutagesApplication(SimpleReport):
             q &= Q(start__lte=t1) | Q(stop__lte=t1)
             d = dt.timedelta(seconds=int((t1 - b).total_seconds()))
         outages = defaultdict(list)
-        otime = defaultdict(int)
+        otime: dict[int | None, float] = defaultdict(int)
         for o in Outage.objects.filter(q):
-            start = max(o.start, b)
+            start = o.start or b
             stop = o.stop or now
             outages[o.object].append(o)
             otime[o.object] += (stop - start).total_seconds()

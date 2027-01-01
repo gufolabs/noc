@@ -354,7 +354,7 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
             .exclude(state__in=free_states)
             .values_list("address")
         )
-        addresses = []
+        addresses: list[IP | str | None] = []
         for addr in pp.iter_address():
             if addr.address not in occupied_addresses:
                 addresses.append(addr.address)
@@ -365,10 +365,10 @@ class IPAddress(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCMod
             if len(addresses) == limit:
                 break
         if strategy == "L":
-            return sorted(addresses, reverse=True)[:limit]
+            return cast("list[IP]", sorted(addresses, key=str, reverse=True)[:limit])
         if strategy == "F":
-            return sorted(addresses)[:limit]
-        return addresses
+            return cast("list[IP]", sorted(addresses, key=str)[:limit])
+        return cast("list[IP]", addresses)
 
     @classmethod
     def iter_resources_by_key(

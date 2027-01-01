@@ -403,7 +403,7 @@ class Script(GetMetricsScript):
             hints = probe.get_hints()
             name = hints["sla_name"]
             group = hints["sla_group"]
-            if not name or not group:
+            if not isinstance(name, str) or not isinstance(group, str):
                 continue
             key = (
                 f"{len(group)}.{'.'.join(str(ord(s)) for s in group)}.{len(name)}."

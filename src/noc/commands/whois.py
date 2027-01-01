@@ -47,7 +47,7 @@ class Command(BaseCommand):
         from noc.models.profile import Profile
         from noc.models.types.whoiscache import WhoisCache
 
-        p = Profile.get_by_name(profile)
+        p = Profile.get_by_name(profile) if profile is not None else None
         if not p:
             self.die(f"Invalid profile {profile}")
         prefixes = WhoisCache.resolve_as_set_prefixes_maxlen(as_set[0])

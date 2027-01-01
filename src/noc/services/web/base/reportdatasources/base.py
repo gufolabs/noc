@@ -15,7 +15,7 @@ import itertools
 import logging
 import re
 import time
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from io import BytesIO, StringIO
 from typing import Any
@@ -80,8 +80,10 @@ class BaseReportColumn:
     multiple_series = False  # Extract return dict columns dataseries
     # {"Series1_name": dataseries1, "Series2_name": dataseries2}
 
-    def __init__(self, sync_ids=None) -> None:
-        self.sync_ids = sync_ids  # Sorted Index list
+    def __init__(self, sync_ids: Iterable[int] | None = None) -> None:
+        self.sync_ids: list[int] | None = (
+            list(sync_ids) if sync_ids is not None else None
+        )  # Sorted Index list
         self.sync_ids_i = iter(self.sync_ids)
         self._current_id = self.next_id()
         self._value = None
@@ -220,7 +222,7 @@ class LongestIter:
             pass
         return self._default_value
 
-    def __iter__(self) -> Iterator[None]:
+    def __next__(self):
         for val in self._iterator:
             if val["object"] == self._id:
                 self._value = val["hostname"]
@@ -229,8 +231,13 @@ class LongestIter:
             elif val["object"] > self._id:
                 self._id = val["object"]
                 self._value = val["hostname"]
-            yield
+            return self
         self._end_iterator = True
+        msg = "LongestIter exhausted"
+        raise StopIteration(msg)
+
+    def __iter__(self):
+        return self
 
 
 class ReportModelFilter:

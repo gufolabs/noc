@@ -59,10 +59,10 @@ class ReportAvailabilityApplication(SimpleReport):
         now = dt.datetime.now()
         d = dt.timedelta(days=days)
         b = now - d
-        outages = defaultdict(int)
+        outages: dict[int | None, float] = defaultdict(int)
         q = Q(start__gte=b) | Q(stop__gte=b) | Q(stop__exists=False)
         for o in Outage.objects.filter(q).read_preference(ReadPreference.SECONDARY_PREFERRED):
-            start = max(o.start, b)
+            start = o.start or b
             stop = o.stop or now
             outages[o.object] += (stop - start).total_seconds()
         td = d.total_seconds()  # Normalize to percents
@@ -80,7 +80,7 @@ class ReportAvailabilityApplication(SimpleReport):
             start__lt=d
         )
         for o in Outage.objects.filter(q):
-            start = max(o.start, b)
+            start = o.start or b
             stop = o.stop if (o.stop and o.stop < d) else d
             if (stop - start).total_seconds() == td and skip_zero_avail:
                 continue

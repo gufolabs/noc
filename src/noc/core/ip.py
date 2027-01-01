@@ -355,11 +355,17 @@ class IPv4(IP):
         return self.afi != other.afi or self.d != other.d or self.mask != other.mask
 
     def __lt__(self, other):
-        """< operator."""
+        """< operator (numeric, by address then mask)."""
+        if not isinstance(other, IP):
+            msg = f"unsupported operand type(s) for < '{type(self).__name__}' and '{type(other).__name__}'"
+            raise TypeError(msg)
         return self.d < other.d or (self.d == other.d and self.mask < other.mask)
 
     def __gt__(self, other):
-        """> operator."""
+        """> operator (numeric, by address then mask)."""
+        if not isinstance(other, IP):
+            msg = f"unsupported operand type(s) for > '{type(self).__name__}' and '{type(other).__name__}'"
+            raise TypeError(msg)
         return self.d > other.d or (self.d == other.d and self.mask > other.mask)
 
     def __add__(self, n: int) -> IPv4:

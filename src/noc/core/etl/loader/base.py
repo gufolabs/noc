@@ -311,6 +311,8 @@ class BaseLoader:
         * None, new -- when added
         """
 
+        old = iter(old)
+        new = iter(new)
         o = next(old, None)
         n = next(new, None)
         while o or n:

@@ -159,7 +159,7 @@ class Command(BaseCommand):
                 if queue is not None:
                     queue.put_nowait(None)
 
-        addr_list = self.get_addresses(addresses, input, rule, ip_scan)
+        addr_list = self.get_addresses(addresses, None, rule, ip_scan)
         lock: asyncio.Lock | None = None
         socket.setdefaulttimeout(SOCKET_DEFAULT_TIMEOUT)
         pool = self.get_pool(pool=pool)
