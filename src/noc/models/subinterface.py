@@ -86,14 +86,15 @@ class SubInterface(ModelIdMixin, DocumentByIdMixin, ResourceMixin, Document, Lab
     mtu = IntField(required=False)
     mac = StringField(required=False)
     vlan_ids = ListField(IntField(), default=[])
-    enabled_afi = ListField(StringField(choices=[(x, x) for x in SUBINTERFACE_AFI]), default=[])
+    enabled_afi = ListField(StringField(choices=[(x, x) for x in SUBINTERFACE_AFI]), default=[])  # ty: ignore[invalid-argument-type]
     ipv4_addresses = ListField(StringField(), default=[])
     ipv6_addresses = ListField(StringField(), default=[])
     iso_addresses = ListField(StringField(), default=[])
     vpi = IntField(required=False)
     vci = IntField(required=False)
     enabled_protocols = ListField(
-        StringField(choices=[(x, x) for x in SUBINTERFACE_PROTOCOLS]), default=[]
+        StringField(choices=[(x, x) for x in SUBINTERFACE_PROTOCOLS]),
+        default=[],
     )
     untagged_vlan = IntField(required=False)
     tagged_vlans = ListField(IntField(), default=[])

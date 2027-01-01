@@ -94,7 +94,7 @@ class SLAProbe(
     # Timestamp of first discovery
     first_discovered = DateTimeField(default=dt.datetime.now)
     # Probe type
-    type = StringField(choices=[(x, x) for x in PROBE_TYPES])
+    type = StringField(choices=[(x, x) for x in PROBE_TYPES])  # ty: ignore[invalid-argument-type]
     tos = IntField(min=0, max=64)
     # Capabilities
     caps = EmbeddedDocumentListField(CapsItem)

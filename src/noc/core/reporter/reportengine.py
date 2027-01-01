@@ -19,7 +19,7 @@ from jinja2 import Template as Jinja2Template
 from jinja2.exceptions import TemplateError
 
 # NOC modules
-from noc.core.datasources.base import BaseDataSource, data_source_loader
+from noc.core.datasources.base import data_source_loader
 from noc.core.debug import error_report
 from noc.core.middleware.tls import get_user
 from noc.core.reporter.band import Band, DataSet
@@ -147,12 +147,15 @@ class ReportEngine:
     def generate_report(
         template: Template,
         output_type: OutputType,
-        output_stream: bytes,
+        output_stream: BytesIO,
         band: Band,
         selected_fields: list[str] | None,
     ) -> None:
         """Render document"""
-        formatter = data_formatter_loader.get(template.formatter)
+        formatter = data_formatter_loader.get(str(template.formatter or ""))
+        if not formatter:
+            msg = f"Unknown Formatter: {template.formatter}"
+            raise ValueError(msg)
         fmt = formatter(band, template, output_type, output_stream, selected_fields)
         fmt.render_document()
 
@@ -316,7 +319,7 @@ class ReportEngine:
             ctx:
             fields:
         """
-        ds: BaseDataSource = data_source_loader.get(query.datasource)
+        ds = data_source_loader.get(str(query.datasource or ""))
         if not ds:
             msg = f"Unknown DataSource: {query.datasource}"
             raise ValueError(msg)

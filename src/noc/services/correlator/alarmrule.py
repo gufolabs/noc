@@ -198,7 +198,7 @@ class AlarmRule:
             allowed_actions=cfg.allowed_actions,
             # By policy
             start_at=alarm.timestamp,
-            repeat_delay=cfg.repeat_delay,
+            repeat_delay=cfg.repeat_delay,  # ty: ignore[invalid-argument-type]
             name=cfg.name,
             ctx=alarm.escalation_ctx,
         )

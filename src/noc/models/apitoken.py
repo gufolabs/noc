@@ -22,7 +22,7 @@ class APIToken(ModelIdMixin, Document):
     }
     _model_id = "main.APIToken"
 
-    type = StringField(choices=[("noc-gitlab-api", "NOC Gitlab API")])
+    type = StringField(choices=[("noc-gitlab-api", "NOC Gitlab API")])  # ty: ignore[invalid-argument-type]
     user = IntField()
     token = StringField()
 

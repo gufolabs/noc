@@ -511,9 +511,9 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
                 )
         if data:
             data = [
-                ResourceDataItem(name="name", value=self.hostname),
+                ResourceDataItem(name="name", value=self.hostname),  # ty: ignore[invalid-argument-type]
                 ResourceDataItem(name="description", value=self.description or ""),
-                ResourceDataItem(name="hostname", value=self.hostname),
+                ResourceDataItem(name="hostname", value=self.hostname),  # ty: ignore[invalid-argument-type]
                 ResourceDataItem(name="address", value=self.address),
                 ResourceDataItem(name="pool", value=str(self.pool.id)),
                 *data,

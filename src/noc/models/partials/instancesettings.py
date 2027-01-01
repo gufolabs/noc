@@ -56,13 +56,13 @@ class InstanceSettings(EmbeddedDocument):
     allow_manual: bool = BooleanField(default=False)
     only_one_instance = BooleanField(default=True)  # Allow bind multiple resources
     allow_resources: list[str] = ListField(
-        StringField(choices=[("si", "SubInterface"), ("if", "Interface")])
+        StringField(choices=[("si", "SubInterface"), ("if", "Interface")])  # ty: ignore[invalid-argument-type]
     )
     send_approve: bool = BooleanField(default=False)
     allow_register: bool = BooleanField(default=False)
     asset_group: bool = PlainReferenceField(ResourceGroup, required=False)
     network_type: str = StringField(
-        choices=[
+        choices=[  # ty: ignore[invalid-argument-type]
             ("A", "Access"),
             ("P", "Peer"),
             ("E", "Enhanced"),

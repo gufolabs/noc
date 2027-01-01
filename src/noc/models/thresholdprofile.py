@@ -61,7 +61,7 @@ class ThresholdProfile(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Documen
     umbrella_filter_handler: Handler | None = PlainReferenceField(Handler)
     # Window function settings
     # Window depth
-    window_type = StringField(max_length=1, choices=[("m", "Measurements"), ("t", "Time")])
+    window_type = StringField(max_length=1, choices=[("m", "Measurements"), ("t", "Time")])  # ty: ignore[invalid-argument-type]
     # Window size. Depends on window type
     # * m - amount of measurements
     # * t - time in seconds

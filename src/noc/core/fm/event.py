@@ -331,9 +331,7 @@ class Event(BaseModel):
         r["patterns"] = [
             {"key_re": f"^{k}$", "value_re": f"^{patterns[k].strip()}$"} for k in patterns
         ]
-        r["labels"] = []
-        for ll in labels or []:
-            r["labels"].append({"wildcard": ll, "is_required": True})
+        r["labels"] = [{"wildcard": str(ll), "is_required": True} for ll in labels or []]
         return r
 
     def get_message_context(self, managed_object: Any) -> dict[str, Any]:

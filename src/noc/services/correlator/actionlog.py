@@ -10,7 +10,7 @@
 import datetime as dt
 import json
 from dataclasses import dataclass
-from typing import Any, Self
+from typing import Any, Self, cast
 
 # NOC modules
 from noc.core.fm.enum import ActionStatus, AlarmAction
@@ -159,8 +159,8 @@ class ActionLog:
         elif self.action == AlarmAction.NOTIFY:
             r["notification_group"] = NotificationGroup.get_by_id(int(self.key))
         if self.template:
-            r["subject"] = self.template.render_subject(**alarm_ctx)
-            r["body"] = self.template.render_body(**alarm_ctx)
+            r["subject"] = self.template.render_subject(**(alarm_ctx or {}))
+            r["body"] = self.template.render_body(**(alarm_ctx or {}))
             r["template"] = self.template
         elif self.subject:
             r["subject"] = self.subject
@@ -182,6 +182,9 @@ class ActionLog:
         Args:
             delay: Repeat delay
         """
+        if self.timestamp is None:
+            msg = "Cannot repeat action without timestamp"
+            raise ValueError(msg)
         ts = self.timestamp + dt.timedelta(seconds=delay)
         return ActionLog(
             action=self.action,
@@ -226,12 +229,12 @@ class ActionLog:
             stub_tt_system: TT system for test cases
         """
         if user and not isinstance(user, User):
-            user = User.get_by_id(int(user))
-        elif action.assigned:
+            user = cast("User", User.get_by_id(int(user)))
+        if user is None and action.assigned:
             user = User.get_by_id(int(action.assigned))
         if tt_system and not isinstance(tt_system, TTSystem):
-            tt_system = TTSystem.get_by_id(str(tt_system))
-        elif stub_tt_system:
+            tt_system = cast("TTSystem", TTSystem.get_by_id(str(tt_system)))
+        elif tt_system is None and stub_tt_system:
             tt_system = stub_tt_system
         ts = started_at + dt.timedelta(seconds=action.delay)
         return cls(
@@ -257,8 +260,8 @@ class ActionLog:
             promote_item_policy=action.promote_item_policy,
             #
             # Source
-            user=user,
-            tt_system=tt_system,
+            user=cast("User | None", user),
+            tt_system=cast("TTSystem | None", tt_system),
         )
 
     @classmethod
@@ -355,7 +358,7 @@ class ActionLog:
                         timestamp=alarm.last_update,
                         # Set valid status
                         status=ActionStatus.PENDING,
-                        **args,
+                        **args,  # ty: ignore[invalid-argument-type]
                     )
                 )
             if is_clear:
@@ -370,7 +373,7 @@ class ActionLog:
                         timestamp=now,
                         status=ActionStatus.NEW,
                         when=WhenCondition.ON_END,
-                        **args,
+                        **args,  # ty: ignore[invalid-argument-type]
                     )
                 )
         return r

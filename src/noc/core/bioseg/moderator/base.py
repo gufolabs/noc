@@ -124,7 +124,7 @@ def moderate(
     )
     if not attacker_c_policy:
         return None, "Not matched rule", True
-    attacker_policy = bioseg_policy_loader.get(attacker_c_policy.policy)
+    attacker_policy = bioseg_policy_loader.get(str(attacker_c_policy.policy or ""))
     if not attacker_policy:
         return None, "Cannot determine attacker policy", True
     logger.info("Attacker policy is %s", attacker_policy.name)
@@ -136,12 +136,14 @@ def moderate(
     )
     if not target_c_policy:
         return None, "Not matched rule", True
-    target_policy = bioseg_policy_loader.get(target_c_policy.policy)
+    target_policy = bioseg_policy_loader.get(str(target_c_policy.policy or ""))
     if not target_policy:
         return None, "Cannot determine target policy", False
     logger.info("Target policy is %s", target_policy.name)
     # Calculate effective policy
-    effective_policy_name = target_policy.get_effective_policy_name(target, attacker_policy.name)
+    effective_policy_name = target_policy.get_effective_policy_name(
+        target, str(attacker_policy.name or "")
+    )
     effective_policy = bioseg_policy_loader.get(effective_policy_name)
     if not effective_policy:
         return None, f"Unknown policy '{effective_policy_name}'", False

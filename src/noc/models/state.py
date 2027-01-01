@@ -212,7 +212,7 @@ class State(
         )
 
     def get_json_path(self) -> Path:
-        return safe_json_path(self.workflow.name, self.name)
+        return safe_json_path(self.workflow.name or "", self.name or "")
 
     def on_save(self) -> None:
         chenged_fields = getattr(self, "_changed_fields", None)

@@ -29,7 +29,7 @@ class RemoteObject(BaseModel):
 
     def get_target(self) -> Target:
         return Target(
-            address=self.address,
+            address=self.address,  # ty: ignore[invalid-argument-type]
             name=self.name,
             pool=self.pool,
             is_agent=self.is_agent,

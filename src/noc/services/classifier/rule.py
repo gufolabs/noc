@@ -11,7 +11,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
 from types import CodeType
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.fm.enum import EventSource
@@ -273,10 +273,10 @@ class Rule:
         if x_key and x_value:
             return partial(match_eq, x_value, x_key), rxs
         if x_key:
-            return partial(match_regex, rx_value, x_key), rxs
+            return partial(cast("Callable", match_regex), rx_value, x_key), rxs
         if x_value:
-            return partial(match_k_regex, x_value, rx_key), rxs
-        return partial(match_k_v_regex, rx_value, rx_key), rxs
+            return partial(cast("Callable", match_k_regex), x_value, rx_key), rxs
+        return partial(cast("Callable", match_k_v_regex), rx_value, rx_key), rxs
 
     @staticmethod
     def unescape(pattern: str) -> str:

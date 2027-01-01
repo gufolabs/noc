@@ -64,7 +64,7 @@ class FirmwarePolicy(ModelIdMixin, DocumentByIdMixin, Document, LabelMixin):
     condition = StringField(choices=["<", "<=", ">=", ">", "="], default="=")
     firmware: Firmware = PlainReferenceField(Firmware, required=True)
     status = StringField(
-        choices=[
+        choices=[  # ty: ignore[invalid-argument-type]
             (FS_RECOMMENDED, "Recommended"),
             (FS_ACCEPTABLE, "Acceptable"),
             (FS_NOT_RECOMMENDED, "Not recommended"),

@@ -8,6 +8,7 @@
 # Python modules
 from collections.abc import Callable
 from http import HTTPStatus
+from typing import cast
 
 # Third-party modules
 from django.db.models import Model
@@ -43,8 +44,10 @@ class FilterExact(ListOp):
         return inner
 
 
-class RefFilter[T: Model | Document](ListOp):
-    def __init__(self, name: str, model: T) -> None:
+class RefFilter(ListOp):
+    model: type[Model | Document]
+
+    def __init__(self, name: str, model: type[Model | Document]) -> None:
         super().__init__(name)
         self.model = model
 
@@ -56,7 +59,11 @@ class RefFilter[T: Model | Document](ListOp):
                     status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
                     detail=f"'{value}' is not a valid ObjectId",
                 )
-            vv = self.model.get_by_id(value) if value else None
+            vv = (
+                cast("type[Document]", self.model).get_by_id(value)  # ty: ignore[missing-attribute]
+                if value
+                else None
+            )
             if value and not vv:
                 raise HTTPException(
                     status_code=HTTPStatus.NOT_FOUND, detail=f"NotFond {self.model!s}: {value}"
@@ -70,14 +77,18 @@ class RefFilter[T: Model | Document](ListOp):
                     status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
                     detail=f"'{value}' is not a Integer",
                 )
-            vv = self.model.get_by_id(int(value)) if value else None
+            vv = (
+                cast("type[Model]", self.model).get_by_id(int(value))  # ty: ignore[invalid-attribute-access,not-callable]
+                if value
+                else None
+            )
             if value and not vv:
                 raise HTTPException(
                     status_code=HTTPStatus.NOT_FOUND, detail=f"NotFond {self.model!s}: {value}"
                 )
             return qs.filter(**{self.name: vv})
 
-        if is_document(self.model):
+        if is_document(self.model):  # ty: ignore[invalid-argument-type]
             return inner_document
         return inner_model
 

@@ -15,7 +15,7 @@ from mongoengine.fields import (
 
 class UplinkPolicySettings(EmbeddedDocument):
     method = StringField(
-        choices=[
+        choices=[  # ty: ignore[invalid-argument-type]
             ("seghier", "Segment Hierarchy"),
             ("molevel", "Object Level"),
             ("seg", "All Segment Objects"),

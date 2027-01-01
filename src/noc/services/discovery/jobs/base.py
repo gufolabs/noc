@@ -538,7 +538,7 @@ class DiscoveryCheck:
         caps: dict[str, str] | None = None,
         ignore_empty: list[str] | None = None,
         wait: bool = True,
-        bulk: list[str] | None = None,
+        bulk: list[Any] | None = None,
         update_effective_labels: bool = False,
     ):
         """

@@ -11,4 +11,4 @@ from mongoengine.fields import StringField
 
 
 class ManagementPolicy(EmbeddedDocument):
-    protocol = StringField(choices=[("cli", "CLI"), ("snmp", "SNMP"), ("http", "HTTP")])
+    protocol = StringField(choices=[("cli", "CLI"), ("snmp", "SNMP"), ("http", "HTTP")])  # ty: ignore[invalid-argument-type]

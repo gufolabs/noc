@@ -290,7 +290,7 @@ class TTSystemCtx:
         """Append comment to tt"""
         self.tt_system.comment(
             TTCommentRequest(
-                id=self.id,
+                id=self.id,  # ty: ignore[invalid-argument-type]
                 subject=None,
                 body=message,
                 login=self.login,
@@ -306,7 +306,7 @@ class TTSystemCtx:
         """
         self.tt_system.close(
             DeescalationContext(
-                id=self.id,
+                id=self.id,  # ty: ignore[invalid-argument-type]
                 subject=subject,
                 body=body,
                 login=self.login,

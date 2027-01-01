@@ -141,7 +141,7 @@ class ManagedObjectStatus(ModelIdMixin, NOCModel):
                 if update_jobs:
                     suspended_jobs[(cs[oid]["pool"], status)].append(oid)
                 # Update job timestamp to next, Add when outage was closed (device up)
-                if cs[oid]["last"] and status:
+                if cs[oid]["last"] and status and ts is not None:
                     outages.append((oid, cs[oid]["last"], ts))
                 cs[oid].update({"status": status, "last": ts})
         if not bulk:

@@ -137,7 +137,7 @@ class Firmware(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, CollectionM
         )
 
     def get_json_path(self) -> Path:
-        return safe_json_path(self.vendor.code[0], self.profile.name, self.version)
+        return safe_json_path(self.vendor.code[0], self.profile.name or "", self.version or "")
 
     @classmethod
     @cachetools.cached(_ensure_cache, key=lambda s, p, v, vv: f"{p.id}-{v.id}-{vv}", lock=id_lock)

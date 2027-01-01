@@ -101,7 +101,7 @@ class MetricType(
     field_name = StringField()
     # Database field type
     field_type = StringField(
-        choices=[
+        choices=[  # ty: ignore[invalid-argument-type]
             ("UInt8", "UInt8"),
             ("Int8", "Int8"),
             ("UInt16", "UInt16"),

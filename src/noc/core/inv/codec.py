@@ -123,8 +123,8 @@ def encode(iter: Iterable[Object]) -> (InvData, EncodeResultInfo):
         o_model: ModelItem = ModelItem(uuid=str(object.model.uuid), name=object.model.name)
         o_data: list[ObjectDataItem] = [
             ObjectDataItem(
-                interface=d.interface,
-                attr=d.attr,
+                interface=str(d.interface or ""),
+                attr=str(d.attr or ""),
                 scope=d.scope,
                 value=d.value,
             )
@@ -132,8 +132,8 @@ def encode(iter: Iterable[Object]) -> (InvData, EncodeResultInfo):
         ]
         o_connections: list[ObjectConnectionItem_] = [
             ObjectConnectionItem_(
-                name=c.name,
-                interface_name=c.interface_name,
+                name=c.name,  # ty: ignore[invalid-argument-type]
+                interface_name=c.interface_name,  # ty: ignore[invalid-argument-type]
             )
             for c in object.connections
         ]
@@ -165,7 +165,7 @@ def encode(iter: Iterable[Object]) -> (InvData, EncodeResultInfo):
         """Found all Connections for Objects in list"""
 
         def point_item(oci: ObjectConnectionItem) -> PointItem:
-            return PointItem(object=str(oci.object.id), name=oci.name)
+            return PointItem(object=str(oci.object.id), name=oci.name)  # ty: ignore[invalid-argument-type]
 
         def conn_item(oc: ObjectConnection) -> ConnectionItem:
             x, y = oc.connection

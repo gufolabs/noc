@@ -38,7 +38,7 @@ class ExtStorage(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Document)
     url = StringField()
     description = StringField()
     type = StringField(
-        choices=[
+        choices=[  # ty: ignore[invalid-argument-type]
             ("config_mirror", "Config Mirror"),
             ("config_upload", "Config Upload"),
             ("beef", "Beef"),

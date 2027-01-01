@@ -135,7 +135,7 @@ class BIAPI(JSONRPCAPI):
                                     "type": "UInt64",
                                     "ro": True,
                                     "dict": f"{config.clickhouse.db_dictionaries}.{cls.ref_dict[k.model]}",
-                                    "dict_id": k.field_name,
+                                    "dict_id": str(k.field_name),
                                     "model": k.model,
                                 }
                             )

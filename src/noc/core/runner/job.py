@@ -312,7 +312,7 @@ class Job:
             raise ValueError(msg)
         # Validate inputs
         if req.inputs:
-            action: type[BaseAction] | None = action_loader.get(req.action)
+            action: type[BaseAction] | None = action_loader.get(str(req.action or ""))
             if action is None:
                 msg = f"Action not found: {req.action}"
                 raise ValueError(msg)

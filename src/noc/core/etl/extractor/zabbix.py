@@ -325,7 +325,7 @@ class ZabbixHostExtractor(ZabbixExtractor):
             labels.extend(f"zabbix::hg::{hg.hormalize_name}" for hg in host.host_groups or [])
             yield ManagedObject(
                 id=str(host.host_id),
-                name=host.name,
+                name=host.name,  # ty: ignore[invalid-argument-type]
                 profile="Generic.Host",
                 pool="default",
                 segment=ETLMapping(value="ALL", scope="segment"),
@@ -596,7 +596,7 @@ class ZabbixFMEventExtractor(ZabbixExtractor):
                 ts=e.clock,
                 id=str(e.event_id),
                 object=self.targets[e.host],
-                severity=severity,
+                severity=severity,  # ty: ignore[invalid-argument-type]
                 event_class=self.get_event_class(e, labels),
                 is_cleared=e.value == 0,
                 data=data,

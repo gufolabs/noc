@@ -16,7 +16,7 @@ import re
 from collections import defaultdict
 from collections.abc import Iterable
 from threading import Lock
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 import cachetools
@@ -871,7 +871,7 @@ class AssetCheck(DiscoveryCheck):
         self.logger.debug("Context mappings: %s", self.rule_context)
         # Compile rules
         for r in rule.rules:
-            self.rule[r.match_type].append(r)
+            self.rule[r.match_type].append(cast("ConnectionRule", r))
 
     def set_context(self, name: str, value: str | None) -> None:
         self.ctx[name] = value

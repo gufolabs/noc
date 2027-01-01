@@ -111,7 +111,7 @@ class EscalationItem(EmbeddedDocument):
         if self.notification_group:
             r.append(
                 ActionConfig(
-                    delay=self.delay,
+                    delay=self.delay,  # ty: ignore[invalid-argument-type]
                     action=AlarmAction.NOTIFY,
                     key=str(self.notification_group.id),
                     template=str(self.template.id) if self.template else None,
@@ -124,7 +124,7 @@ class EscalationItem(EmbeddedDocument):
         if self.create_tt and self.tt_system:
             r.append(
                 ActionConfig(
-                    delay=self.delay,
+                    delay=self.delay,  # ty: ignore[invalid-argument-type]
                     action=AlarmAction.CREATE_TT,
                     key=str(self.tt_system.id),
                     template=str(self.template.id) if self.template else None,
@@ -142,7 +142,7 @@ class EscalationItem(EmbeddedDocument):
         if self.register_message:
             r.append(
                 ActionConfig(
-                    delay=self.delay,
+                    delay=self.delay,  # ty: ignore[invalid-argument-type]
                     action=AlarmAction.REGISTER_MESSAGE,
                     template=str(self.template.id) if self.template else None,
                     ack=self.alarm_ack if self.alarm_ack != "nack" else "unack",
@@ -154,7 +154,7 @@ class EscalationItem(EmbeddedDocument):
         if self.ack_policy == "U":
             r.append(
                 ActionConfig(
-                    delay=self.delay,
+                    delay=self.delay,  # ty: ignore[invalid-argument-type]
                     action=AlarmAction.UN_ACK,
                     template=str(self.template.id) if self.template else None,
                     ack=self.alarm_ack if self.alarm_ack != "nack" else "unack",
@@ -166,7 +166,7 @@ class EscalationItem(EmbeddedDocument):
         elif self.ack_policy == "A" and self.assigned_user:
             r.append(
                 ActionConfig(
-                    delay=self.delay,
+                    delay=self.delay,  # ty: ignore[invalid-argument-type]
                     action=AlarmAction.ACK,
                     key=str(self.assigned_user.id),
                     template=str(self.template.id) if self.template else None,

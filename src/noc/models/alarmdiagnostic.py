@@ -31,7 +31,7 @@ class AlarmDiagnostic(ModelIdMixin, Document):
     alarm = ObjectIdField()
     timestamp = DateTimeField(default=dt.datetime.now)
     expires = DateTimeField()
-    state = StringField(choices=[("R", "On Raise"), ("C", "On Clear"), ("P", "On Periodic")])
+    state = StringField(choices=[("R", "On Raise"), ("C", "On Clear"), ("P", "On Periodic")])  # ty: ignore[invalid-argument-type]
     data = BinaryField()
 
     TTL = dt.timedelta(days=14)

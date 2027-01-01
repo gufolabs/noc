@@ -79,16 +79,19 @@ class Script(BaseGetInventory[NAGSNRProfile]):
             mfg_date = match.group("mfg_date")
             date = mfg_date.replace("/", "-")
             r.append(
-                {
-                    "type": "CHASSIS",
-                    "number": slot_id,
-                    "vendor": vendor,
-                    "mfg_date": date,
-                    "part_no": part_no,
-                    "revision": match.group("hardware"),
-                    "serial": match.group("serial"),
-                    "description": "",
-                }
+                cast(
+                    "GetInventory",
+                    {
+                        "type": "CHASSIS",
+                        "number": slot_id,
+                        "vendor": vendor,
+                        "mfg_date": date,
+                        "part_no": part_no,
+                        "revision": match.group("hardware"),
+                        "serial": match.group("serial"),
+                        "description": "",
+                    },
+                )
             )
             r += self.get_transceivers(slot_id)
         # Some devices do not have `show slot` command

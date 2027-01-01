@@ -18,7 +18,7 @@ from ..types.modelinterface_consts import A_TYPE
 class ModelInterfaceAttr(EmbeddedDocument):
     meta = {"strict": False, "auto_create_index": False}
     name = StringField()
-    type = StringField(choices=[(t, t) for t in A_TYPE])
+    type = StringField(choices=[(t, t) for t in A_TYPE])  # ty: ignore[invalid-argument-type]
     description = StringField()
     required = BooleanField(default=False)
     is_const = BooleanField(default=False)
