@@ -105,7 +105,7 @@ class CommandSnippet(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
         """
         Expand snippet with variables
         """
-        return Template(self.snippet).render(Context(data))
+        return Template(self.snippet or "").render(Context(data))
 
     @property
     def effective_permission_name(self):

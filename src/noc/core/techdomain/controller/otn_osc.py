@@ -87,7 +87,7 @@ class OTNOSCController(BaseController):
             channel = self.create_ad_hoc_channel(name=name, discriminator=self.DISCRIMINATOR)
             is_new = True
             # Create endpoints
-            dbe = []
+            dbe: list[DBEndpoint] = []
             for x in (start, end):
                 ep = DBEndpoint(channel=channel, resource=x.as_resource(), is_root=x == start)
                 ep.save()

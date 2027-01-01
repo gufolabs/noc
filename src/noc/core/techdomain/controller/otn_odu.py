@@ -228,7 +228,7 @@ class OTNODUController(BaseController):
             )
             is_new = True
             # Create endpoints
-            dbe = []
+            dbe: list[DBEndpoint] = []
             for x in (start, end):
                 ep = DBEndpoint(channel=channel, resource=x.as_resource())
                 ep.save()

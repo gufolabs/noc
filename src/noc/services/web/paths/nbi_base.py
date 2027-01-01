@@ -6,6 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
+from enum import Enum
 from typing import Any
 
 # Third-party modules
@@ -28,7 +29,7 @@ class NBIAPI:
     # API name
     api_name: str | None = None
     # Tags for OpenAPI documentation
-    openapi_tags: list[str] = []
+    openapi_tags: list[str | Enum] = []
 
     def __init__(self, router: APIRouter) -> None:
         self.service = get_service()

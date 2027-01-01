@@ -771,7 +771,7 @@ class CorrelatorService(BaseService):
         if not managed_object:
             self.logger.info("Empty managed object, ignoring")
             return None
-        if int(event.target.id) != managed_object.id:
+        if int(str(event.target.id)) != managed_object.id:
             metrics["alarm_change_mo"] += 1
             self.logger.info("Changing managed object to %s", managed_object.name)
         if not event.type.severity:

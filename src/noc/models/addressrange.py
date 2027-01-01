@@ -130,7 +130,7 @@ class AddressRange(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     def save(self, *args, **kwargs) -> None:
         def generate_fqdns() -> None:
             # Prepare FQDN template
-            t = Template(self.fqdn_template)
+            t = Template(self.fqdn_template or "")
             # Sync FQDNs
             sn = 0
             for ip in self.addresses:

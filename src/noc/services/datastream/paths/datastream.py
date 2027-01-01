@@ -12,6 +12,7 @@ import random
 import threading
 import time
 from collections.abc import Callable
+from enum import Enum
 from http import HTTPStatus
 from queue import Empty, Queue
 from typing import Annotated
@@ -50,7 +51,7 @@ def get_access_tokens_set(datastream, fmt: str | None = None) -> set[str]:
 class DatastreamAPI:
     def __init__(self, router: APIRouter) -> None:
         self.router = router
-        self.openapi_tags = ["api", "datastream"]
+        self.openapi_tags: list[str | Enum] = ["api", "datastream"]
         self.api_name = "datastream"
         self.ds_queue = {}
         self.loop = get_loop()

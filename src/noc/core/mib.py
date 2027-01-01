@@ -28,7 +28,7 @@ class MIBRegistry:
         self.hints = {}
         self.loaded_mibs = set()
 
-    def __getitem__(self, item: str | tuple[str, int]) -> str:
+    def __getitem__(self, item: str | tuple[str | int, ...]) -> str:
         def maybe_get(k: str) -> str:
             v = self.mib.get(k)
             if v is not None:
@@ -54,7 +54,7 @@ class MIBRegistry:
             # <name>
             return maybe_get(item)
         # (<name>, int)
-        return ".".join([maybe_get(item[0])] + [str(x) for x in item[1:]])
+        return ".".join([maybe_get(str(item[0]))] + [str(x) for x in item[1:]])
 
     @staticmethod
     def mib_to_modname(name: str) -> str:

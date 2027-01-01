@@ -42,7 +42,7 @@ class ValueType(enum.Enum):
 class ZabbixAPI:
     def __init__(self, router: APIRouter) -> None:
         self.router = router
-        self.openapi_tags = ["api", "metricscollector"]
+        self.openapi_tags: list[str | enum.Enum] = ["api", "metricscollector"]
         self.api_name = "metricscollector"
         self.ds_queue = {}
         self.loop = get_loop()

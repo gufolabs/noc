@@ -14,6 +14,7 @@ import operator
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
+from enum import Enum
 from typing import Annotated, Any
 
 # Third-party modules
@@ -83,7 +84,7 @@ class JsonDSAPI:
     """
 
     QUERY_CONFIGS: list[QueryConfig] = None
-    openapi_tags: list[str] = ["api", "grafanads"]
+    openapi_tags: list[str | Enum] = ["api", "grafanads"]
     api_name: str | None = None
     query_response_model = list[TargetResponseItem]
     variable_payload = None

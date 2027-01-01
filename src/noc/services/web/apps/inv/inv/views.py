@@ -347,7 +347,7 @@ class InvApplication(ExtApplication):
         },
     )
     def api_add_group(self, request: HttpRequest, type, name, container=None, serial=None):
-        if is_objectid(container):
+        if is_objectid(container) and container:
             c = Object.get_by_id(container)
             if not c:
                 return self.response_not_found()

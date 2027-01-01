@@ -11,6 +11,7 @@ import typing
 from abc import ABCMeta, abstractmethod
 from collections import defaultdict
 from collections.abc import Callable, Iterable
+from enum import Enum
 from http import HTTPStatus
 from typing import Annotated, Any
 
@@ -69,7 +70,7 @@ class BaseResourceAPI[T](metaclass=ABCMeta):
             raise ValueError(msg)
         self.router = router
         self.api_name = self.prefix.split("/")[-1]
-        self.openapi_tags = ["ui", self.api_name]
+        self.openapi_tags: list[str | Enum] = ["ui", self.api_name]
         self.cleaners: defaultdict[str, list[Callable[[Any], Any]]] = defaultdict(list)
         self.sort_ops: dict[str, str] = dict(split_sort(x) for x in self.sort_fields)
         if self.sort_fields:

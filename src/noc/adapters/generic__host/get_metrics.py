@@ -661,11 +661,11 @@ class Script(BaseScript, metaclass=MetricScriptBase):
 
     def set_metric(
         self,
-        id: int | tuple[str, list[str] | None],
+        id: int | str | tuple[str, list[str] | tuple[str, ...] | None] | None,
         metric: str | None = None,
         value: float = 0,
         ts: int | None = None,
-        labels: list[str] | tuple[str] | None = None,
+        labels: list[str] | tuple[str, ...] | None = None,
         type: str = "gauge",
         scale: float | Callable[..., float] = 1,
         units: str = "1",

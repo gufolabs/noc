@@ -728,7 +728,7 @@ class EscalationSequence(BaseSequence):
         if not mnt_ids:
             return
         for m_id in mnt_ids:
-            maintenance = Maintenance.get_by_id(m_id)
+            maintenance = Maintenance.get_by_id(str(m_id))
             if maintenance is None:
                 continue
             if maintenance.escalation_policy == "E":

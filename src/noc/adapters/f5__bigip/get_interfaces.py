@@ -96,6 +96,8 @@ class Script(BaseGetInterfaces[f5BIGIPProfile]):
         for vlan in vlans:
             # SVI
             v = vlans[vlan]
+            if not v["tag"]:
+                continue
             enabled_afi = []
             tag = int(v["tag"])
             if v["ipv4_addresses"]:

@@ -36,7 +36,7 @@ class BERDecoder:
         self.last_oid: str | None = None
         self.oid_msg: bytes | None = None
         self.raw_pdu: bytes | None = None
-        self.raw_varbinds: list[tuple[str, Any, bytes]] = []
+        self.raw_varbinds: list[tuple[str | None, Any, bytes]] = []
         self.display_hints = display_hints
         self.include_raw = include_raw
 
@@ -227,7 +227,7 @@ class BERDecoder:
             r.append(v)
         if self.include_raw and not msg and len(r) == 2:
             # last value
-            self.raw_varbinds.append((self.last_oid, r[-1], self.oid_msg))
+            self.raw_varbinds.append((self.last_oid, r[-1], self.oid_msg or b""))
         return r
 
     def parse_implicit(self, msg, tag):
@@ -473,7 +473,7 @@ encoder = BEREncoder()
 
 def decode(
     msg: bytes, include_raw: bool = False
-) -> tuple[tuple[int, bytes, list[Any]], bytes | None, list[tuple[str, Any, bytes]]]:
+) -> tuple[tuple[int, bytes, list[Any]], bytes | None, list[tuple[str | None, Any, bytes]]]:
     decoder = BERDecoder(include_raw=include_raw)
     data, _ = decoder.parse_tlv(msg)
     return data, decoder.raw_pdu, decoder.raw_varbinds

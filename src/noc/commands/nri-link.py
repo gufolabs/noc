@@ -43,8 +43,14 @@ class Command(BaseCommand):
         self.stdout.write("Apply NRI links from {}\n".format(ExtNRILink._meta["collection"]))
         for ll in ExtNRILink.objects.filter(link__exists=False):
             # Get objects
+            if not ll.src_mo:
+                self.stdout.write(f"No source MO for {ll.id}, skipping\n")
+                continue
             src_mo = ManagedObject.get_by_id(ll.src_mo)
             if not src_mo or src_mo.profile.is_generic:
+                continue
+            if not ll.dst_mo:
+                self.stdout.write(f"No destination MO for {ll.id}, skipping\n")
                 continue
             dst_mo = ManagedObject.get_by_id(ll.dst_mo)
             if not dst_mo or dst_mo.profile.is_generic:

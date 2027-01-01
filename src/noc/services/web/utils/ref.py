@@ -39,7 +39,7 @@ def get_reference_label(item: Label) -> LabelItem | None:
     )
 
 
-def get_reference_rg(item: ResourceGroup) -> Reference | None:
+def get_reference_rg(item: ResourceGroup | str | int) -> Reference | None:
     if not item:
         return None
     rg = ResourceGroup.get_by_id(item)

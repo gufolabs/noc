@@ -145,9 +145,9 @@ class Template(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, CollectionMixin, 
         return default
 
     def render_subject(self, LANG=None, **kwargs) -> str:
-        return jinja2.Template(self.subject).render(**kwargs)
+        return jinja2.Template(self.subject or "").render(**kwargs)
 
     def render_body(self, LANG=None, **kwargs) -> str:
         if not self.body:
             return ""
-        return jinja2.Template(self.body).render(**kwargs)
+        return jinja2.Template(self.body or "").render(**kwargs)

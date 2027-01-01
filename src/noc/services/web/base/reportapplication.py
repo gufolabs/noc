@@ -149,7 +149,7 @@ class ReportByConfigApplication(Application):
         from noc.models.report import Report
 
         if not cls.report_config:
-            cls.report_config = Report.get_by_id(cls.report_id)
+            cls.report_config = Report.get_by_id(cls.report_id) if cls.report_id else None
         return cls.report_config
 
     @property

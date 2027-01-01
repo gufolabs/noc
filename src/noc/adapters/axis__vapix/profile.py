@@ -31,7 +31,7 @@ class AxisVAPIXProfile(BaseProfile):
         command = "/axis-cgi/admin" + command
         return script.http.get(command, eof_mark=eof_mark, cached=True, use_basic=True)
 
-    def get_dict(self, script, command=None, eof_mark=None):
+    def get_dict(self, script, command=None, eof_mark=None) -> dict[str, str]:
         r = {}
         v = self.get_list(script, command, eof_mark)
         for line in v.splitlines():

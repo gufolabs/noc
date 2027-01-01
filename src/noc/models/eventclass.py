@@ -143,12 +143,12 @@ class EventClass(
 
     def clean(self) -> None:
         try:
-            jinja2.Template(self.subject_template)
+            jinja2.Template(self.subject_template or "")
         except jinja2.TemplateSyntaxError as e:
             msg = f"Subject template error {e}"
             raise ValidationError(msg) from e
         try:
-            jinja2.Template(self.body_template)
+            jinja2.Template(self.body_template or "")
         except jinja2.TemplateSyntaxError as e:
             msg = f"Subject body error {e}"
             raise ValidationError(msg) from e

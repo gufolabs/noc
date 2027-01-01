@@ -7,6 +7,7 @@
 
 # Python modules
 import hashlib
+from enum import Enum
 from importlib.resources import files
 from importlib.resources.abc import Traversable
 from pathlib import Path
@@ -41,7 +42,7 @@ class BaseAPI:
     # API name
     api_name: str | None = None
     # Tags for OpenAPI documentation
-    openapi_tags: list[str] = []
+    openapi_tags: list[str | Enum] = []
 
     hash = None
     PREFIX = Path.cwd()

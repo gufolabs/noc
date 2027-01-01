@@ -31,6 +31,7 @@ from noc.services.web.base.extapplication import api
 from noc.services.web.base.extdocapplication import ExtDocApplication
 from noc.services.web.base.mixins.caps import CapsApiMixin
 from noc.services.web.base.mixins.state import StateMixin
+from noc.services.web.base.user import logged_user
 
 
 class InterfaceApplication(CapsApiMixin, StateMixin, ExtDocApplication):
@@ -163,7 +164,7 @@ class InterfaceApplication(CapsApiMixin, StateMixin, ExtDocApplication):
 
         # Get object
         o = self.get_object_or_404(ManagedObject, id=int(managed_object))
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Permission denied")
         # Physical interfaces
         # @todo: proper ordering

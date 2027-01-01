@@ -202,9 +202,13 @@ class PhoneRange(ModelIdMixin, DocumentByIdMixin, Document):
         """
         Total phone numbers in range
         """
+        if not self.to_number or not self.from_number:
+            return 0
         return int(self.to_number) - int(self.from_number) + 1
 
     def iter_numbers(self) -> Iterator[str]:
+        if not self.to_number or not self.from_number:
+            return
         for n in range(int(self.from_number), int(self.to_number) + 1):
             yield str(n)
 

@@ -100,7 +100,7 @@ class CapsMixin:
         return {}
 
     def get_caps(
-        self: CapsHost, scope: str | None = None, exposed_scope: str | None = None
+        self, scope: str | None = None, exposed_scope: str | None = None
     ) -> dict[str, Any]:
         """
         Returns a dict of effective object capabilities
@@ -117,7 +117,7 @@ class CapsMixin:
         return caps
 
     def set_caps(
-        self: CapsHost,
+        self,
         key: str,
         value: Any,
         source: str = "manual",
@@ -179,7 +179,7 @@ class CapsMixin:
             self.save_caps(new_caps, changed_fields=changed_fields)
 
     def reset_caps(
-        self: CapsHost,
+        self,
         caps: str | None = None,
         scope: str | None = None,
         source: str | None = None,
@@ -211,7 +211,7 @@ class CapsMixin:
             self.save_caps(new_caps, changed_fields=changed_fields)
 
     def update_caps(
-        self: CapsHost,
+        self,
         caps: Mapping[str, Any],
         source: str | InputSource,
         scope: str | None = None,

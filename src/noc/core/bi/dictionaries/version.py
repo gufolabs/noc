@@ -28,7 +28,7 @@ class Version(DictionaryModel):
     def extract(cls, item: Firmware):
         return {
             "id": str(item.id),
-            "name": ch_escape(item.version),
+            "name": ch_escape(item.version or ""),
             "profile": ch_escape(item.profile.name if item.profile else ""),
             "vendor": item.vendor.name if item.vendor else "",
         }

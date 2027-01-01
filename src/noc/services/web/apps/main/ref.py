@@ -256,7 +256,7 @@ class RefAppplication(ExtApplication):
             data = list(self.refs[ref])
         total = len(data)
         if start is not None and limit is not None:
-            data = data[int(start) : int(start) + int(limit)]
+            data = data[int(str(start)) : int(str(start)) + int(str(limit))]
         if format == "ext":
             return {"total": total, "success": True, "data": data}
         return data

@@ -462,7 +462,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
             return local_ifaces, remote_ifaces
 
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         # Get links
         result = []
@@ -501,7 +501,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         from noc.core.scheduler.job import Job
 
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         link_count = defaultdict(int)
         for link in Link.object_links(o):
@@ -551,7 +551,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     )
     def api_action_set_managed(self, request: HttpRequest, ids) -> str:
         for o in ids:
-            if not o.has_access(request.user):
+            if not o.has_access(logged_user(request)):
                 continue
             o.fire_event("managed")
             o.save()
@@ -564,7 +564,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     )
     def api_action_set_unmanaged(self, request: HttpRequest, ids) -> str:
         for o in ids:
-            if not o.has_access(request.user):
+            if not o.has_access(logged_user(request)):
                 continue
             o.fire_event("unmanaged")
             o.save()
@@ -573,7 +573,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.post(r"^(?P<id>\d+)/discovery/run/$", access="change_discovery")
     def api_run_discovery(self, request: HttpRequest, id):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         r = orjson.loads(request.body).get("names", [])
         shard, d_slots = None, config.get_slot_limits(f"discovery-{o.pool.name}")
@@ -599,7 +599,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.post(r"^(?P<id>\d+)/discovery/stop/$", access="change_discovery")
     def api_stop_discovery(self, request: HttpRequest, id):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         r = orjson.loads(request.body).get("names", [])
         for name, jcls in self.DISCOVERY_JOBS:
@@ -657,7 +657,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
 
         # Get object
         o = self.get_object_or_404(ManagedObject, id=int(id))
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Permission denied")
         metrics = {}
         if o.object_profile.enable_metrics:
@@ -758,7 +758,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.delete(r"^(?P<id>\d+)/interface/(?P<if_id>[0-9a-f]{24})/$", access="change_interface")
     def api_delete_interface(self, request: HttpRequest, id, if_id):
         o = self.get_object_or_404(ManagedObject, id=int(id))
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         iface = Interface.objects.filter(managed_object=int(id), id=if_id).first()
         if iface:
@@ -773,7 +773,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
             return c.objects.get(id=v)
 
         o = self.get_object_or_404(ManagedObject, id=int(id))
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         d = orjson.loads(request.body)
         if "id" in d:
@@ -811,7 +811,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
             return self.render_json(
                 {"status": False, "message": "Not found"}, status=self.NOT_FOUND
             )
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         ws = o.object_profile.workflow.get_wiping_state()
         if not ws:
@@ -830,7 +830,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     def api_action_run_discovery(self, request: HttpRequest, ids) -> str:
         d = 0
         for o in ids:
-            if not o.has_access(request.user):
+            if not o.has_access(logged_user(request)):
                 continue
             o.run_discovery(delta=d)
             d += 1
@@ -915,7 +915,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.get(r"^(?P<id>\d+)/inventory/$", access="read")
     def api_inventory(self, request: HttpRequest, id):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         r = []
         for p in o.get_inventory():
@@ -927,7 +927,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.get(r"^(?P<id>\d+)/confdb/$", access="config")
     def api_confdb(self, request: HttpRequest, id):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         cleanup = True
         if "cleanup" in request.GET:
@@ -951,7 +951,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
         self, request: HttpRequest, id, query: str = "", cleanup: bool = True, dump: bool = False
     ):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         cdb = o.get_confdb(cleanup=cleanup)
         if cdb is None:
@@ -968,7 +968,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.get(r"^(?P<id>\d+)/job_log/(?P<job>\S+)/$", access="read")
     def api_job_log(self, request: HttpRequest, id, job):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         # fs = gridfs.GridFS(get_db(), "joblog")
         key = f"discovery-{job}-{o.id}"
@@ -980,7 +980,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.get(r"^(?P<id>\d+)/interactions/$", access="interactions")
     def api_interactions(self, request: HttpRequest, id):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         return [
             {"ts": self.to_json(i.timestamp), "op": i.op, "user": i.user, "text": i.text}
@@ -990,7 +990,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.get(r"^(?P<id>\d+)/scripts/$", access="script")
     def api_scripts(self, request: HttpRequest, id):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         r = []
         for s in o.scripts:
@@ -1013,7 +1013,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.post(r"^(?P<id>\d+)/scripts/(?P<name>[^/]+)/$", access="script")
     def api_run_script(self, request: HttpRequest, id, name) -> dict[str, Any]:
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return {"error": "Access denied"}
         if name not in o.scripts:
             return {"error": f"Script not found: {name}"}
@@ -1027,7 +1027,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.post(r"^(?P<id>\d+)/console/$", access="console")
     def api_console_command(self, request: HttpRequest, id) -> dict[str, Any]:
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return {"error": "Access denied"}
         if "commands" not in o.scripts:
             return {"error": "Script not found: commands"}
@@ -1041,7 +1041,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.get(r"(?P<id>\d+)/caps/$", access="read")
     def api_get_caps(self, request: HttpRequest, id):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         if not o.caps:
             return []
@@ -1058,7 +1058,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
             return a.execute(o, **args)
 
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         a = self.get_object_or_404(Action, name=action)
         # @todo: Check access
@@ -1183,7 +1183,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
 
         # Get object
         o = self.get_object_or_404(ManagedObject, id=int(id))
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Permission denied")
         # CPE
         # @todo: proper ordering
@@ -1227,7 +1227,7 @@ class ManagedObjectApplication(CapsApiMixin, StateMixin, ExtModelApplication):
     @api.get(r"^(?P<id>\d+)/map_lookup/$", access="read")
     def api_map_lookup(self, request: HttpRequest, id):
         o: ManagedObject = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         r = [
             {

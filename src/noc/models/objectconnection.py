@@ -46,7 +46,7 @@ class ObjectConnection(ModelIdMixin, DocumentByIdMixin, Document):
         "collection": "objectconnections",
         "strict": False,
         "auto_create_index": False,
-        "indexes": [("connection.object", "connection.name")],
+        "indexes": [["connection.object", "connection.name"]],
     }
     _model_id = "inv.ObjectConnection"
 

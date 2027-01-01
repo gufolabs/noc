@@ -229,13 +229,16 @@ def list_to_ranges(s: Iterable[int]) -> str:
         ``[1, 3, 5]`` -> ``"1,3,5"``
     """
 
+    last_start: int | None = None
+    last_end: int | None = None
+
     def f():
+        if last_start is None or last_end is None:
+            return ""
         if last_start == last_end:
             return str(last_start)
         return f"{int(last_start)}-{int(last_end)}"
 
-    last_start = None
-    last_end = None
     r: list[str] = []
     for i in sorted(s):
         if last_end is not None and i == last_end + 1:

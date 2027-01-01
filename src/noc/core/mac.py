@@ -24,7 +24,7 @@ rx_mac_address_hp = re.compile(r"^[0-9A-F]{6}-[0-9A-F]{6}$")
 # Unseparated block
 rx_mac_address_solid = re.compile(r"^[0-9A-F]{12}$")
 
-INPUT_TYPES = int | bytes | str
+INPUT_TYPES = int | bytes | str | None
 
 
 class MAC(str):
@@ -78,6 +78,9 @@ class MAC(str):
                 value = mac.decode(encoding="utf-8", errors="strict").upper()
             case str():
                 value = mac.upper()
+            case None:
+                msg = "Invalid MAC: None"
+                raise ValueError(msg)
             case _:
                 msg = f"Invalid MAC: {mac}"
                 raise ValueError(msg)

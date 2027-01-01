@@ -70,7 +70,7 @@ class ReactionRule(
         "collection": "reactionrules",
         "strict": False,
         "auto_create_index": False,
-        "indexes": [("is_active", "object_model", "conditions")],
+        "indexes": [["is_active", "object_model", "conditions"]],
     }
     _model_id = "sa.ReactionRule"
 

@@ -34,6 +34,9 @@ class Script(BaseGetCopperTDRDiag[_3Com4500Profile]):
             st = "N"
         else:
             raise self.NotSupportedError
+        if distance is None:
+            msg = f"No distance for pair {pair}"
+            raise self.NotSupportedError(msg)
         return {
             "pair": pair,
             "status": st,

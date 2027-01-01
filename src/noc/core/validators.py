@@ -42,6 +42,8 @@ def is_int(v: str | float | None) -> bool:
         is_int("Ten") -> False
         is_int(None) -> False
     """
+    if v is None:
+        return False
     try:
         v = int(v)
     except ValueError:

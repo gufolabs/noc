@@ -19,7 +19,7 @@ class Script(BaseGetInventory[MikroTikSwOSProfile]):
     name = "MikroTik.SwOS.get_inventory"
 
     def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
-        r = []
+        r: list[GetInventory] = []
         v = self.scripts.get_version()
         serial = self.capabilities.get("Chassis | Serial Number")
         r.append(

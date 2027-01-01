@@ -9,7 +9,7 @@
 import datetime as dt
 import re
 from collections import defaultdict
-from typing import Any, cast
+from typing import Any
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -190,7 +190,7 @@ class Script(BaseGetInventory[ExtremeXOSProfile]):
         return r
 
     def execute_cli(self, **kwargs: Any) -> list[GetInventory]:
-        r = []
+        r: list[GetInventory] = []
         v = self.cli("show version", cached=True)
         slots = self.get_slot()
         psu = self.get_psu()
@@ -219,9 +219,10 @@ class Script(BaseGetInventory[ExtremeXOSProfile]):
                     "number": m_number,
                     "description": ss["type"] if ss else "",
                     "vendor": "EXTREME",
-                    "part_no": m_part_no,
+                    "part_no": [m_part_no],
                     "revision": rev,
                     "serial": serial_no,
+                    "builtin": True,
                 }
             )
             if slot in psu:
@@ -229,4 +230,4 @@ class Script(BaseGetInventory[ExtremeXOSProfile]):
             if slot in fan:
                 r += fan[slot]
             r += self.get_transiever(slot=slot if ss else None)
-        return cast("list[GetInventory]", r)
+        return r

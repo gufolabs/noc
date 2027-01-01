@@ -25,6 +25,7 @@ from noc.models.managedobject import ManagedObject
 from noc.models.pool import Pool
 from noc.models.profile import Profile
 from noc.services.web.apps.sa.objectlist import ObjectListApplication, api
+from noc.services.web.base.user import logged_user
 
 
 class MonitorApplication(ObjectListApplication):
@@ -100,7 +101,7 @@ class MonitorApplication(ObjectListApplication):
     @api.get(r"^(?P<id>\d+)/discovery_job_log/$", access="read")
     def api_job_log(self, request: HttpRequest, id):
         o = self.get_object_or_404(ManagedObject, id=id)
-        if not o.has_access(request.user):
+        if not o.has_access(logged_user(request)):
             return self.response_forbidden("Access denied")
         r = []
         for job in self.job_map:

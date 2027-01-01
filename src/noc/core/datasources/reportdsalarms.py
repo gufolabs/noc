@@ -253,11 +253,11 @@ class ReportDsAlarms(BaseDataSource):
                     msg = "alarm_collections must be not empty"
                     raise ValueError(msg)
             elif name == "min_subscribers":
-                match_middle["total_subscribers_sum.sum"] = {"$gte": int(value)}
+                match_middle["total_subscribers_sum.sum"] = {"$gte": int(str(value))}
             elif name == "min_objects":
-                match_middle["total_objects_sum.sum"] = {"$gte": int(value)}
+                match_middle["total_objects_sum.sum"] = {"$gte": int(str(value))}
             elif name == "min_duration":
-                match_duration["$gte"] = int(value)
+                match_duration["$gte"] = int(str(value))
             elif name == "max_duration" and int(value) > 0:
                 match_duration["$lte"] = int(value)
             elif name == "alarm_class":

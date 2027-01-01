@@ -69,6 +69,8 @@ class ExtNRILink(ModelIdMixin, Document):
                 rmo = n.dst_mo
             else:
                 rmo = n.src_mo
+            if not rmo:
+                continue
             m = ManagedObject.get_by_id(rmo)
             if m:
                 r.add(m)

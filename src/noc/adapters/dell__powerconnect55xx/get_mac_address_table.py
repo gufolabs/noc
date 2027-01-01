@@ -31,7 +31,7 @@ class Script(BaseGetMACAddressTable[DellPowerconnect55xxProfile]):
         if vlan is not None:
             cmd += f" vlan {int(vlan)}"
         if mac is not None:
-            cmd += f" address {int(vlan)}"
+            cmd += f" address {mac}"
         r = []
         for match in self.rx_line.finditer(self.cli(cmd)):
             interface = match.group("interface")

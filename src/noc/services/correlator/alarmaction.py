@@ -68,7 +68,7 @@ class AlarmActionRunner:
     def run_action(
         self,
         action: AlarmAction,
-        **ctx: dict[str, str],
+        **ctx: Any,
     ) -> ActionResult:
         """
         Execute action

@@ -25,7 +25,7 @@ class Outage(ModelIdMixin, Document):
     }
     _model_id = "fm.Outage"
 
-    object = IntField()
+    object = IntField(null=False)
     start = DateTimeField()
     stop = DateTimeField()  # None for active outages
 
