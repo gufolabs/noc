@@ -229,10 +229,10 @@ class ActionLog:
             user = User.get_by_id(int(user))
         elif action.assigned:
             user = User.get_by_id(int(action.assigned))
-        if stub_tt_system:
-            tt_system = stub_tt_system
-        elif tt_system and not isinstance(tt_system, TTSystem):
+        if tt_system and not isinstance(tt_system, TTSystem):
             tt_system = TTSystem.get_by_id(str(tt_system))
+        elif stub_tt_system:
+            tt_system = stub_tt_system
         ts = started_at + dt.timedelta(seconds=action.delay)
         return cls(
             action=action.action,
