@@ -72,8 +72,8 @@ class Script(BaseGetInventory[NAGSNReNOSProfile]):
                     },
                 )
             ]
-        r += self.get_transceivers(1)
-        return r
+            r += self.get_transceivers(1)
+            return r
         try:
             slot = self.cli("show slot")
         except self.CLISyntaxError:

@@ -77,7 +77,7 @@ class ConfDBQuery(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
         """
         params = kwargs.copy()
         for p in self.params:
-            params[str(p.name)] = p.get_parameter().clean(str(params.get(p.name, p.default)))
+            params[p.name] = p.get_parameter().clean(params.get(p.name, p.default))
         yield from engine.query(self.source, **params)
 
     def any(self, engine, **kwargs):

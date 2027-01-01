@@ -30,4 +30,4 @@ class VLANItem(EmbeddedDocument):
     def clean(self) -> None:
         # Validate vlan and name
         VLANFilter.compile(self.vlan)
-        Template(str(self.name)).render({"vlan": 1})
+        Template(self.name or "").render({"vlan": 1})

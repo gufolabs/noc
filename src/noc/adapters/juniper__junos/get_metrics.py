@@ -261,7 +261,7 @@ class Script(GetMetricsScript):
                 continue
             probe, mc = oids[r]
             self.set_metric(
-                id=probe.sla_probe if probe.sla_probe is not None else 0,
+                id=probe.sla_probe,
                 sla_probe=probe.sla_probe,
                 metric=mc.metric,
                 value=float(results[r]),

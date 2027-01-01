@@ -541,7 +541,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
         if self.custom_subject:
             s = self.custom_subject
         else:
-            s = Jinja2Template(str(self.alarm_class.subject_template)).render(
+            s = Jinja2Template(self.alarm_class.subject_template or "").render(
                 self.get_template_vars()
             )
         if len(s) >= 255:
@@ -551,7 +551,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
     @property
     def body(self) -> str:
         # Replace to message context
-        return Jinja2Template(str(self.alarm_class.body_template)).render(self.get_template_vars())
+        return Jinja2Template(self.alarm_class.body_template or "").render(self.get_template_vars())
 
     def get_message_body(
         self,

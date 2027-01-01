@@ -111,7 +111,7 @@ class ServiceDependency(EmbeddedDocument):
         r = {""}
         if not self.name_template:
             return list(r)
-        tmpl: Template = Template(str(self.name_template))
+        tmpl: Template = Template(self.name_template or "")
         for num in range(self.active_instances):
             r.add(tmpl.render(num=num, me=me, connected=connected))
         return sorted(r)

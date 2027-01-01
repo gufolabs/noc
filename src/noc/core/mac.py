@@ -78,6 +78,9 @@ class MAC(str):
                 value = mac.decode(encoding="utf-8", errors="strict").upper()
             case str():
                 value = mac.upper()
+            case None:
+                msg = "Invalid MAC: None"
+                raise ValueError(msg)
             case _:
                 msg = f"Invalid MAC: {mac}"
                 raise ValueError(msg)

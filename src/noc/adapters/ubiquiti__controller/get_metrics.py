@@ -126,7 +126,7 @@ class Script(GetMetricsScript):
                 if mc.oid not in r:
                     continue
                 self.set_metric(
-                    id=probe.cpe if probe.cpe is not None else 0,
+                    id=probe.cpe,
                     cpe=probe.cpe,
                     metric=m,
                     value=float(r[mc.oid]),

@@ -13,6 +13,7 @@ from typing import Any, cast
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
+from noc.core.validators import is_int
 
 from .profile import AxisVAPIXProfile
 
@@ -60,7 +61,7 @@ class Script(BaseGetInterfaces[AxisVAPIXProfile]):
         root.Input.I0.Trig=closed
         """
         o = c.get("root.Input.NbrOfInputs")
-        o_int = int(o) if isinstance(o, str) else 0
+        o_int = int(o) if o is not None and is_int(o) else 0
         if o_int > 0:
             for i in range(o_int):
                 ifname = c.get(f"root.Input.I{i}.Name", "")
@@ -85,7 +86,7 @@ class Script(BaseGetInterfaces[AxisVAPIXProfile]):
         root.Output.O0.PulseTime=0
         """
         o = c.get("root.Output.NbrOfOutputs")
-        o_int = int(o) if isinstance(o, str) else 0
+        o_int = int(o) if o is not None and is_int(o) else 0
         if o_int > 0:
             for i in range(o_int):
                 ifname = c.get(f"root.Output.O{i}.Name", "")
