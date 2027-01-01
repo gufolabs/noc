@@ -34,7 +34,7 @@ class Uptime(ModelIdMixin, Document):
     }
     _model_id = "fm.Uptime"
 
-    object = IntField(null=False)
+    object = IntField(required=True, null=False)
     start = DateTimeField()
     stop = DateTimeField()  # None for active uptime
     last = DateTimeField()  # Last update

@@ -32,7 +32,7 @@ class CurlyTokenizer(LineTokenizer):
         super().__init__(data, **kwargs)
 
     def iter_strip_explicit_eol(self, iter: Iterable) -> Iterator[tuple[str]]:
-        l_eol = len(self.explicit_eol)
+        l_eol = len(self.explicit_eol or "")
         for tokens in iter:
             if tokens[-1].endswith(self.explicit_eol):
                 tokens = (*tokens[:-1], tokens[-1][:-l_eol])

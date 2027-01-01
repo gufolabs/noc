@@ -276,7 +276,7 @@ class OPMPlugin(InvPlugin):
             parent_pc = parent.parent_connection
             if not pc or not parent_pc:
                 return 0
-            return (int(parent_pc) - 1) * 2 + int(pc)
+            return (int(parent_pc) - 1) * 2 + int(pc or 0)
         return (int(obj.parent_connection) - 1) * 2 + 1
 
     CARDS: dict[uuid.UUID, type[BaseCard]] = {

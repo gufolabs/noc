@@ -2609,7 +2609,7 @@ class ManagedObject(
         return None
 
     def get_shape_overlays(self) -> list[ShapeOverlay]:
-        seen: set[ShapeOverlayPosition] = set()
+        seen: set[str | ShapeOverlayPosition] = set()
         r: list[ShapeOverlay] = []
         # ManagedObject
         if self.shape_overlay_glyph:

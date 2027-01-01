@@ -212,7 +212,7 @@ class IP:
             for a in [IP.prefix(a) if isinstance(a, str) else a for a in addresses]
             if self.contains(a)
         }
-        addresses = sorted(addresses)
+        addresses = sorted(addresses, key=str)
         # Fill the spot
         spot = []
         last = None

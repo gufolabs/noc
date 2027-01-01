@@ -1030,13 +1030,15 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
     ) -> bool | None:
         if not self.managed_object_id and not managed_object:
             logger.warning("Not exists ManagedObject. Skipping...")
-            return
+            return False
         if managed_object:
             mo = managed_object
-        else:
-            mo = ManagedObject.get_by_id(int(self.managed_object_id))
+        elif self.managed_object_id is not None:
+            mo = ManagedObject.get_by_id(self.managed_object_id)
+        else:  # pragma: no cover
+            mo = None
         if not mo:
-            return
+            return None
         if mo.id != self.managed_object_id:
             logger.info("[%s] Update managed_object field to: %s", mo.name, mo.id)
         changed = False
@@ -1064,7 +1066,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
             )
         if dry_run:
             logger.info("Send signal (managed_object): %s", ctx.event or "managed")
-            return
+            return None
         if ctx.event == "duplicate":
             mo.fire_event("unmanaged")
             logger.info("Send duplicate signal (managed_object)")

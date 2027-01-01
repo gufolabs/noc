@@ -212,7 +212,7 @@ class ManagedObjectsExtractor(BaseExtractor):
             start__lt=d
         )
         for o in Outage.objects.filter(q):
-            start = max(o.start, b)
+            start = o.start or b
             stop = o.stop if (o.stop and o.stop < d) else d
             if (stop - start).total_seconds() == td and skip_zero_avail:
                 continue

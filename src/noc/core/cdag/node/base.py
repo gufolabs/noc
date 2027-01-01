@@ -291,7 +291,7 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
         """
         yield from self.static_inputs
         if self.allow_dynamic and self.dynamic_inputs:
-            yield from self.dynamic_inputs
+            yield from self.dynamic_inputs.keys()
 
     def first_input(self) -> str | None:
         """

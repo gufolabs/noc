@@ -264,7 +264,7 @@ class BaseService:
 
     def set_cpu_affinity(self) -> None:
         """Apply CPU affinity settings."""
-        expected = AffinityController.effective_affinity(config.process.cpu_affinity)
+        expected = AffinityController.effective_affinity(config.process.cpu_affinity) or set()
         if expected is AFF_NONE:
             return
         if not AffinityController.supports_set:

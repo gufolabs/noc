@@ -86,7 +86,7 @@ class Script(BaseGetSwitchport[ZyxelZyNOSProfile]):
             name = match.group("interface")
             swp = {
                 "status": interface_status.get(name, False),
-                "802.1Q Enabled": len(port_tags[name].get("tags", None)) > 0,
+                "802.1Q Enabled": bool(port_tags[name]["tags"]),
                 "802.1ad Tunnel": vlan_stack_status.get(int(name), False),
                 "tagged": port_tags[name]["tags"],
             }

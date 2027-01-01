@@ -311,7 +311,7 @@ class _SideBuilder:
                 loop_side = self.get_loopback_connection(self.o_from, c.name)
                 if loop_side:
                     is_loop = True
-                    if loop_side not in self.loops:
+                    if loop_side and loop_side not in self.loops:
                         self.loops.add(c.name)
                         self.loops.add(loop_side)
                         side = "left" if self.has_wires else "right"

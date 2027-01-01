@@ -23,7 +23,7 @@ class ReportMetrics(BaseReportColumn):
     }
     # KEY_FIELDS = OrderedDict([("iface_name", "path")])
     CUSTOM_FILTER = {"having": [], "where": []}
-    KEY_FIELDS = None
+    KEY_FIELDS: list[str] | tuple[str, ...] | None = None
 
     def __init__(self, mos_ids, f_date, to_date, columns=None) -> None:
         super().__init__(mos_ids)

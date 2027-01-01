@@ -15,11 +15,13 @@ DEFAULT_HIST_SCALE = 1000000
 
 
 class Histogram:
-    def __init__(self, config=None, scale=DEFAULT_HIST_SCALE) -> None:
+    def __init__(
+        self, config: list[float] | None = None, scale: float = DEFAULT_HIST_SCALE
+    ) -> None:
         self.scale = DEFAULT_HIST_SCALE
         self.labels = [str(x) for x in config] + ["+Inf"]
         self.thresholds = [int(x * scale) for x in config]
-        self.metrics = [AtomicLong(0) for _ in range(len(config) + 1)]
+        self.metrics = [AtomicLong(0) for _ in range(len(config or []) + 1)]
         self.total_sum = AtomicLong(0)
         self.total_count = AtomicLong(0)
 

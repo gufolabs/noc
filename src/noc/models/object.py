@@ -392,7 +392,7 @@ class Object(
         """
         Return effective object data, including the model's defaults
         """
-        seen: set[tuple[str, str, str]] = set()  # (interface, attr, scope
+        seen: set[tuple[str | None, str, str]] = set()  # (interface, attr, scope
         r: list[ObjectAttr] = []
         # Object attributes
         for item in self.data:
@@ -412,7 +412,7 @@ class Object(
             seen.add(k)
         # Sort according to interface
         sorting_keys: dict[str, str] = {}
-        for ni, i in enumerate(sorted({x[0] for x in seen})):
+        for ni, i in enumerate(sorted(x[0] or "" for x in seen)):
             mi = ModelInterface.get_by_name(i)
             if not mi:
                 continue

@@ -89,7 +89,7 @@ class Script(GetMetricsScript):
             oids = {name: f"{base_oid}.{metrics_index}" for name, metrics_index in metrics_indexes}
 
             if oids["discards_in"]:
-                for oid, value in self.snmp.getnext(oids.get("discards_in")):
+                for oid, value in self.snmp.getnext(oids["discards_in"]):
                     iface = iface_list[int(oid[-1]) - 1]
                     if value:
                         self.set_metric(
@@ -102,7 +102,7 @@ class Script(GetMetricsScript):
                         )
 
             if oids["discards_out"]:
-                for oid, value in self.snmp.getnext(oids.get("discards_out")):
+                for oid, value in self.snmp.getnext(oids["discards_out"]):
                     iface = iface_list[int(oid[-1]) - 1]
                     if value:
                         self.set_metric(
@@ -115,7 +115,7 @@ class Script(GetMetricsScript):
                         )
 
             if oids["errors_in"]:
-                for oid, value in self.snmp.getnext(oids.get("errors_in")):
+                for oid, value in self.snmp.getnext(oids["errors_in"]):
                     iface = iface_list[int(oid[-1]) - 1]
                     if value:
                         self.set_metric(
@@ -127,7 +127,7 @@ class Script(GetMetricsScript):
                         )
 
             if oids["errors_out"]:
-                for oid, value in self.snmp.getnext(oids.get("errors_out")):
+                for oid, value in self.snmp.getnext(oids["errors_out"]):
                     iface = iface_list[int(oid[-1]) - 1]
                     if value:
                         self.set_metric(

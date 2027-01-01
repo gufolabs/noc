@@ -92,7 +92,7 @@ def on_change(
             changed_fields_old = {cf["field"]: cf["old"] for cf in changed_fields or []}
         # Process BI Dictionary
         if item:
-            bi_dict_changes[model_id].add((item, ts))
+            bi_dict_changes[model_id].add((item, ts))  # ty: ignore[invalid-argument-type]
         # Process Sensors
         if model_id == "inv.ObjectModel" and (
             "sensors" in changed_fields_old or not changed_fields_old

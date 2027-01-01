@@ -212,7 +212,7 @@ class Peer(ModelIdMixin, ModelByIdMixin, NOCModel, LabelMixin):
     def get_rpsl(self) -> str:
         if not self.peering_point:
             return ""
-        s = f"import: from AS{int(self.remote_asn)}"
+        s = f"import: from AS{self.remote_asn}"
         s += f" at {self.peering_point.hostname}"
         actions = []
         local_pref = self.effective_local_pref

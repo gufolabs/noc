@@ -1438,7 +1438,7 @@ class ActiveAlarm(ModelIdMixin, DocumentByIdMixin, Document):
 
         if self.managed_object and self.managed_object.segment.is_redundant:
             uplinks = self.managed_object.uplinks
-            lost_redundancy = len(uplinks) > 1
+            lost_redundancy = len(uplinks or []) > 1
             affected_subscribers = summary_to_list(
                 self.managed_object.segment.total_subscribers, SubscriberProfile
             )
