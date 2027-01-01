@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -28,4 +28,4 @@ class Script(BaseGetVlans[JuniperJUNOSProfile]):
         r = []
         v = self.cli("show vlans brief")
         r.extend(match.groupdict() for match in self.rx_vlan_line.finditer(v))
-        return r
+        return cast("list[GetVlansItem]", r)

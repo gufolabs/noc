@@ -107,7 +107,6 @@ from noc.core.mx import (
     send_message,
 )
 from noc.core.profile.names import mangle_profile_name
-from noc.core.protocols.scripts import ScriptsProto
 from noc.core.resourcegroup.decorator import resourcegroup
 from noc.core.scheduler.job import Job
 from noc.core.script.caller import SessionContext
@@ -901,7 +900,7 @@ class ManagedObject(
         self._scripts_caller = caller
 
     @property
-    def scripts(self) -> ScriptsProto:
+    def scripts(self) -> ScriptsProxy:
         sp = getattr(self, "_scripts", None)
         if sp:
             return sp
@@ -2101,7 +2100,10 @@ class ManagedObject(
             return self.snmp_rate_limit
         if self.version:
             fw_settings = self.version.get_effective_object_settings()
-            return fw_settings.get("snmp_rate_limit", self.object_profile.snmp_rate_limit)
+            r = fw_settings.get("snmp_rate_limit")
+            if r is None:
+                return self.object_profile.snmp_rate_limit
+            return int(r)
         return self.object_profile.snmp_rate_limit
 
     @classmethod

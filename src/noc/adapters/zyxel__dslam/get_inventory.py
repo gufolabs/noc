@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -28,12 +28,15 @@ class Script(BaseGetInventory[ZyxelDSLAMProfile]):
 
     def execute(self, **kwargs: Any) -> list[GetInventory]:
         match = self.ensure_search(self.rx_hw, self.cli("sys info show"))
-        return [
-            {
-                "type": "CHASSIS",
-                "vendor": "ZYXEL",
-                "part_no": match.group("part_no"),
-                "serial": match.group("serial"),
-                "revision": match.group("revision"),
-            }
-        ]
+        return cast(
+            "list[GetInventory]",
+            [
+                {
+                    "type": "CHASSIS",
+                    "vendor": "ZYXEL",
+                    "part_no": match.group("part_no"),
+                    "serial": match.group("serial"),
+                    "revision": match.group("revision"),
+                }
+            ],
+        )

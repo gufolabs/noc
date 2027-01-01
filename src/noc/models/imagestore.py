@@ -44,7 +44,7 @@ class ImageStore(ModelIdMixin, DocumentByIdMixin, Document):
     def __str__(self) -> str:
         return f"{self.type}: {self.name}"
 
-    def get_content_type(self) -> str:
+    def get_content_type(self) -> str | None:
         """
         Return content-type string
         """

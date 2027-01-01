@@ -40,7 +40,7 @@ class ReportLOC(SimpleReport):
                 cone_powers[p.id] += ppower(cp)
                 # Assign to prefixes
                 for i in IP.prefix(cp).iter_cover(powermask):
-                    pfx = i.prefix
+                    pfx = i.prefix_str
                     try:
                         prefixes[pfx].add(p.id)
                     except KeyError:

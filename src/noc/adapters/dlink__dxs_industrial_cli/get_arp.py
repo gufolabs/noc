@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -29,4 +29,4 @@ class Script(BaseGetARP[DLinkDxSIndustrialCLIProfile]):
             if i[0].startswith("Total Entries"):
                 break
             r.append({"ip": i[0], "mac": i[1], "interface": i[2]})
-        return r
+        return cast("list[GetARPItem]", r)

@@ -8,7 +8,7 @@
 # Python modules
 from collections import defaultdict
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -196,4 +196,4 @@ class Script(BaseGetInterfaces[NateksNetXpertProfile]):
                         "snmp_ifindex": l["snmp_ifindex"],
                     }
                 ]
-        return [{"interfaces": r}]
+        return cast("list[GetInterfaces]", [{"interfaces": r}])

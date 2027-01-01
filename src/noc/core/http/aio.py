@@ -140,7 +140,7 @@ class HttpClient(GufoHttpClient):
         except TimeoutError:
             metrics["httpclient_timeouts"] += 1
             return ERR_TIMEOUT, {}, b"Timed out while sending request"
-        return r.status, r.headers, r.content
+        return r.status, dict[str, Any](r.headers.items()), r.content
 
     async def get(  # ty: ignore[incompatible-method-override]
         self, url: str, /, headers: dict[str, bytes] | None = None
@@ -161,7 +161,7 @@ class HttpClient(GufoHttpClient):
         except TimeoutError:
             metrics["httpclient_timeouts"] += 1
             return ERR_TIMEOUT, {}, b"Timed out while sending request"
-        return r.status, r.headers, r.content
+        return r.status, dict[str, Any](r.headers.items()), r.content
 
     async def post(  # ty: ignore[incompatible-method-override]
         self,
@@ -186,7 +186,7 @@ class HttpClient(GufoHttpClient):
         except TimeoutError:
             metrics["httpclient_timeouts"] += 1
             return ERR_TIMEOUT, {}, b"Timed out while sending request"
-        return r.status, r.headers, r.content
+        return r.status, dict[str, Any](r.headers.items()), r.content
 
     async def put(  # ty: ignore[incompatible-method-override]
         self,
@@ -211,4 +211,4 @@ class HttpClient(GufoHttpClient):
         except TimeoutError:
             metrics["httpclient_timeouts"] += 1
             return ERR_TIMEOUT, {}, b"Timed out while sending request"
-        return r.status, r.headers, r.content
+        return r.status, dict[str, Any](r.headers.items()), r.content

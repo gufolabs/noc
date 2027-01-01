@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -31,4 +31,4 @@ class Script(BaseGetARP[TPLinkT2600GProfile]):
             }
             for match in self.rx_line.finditer(cmd)
         )
-        return r
+        return cast("list[GetARPItem]", r)

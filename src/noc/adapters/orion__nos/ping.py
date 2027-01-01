@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -45,11 +45,14 @@ class Script(BasePing[OrionNOSProfile]):
         s = self.cli(cmd)
         match = self.rx_result.search(s)
         if match:
-            return {
-                "success": match.group("success"),
-                "count": match.group("count"),
-                "min": match.group("min"),
-                "avg": match.group("avg"),
-                "max": match.group("max"),
-            }
+            return cast(
+                "Ping",
+                {
+                    "success": match.group("success"),
+                    "count": match.group("count"),
+                    "min": match.group("min"),
+                    "avg": match.group("avg"),
+                    "max": match.group("max"),
+                },
+            )
         return {"success": 0, "count": count}

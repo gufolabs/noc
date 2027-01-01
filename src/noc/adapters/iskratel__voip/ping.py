@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -32,11 +33,14 @@ class Script(BasePing[IskratelVOIPProfile]):
         cmd = f"ping {address}"
         match = self.rx_result.search(self.cli(cmd))
         if match:
-            return {
-                "success": match.group("success"),
-                "count": match.group("count"),
-                "min": match.group("min"),
-                "avg": match.group("avg"),
-                "max": match.group("max"),
-            }
+            return cast(
+                "Ping",
+                {
+                    "success": match.group("success"),
+                    "count": match.group("count"),
+                    "min": match.group("min"),
+                    "avg": match.group("avg"),
+                    "max": match.group("max"),
+                },
+            )
         return {"success": 0, "count": 3}

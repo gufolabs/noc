@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -29,4 +30,4 @@ class Script(BaseGetVlans[HPArubaProfile]):
                     "name": name,
                 }
             )
-        return r
+        return cast("list[GetVlansItem]", r)

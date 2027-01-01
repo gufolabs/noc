@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -99,4 +100,4 @@ class Script(BaseGetInventory[EltexMA4000Profile]):
             for i in range(sfp_count):
                 sfp[i]["revision"] = items[i].strip()
             res.extend(sfp[i] for i in range(sfp_count))
-        return res
+        return cast("list[GetInventory]", res)

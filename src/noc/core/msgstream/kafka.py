@@ -247,7 +247,7 @@ class KafkaClient:
         return self.admin_client
 
     @staticmethod
-    def get_topic_config(name, replication_factor: int = 1) -> dict[str, str]:
+    def get_topic_config(name, replication_factor: int = 1) -> dict[str, str] | None:
         """
         Return topic retention settings
         Args:

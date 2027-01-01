@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -237,7 +237,7 @@ class Script(BaseGetInventory[JuniperJUNOSProfile]):
         self.chassis_no = None
         self.virtual_chassis = None
         v = self.cli("show chassis hardware", cached=True)
-        objects = []
+        objects: list[dict[str, Any]] = []
         sensors = self.get_sensors_cli()
         chassis_sn = set()
         p_hardware = self.parse_hardware(v)
@@ -357,7 +357,7 @@ class Script(BaseGetInventory[JuniperJUNOSProfile]):
                 obj["data"] = xcvr_data
             objects.append(obj)
 
-        return objects
+        return cast("list[GetInventory]", objects)
 
     def get_type(self, name):
         name = name.upper()
@@ -518,7 +518,7 @@ class Script(BaseGetInventory[JuniperJUNOSProfile]):
     def execute_snmp(self, **kwargs: Any) -> list[GetInventory]:
         self.chassis_no = None
         self.virtual_chassis = None
-        objects = []
+        objects: list[dict[str, Any]] = []
         chassis_sn = set()
         sensors = self.get_sensors_snmp()
         transc = self.get_transceivers_snmp()

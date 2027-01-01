@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -167,7 +167,7 @@ class Script(BaseGetInterfaces[QtechQSW2800Profile]):
                     sub["ipv4_addresses"] = []
                     vid = self.ensure_search(self.rx_vid, ifname)
                     sub["vlan_ids"] = [int(vid.group("vid"))]
-                ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix
+                ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix_str
                 sub["ipv4_addresses"].append(ip)
             # management interface may have IP address
             if l.strip() == "IPv4 address is:" and iface["name"] == "Ethernet0":
@@ -188,4 +188,4 @@ class Script(BaseGetInterfaces[QtechQSW2800Profile]):
             # the following lines are not important
             if l.strip() == "Input packets statistics:":
                 r.append(iface)
-        return [{"interfaces": r}]
+        return cast("list[GetInterfaces]", [{"interfaces": r}])

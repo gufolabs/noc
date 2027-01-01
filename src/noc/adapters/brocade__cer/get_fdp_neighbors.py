@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_fdp_neighbors import BaseGetFDPNeighbors, GetFDPNeighbors
@@ -39,4 +39,4 @@ class Script(BaseGetFDPNeighbors[BrocadeCERProfile]):
             for match in self.rx_entry.finditer(self.cli("show fdp neighbors detail"))
         ]
 
-        return {"device_id": device_id, "neighbors": neighbors}
+        return cast("GetFDPNeighbors", {"device_id": device_id, "neighbors": neighbors})

@@ -9,6 +9,7 @@
 
 # Python modules
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_config import BaseGetConfig, GetConfigItem
@@ -45,4 +46,4 @@ class Script(BaseGetConfig[NSNTIMOSProfile]):
             self.cli("exit")
             configs.append(conf)
 
-        return configs
+        return cast("list[GetConfigItem] | str", configs)

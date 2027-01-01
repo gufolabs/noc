@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -52,4 +52,4 @@ class Script(BaseGetPortchannel[OSFreeBSDProfile]):
             if "type" not in self.iface:
                 self.iface["type"] = "S"
             self.interfaces.append(self.iface)
-        return self.interfaces
+        return cast("list[GetPortchannelItem]", self.interfaces)

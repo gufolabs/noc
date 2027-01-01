@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -40,4 +41,4 @@ class Script(BaseGetVlans[HuaweiMA5600TProfile]):
                 match = self.rx_vlan3.search(c)
                 if match:
                     r.append({"vlan_id": int(match.group("vlanid"))})
-        return r
+        return cast("list[GetVlansItem]", r)

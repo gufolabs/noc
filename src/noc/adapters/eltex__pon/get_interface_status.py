@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -67,4 +67,4 @@ class Script(BaseGetInterfaceStatus[EltexPONProfile]):
                     cmd = f"show interfaces status {interface}\r"
                     match = self.ensure_search(self.rx_status, self.cli(cmd))
                     r.append({"interface": interface, "status": match.group("status") == "up"})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

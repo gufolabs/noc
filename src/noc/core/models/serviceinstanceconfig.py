@@ -129,7 +129,7 @@ class NetworkHostInstance(ServiceInstanceConfig):
     type = InstanceType.ASSET
 
     @classmethod
-    def from_group(cls, group) -> list[NetworkHostInstance]:
+    def from_group(cls, group) -> list[ServiceInstanceConfig]:
         # NOC modules
         from noc.models.resourcegroup import ResourceGroup
 

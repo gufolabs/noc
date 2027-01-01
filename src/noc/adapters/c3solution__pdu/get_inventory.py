@@ -5,7 +5,8 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
-# NOC modules
+# Python modules
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -62,13 +63,16 @@ class Script(BaseGetInventory[C3SolutionPDUProfile]):
         platform = self.snmp.get("1.3.6.1.4.1.30966.6.1.1.2.0")
         part_no = f"RPDU={platform.strip()}"
         sensors = self.get_chassis_sensors()
-        return [
-            {
-                "type": "CHASSIS",
-                "vendor": "Vertiv",
-                "part_no": [part_no],
-                # "serial": serial,
-                # "revision": revision,
-                "sensors": sensors,
-            }
-        ]
+        return cast(
+            "list[GetInventory]",
+            [
+                {
+                    "type": "CHASSIS",
+                    "vendor": "Vertiv",
+                    "part_no": [part_no],
+                    # "serial": serial,
+                    # "revision": revision,
+                    "sensors": sensors,
+                }
+            ],
+        )

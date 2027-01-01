@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.script.http.base import HTTPError
@@ -40,4 +43,4 @@ class Script(BaseGetVersion[DLinkDIRProfile]):
                 "version": rr[2],
                 "attributes": {"HW version": rr[1]},
             }
-        return r
+        return cast("GetVersion", r)

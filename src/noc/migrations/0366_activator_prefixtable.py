@@ -53,6 +53,6 @@ class Migration(BaseMigration):
                     INSERT INTO main_prefixtableprefix(table_id, afi, prefix)
                     VALUES(%s, '4', %s)
                     """,
-                    [pt_id, p.prefix],
+                    [pt_id, p.prefix_str],
                 )
             self.db.execute("UPDATE sa_activator SET prefix_table_id=%s WHERE id=%s", [pt_id, id])

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import (
@@ -54,7 +54,7 @@ class Script(BaseGetLLDPNeighbors[H3CVRPProfile]):
         if lldp:
             i["neighbors"].append(parse_neighbor(lldp))
             r.append(i)
-        return r
+        return cast("list[GetLLDPNeighbors]", r)
 
 
 def parse_neighbor(text):

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -58,9 +58,12 @@ class Script(BaseGetVersion[UbiquitiAirOSProfile]):
         v_match = self.ensure_search(self.rx_version, version)
         version = v_match.group("prefix") + "." + v_match.group("version")
         serial = MACAddressParameter().clean(serial).replace(":", "").upper()
-        return {
-            "vendor": "Ubiquiti",
-            "platform": platform,
-            "version": version,
-            "attributes": {"Serial Number": serial},
-        }
+        return cast(
+            "GetVersion",
+            {
+                "vendor": "Ubiquiti",
+                "platform": platform,
+                "version": version,
+                "attributes": {"Serial Number": serial},
+            },
+        )

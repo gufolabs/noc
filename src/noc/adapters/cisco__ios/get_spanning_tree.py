@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -234,4 +234,4 @@ class Script(BaseGetSpanningTree[CiscoIOSProfile]):
             return self.process_mstp(v)
         # elif "No spanning tree instance exists" in v \
         # or "No spanning tree instances exist" in v:
-        return {"mode": "None", "instances": []}
+        return cast("GetSpanningTree", {"mode": "None", "instances": []})

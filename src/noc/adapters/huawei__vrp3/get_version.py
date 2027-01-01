@@ -8,7 +8,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -43,4 +43,4 @@ class Script(BaseGetVersion[HuaweiVRP3Profile]):
         if bios:
             r.update({"attributes": {}})
             r["attributes"].update({"Boot PROM": bios.group("bios")})
-        return r
+        return cast("GetVersion", r)

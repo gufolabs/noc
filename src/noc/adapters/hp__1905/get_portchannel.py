@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -84,7 +84,7 @@ class Script(BaseGetPortchannel[HP1905Profile]):
                             "members": members,
                         }
                     )
-                return r
+                return cast("list[GetPortchannelItem]", r)
 
         # Fallback to CLI
         msg = "Not implemented"

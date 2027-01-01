@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -86,7 +86,7 @@ class Script(BaseGetVersion[ZyxelMSANProfile]):
                     if "attributes" not in r:
                         r["attributes"] = {}
                     r["attributes"]["Serial Number"] = match.group("serial").strip()
-                return r
+                return cast("GetVersion", r)
             raise self.NotSupportedError
         r = {
             "vendor": "ZyXEL",
@@ -98,4 +98,4 @@ class Script(BaseGetVersion[ZyxelMSANProfile]):
             r["attributes"]["HW version"] = match.group("hardware")
         if ("serial" in match.groupdict()) and (match.group("serial")):
             r["attributes"]["Serial Number"] = match.group("serial")
-        return r
+        return cast("GetVersion", r)

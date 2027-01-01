@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -49,4 +49,4 @@ class Script(BasePing[HPComwareProfile]):
             r["min"] = match.group("min")
             r["avg"] = match.group("avg")
             r["max"] = match.group("max")
-        return r
+        return cast("Ping", r)

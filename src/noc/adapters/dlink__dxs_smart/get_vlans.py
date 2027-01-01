@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -31,10 +31,10 @@ class Script(BaseGetVlans[DLinkDxSSmartProfile]):
             {"vlan_id": oid.split(".")[-1], "name": v}
             for oid, v in self.snmp.getnext(f_oid, bulk=True)
         )
-        return r
+        return cast("list[GetVlansItem]", r)
 
     def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
         vlans = self.profile.get_vlans(self)
         r.extend({"vlan_id": v["vlan_id"], "name": v["vlan_name"]} for v in vlans)
-        return r
+        return cast("list[GetVlansItem]", r)

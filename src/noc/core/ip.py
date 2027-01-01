@@ -42,17 +42,17 @@ class IP:
         Args:
             prefix: String containing prefix in the form address/mask.
         """
-        self.prefix = prefix
+        self.prefix_str = prefix
         self.address, mask = prefix.split("/")
         self.mask = int(mask)
 
     def __repr__(self) -> str:
         """Returns string representation of prefix."""
-        return f"<IPv{self.afi} {self.prefix}>"
+        return f"<IPv{self.afi} {self.prefix_str}>"
 
     def __str__(self) -> str:
         """Returns string containing prefix."""
-        return self.prefix
+        return self.prefix_str
 
     def __len__(self) -> int:
         """Returns mask length (in bits)."""
@@ -145,7 +145,7 @@ class IP:
         if mask == self.mask:
             yield self
             return
-        s = IP.prefix(self.prefix.split("/")[0] + f"/{int(mask)}")
+        s = IP.prefix(self.prefix_str.split("/")[0] + f"/{int(mask)}")
         maxmask = 32 if self.afi == "4" else 128
         dist = 2 ** (maxmask - mask)
         for i in range(2 ** (mask - self.mask)):
@@ -247,7 +247,7 @@ class IP:
                 return [a for a in spot if a is None or a not in ignored]
         return spot
 
-    def rebase(self, base: IP, new_base: IP) -> IPv4 | IPv6:
+    def rebase(self, base: IP, new_base: IP) -> Self:
         """Rebase this prefix from *base* to *new_base*.
 
         Args:
@@ -509,12 +509,12 @@ class IPv4(IP):
             n = 0
             m = 2
             while d % m == 0 and n < 32:
-                if IPv4(f"{first.prefix.split('/')[0]}/{int(31 - n)}").last < last:
+                if IPv4(f"{first.prefix_str.split('/')[0]}/{int(31 - n)}").last < last:
                     n += 1
                     m <<= 1
                 else:
                     break
-            pfx = IPv4(f"{first.prefix.split('/')[0]}/{int(32 - n)}")
+            pfx = IPv4(f"{first.prefix_str.split('/')[0]}/{int(32 - n)}")
             r.append(pfx)
             nfirst = pfx.last + 1
             if nfirst.d == first.d:
@@ -710,7 +710,7 @@ class IPv6(IP):
 
     def __hash__(self) -> int:
         """Hash the IPv6 instance (by prefix string)."""
-        return hash(self.prefix)
+        return hash(self.prefix_str)
 
     def __eq__(self, other):
         """== operator."""

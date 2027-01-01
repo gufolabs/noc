@@ -8,7 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -86,4 +86,4 @@ class Script(BaseGetInterfaces[CambiumePMPProfile]):
                         "snmp_ifindex": l["snmp_ifindex"],
                     }
                 ]
-        return [{"interfaces": r}]
+        return cast("list[GetInterfaces]", [{"interfaces": r}])

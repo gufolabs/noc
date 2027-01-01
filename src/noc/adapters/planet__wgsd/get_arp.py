@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -34,7 +34,7 @@ class Script(BaseGetARP[PlanetWGSDProfile]):
             )  # Vlan ID, not interface name!
             mac = ":".join(f"{ord(c):02x}" for c in v[2])
             r.append({"ip": v[3], "mac": mac, "interface": iface})
-        return r
+        return cast("list[GetARPItem]", r)
 
     def execute_cli(self, **kwargs: Any) -> list[GetARPItem]:
         r = []
@@ -51,4 +51,4 @@ class Script(BaseGetARP[PlanetWGSDProfile]):
                         "interface": match.group("interface"),
                     }
                 )
-        return r
+        return cast("list[GetARPItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,6 +23,6 @@ class Script(BaseGetARP[HPGbE2Profile]):
     name = "HP.GbE2.get_arp"
 
     def execute(self, **kwargs: Any) -> list[GetARPItem]:
-        r = self.cli("/i/l3/arp/dump", list_re=rx_line)
+        r = cast("list[GetARPItem]", self.cli("/i/l3/arp/dump", list_re=rx_line))
         self.cli("/")
         return r

@@ -8,7 +8,7 @@
 # NOC modules
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -29,4 +29,4 @@ class Script(BaseGetARP[EltexESRProfile]):
             if mac == "--":
                 mac = None
             r.append({"ip": ip, "mac": mac, "interface": iface})
-        return r
+        return cast("list[GetARPItem]", r)

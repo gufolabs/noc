@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -33,4 +33,4 @@ class Script(BasePing[UpvelUPProfile]):
             cmd += f" size {int(size)}"
         s = self.cli(cmd)
         match = self.ensure_search(self.rx_result, s)
-        return match.groupdict()
+        return cast("Ping", match.groupdict())

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -41,4 +41,4 @@ class Script(BaseGetMACAddressTable[EricssonSEOSProfile]):
             for i in t
             if is_int(i[0])
         )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

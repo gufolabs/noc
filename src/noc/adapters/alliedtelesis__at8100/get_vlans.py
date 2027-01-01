@@ -7,7 +7,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -24,4 +24,4 @@ class Script(BaseGetVlans[AlliedTelesisAT8100Profile]):
         v = self.cli("show vlan brief", cached=True)
         t = parse_table(v, allow_wrap=True)
         r.extend({"vlan_id": int(i[0]), "name": i[1]} for i in t)
-        return r
+        return cast("list[GetVlansItem]", r)

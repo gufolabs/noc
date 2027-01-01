@@ -350,11 +350,11 @@ class ObjectDiscoveryRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Docu
             groups: Groups
         """
         checks = self.parse_check(checks)
-        action = None
+        action: str | None = None
         for c in self.conditions:
             if c.is_match(labels, data, checks, groups or set()) and c.action:
                 action = c.action
-        return action or self.default_action
+        return action or str(self.default_action)
 
     def get_sync_settings(
         self,

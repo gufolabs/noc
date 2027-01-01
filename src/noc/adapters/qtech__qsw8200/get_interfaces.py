@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -165,4 +165,4 @@ class Script(BaseGetInterfaces[QtechQSW8200Profile]):
                     i["aggregated_interface"] = pc["interface"]
                     if pc["type"] == "L":
                         i["enabled_protocols"] = ["LACP"]
-        return [{"interfaces": r}]
+        return cast("list[GetInterfaces]", [{"interfaces": r}])

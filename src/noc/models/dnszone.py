@@ -189,7 +189,7 @@ class DNSZone(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, NOCModel, LabelMix
             if len(p) != 32:
                 r += "::"
             prefix = r + f"/{int(length * 4)}"
-            return IPv6(prefix).normalized.prefix
+            return IPv6(prefix).normalized.prefix_str
 
     @classmethod
     def get_reverse_for_address(cls, address):

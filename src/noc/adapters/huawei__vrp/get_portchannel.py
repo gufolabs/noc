@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -63,4 +63,4 @@ class Script(BaseGetPortchannel[HuaweiVRPProfile]):
                     # GigabitEthernet0/3/0(hr)
                     iface = iface.split("(")[0]
                 r[-1]["members"].append(iface)
-        return r
+        return cast("list[GetPortchannelItem]", r)

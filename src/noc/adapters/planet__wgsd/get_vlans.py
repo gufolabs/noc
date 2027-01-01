@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -29,7 +29,7 @@ class Script(BaseGetVlans[PlanetWGSDProfile]):
             mib["Q-BRIDGE-MIB::dot1qVlanFdbId"], mib["Q-BRIDGE-MIB::dot1qVlanStaticName"]
         ):
             r.append({"vlan_id": vlan, "name": name})
-        return r
+        return cast("list[GetVlansItem]", r)
 
     def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         r = []
@@ -38,4 +38,4 @@ class Script(BaseGetVlans[PlanetWGSDProfile]):
                 r.append(match.groupdict())
             else:
                 r.append({"vlan_id": int(match.group("vlan_id"))})
-        return r
+        return cast("list[GetVlansItem]", r)

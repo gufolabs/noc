@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -36,4 +36,4 @@ class Script(BaseGetInterfaceStatus[QtechQSW2800Profile]):
             if iface.startswith("Vlan") or iface.startswith("l2over"):
                 continue
             r.append({"interface": iface, "status": match.group("status").lower() == "up"})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

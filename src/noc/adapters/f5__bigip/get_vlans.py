@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -29,4 +29,4 @@ class Script(BaseGetVlans[f5BIGIPProfile]):
                 match = self.rx_tag.search(data)
                 if match:
                     r.append({"vlan_id": match.group("tag"), "name": h[11:]})
-        return r
+        return cast("list[GetVlansItem]", r)

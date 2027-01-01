@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,4 +23,4 @@ class Script(BaseGetARP[ExtremeXOSProfile]):
     )
 
     def execute(self, **kwargs: Any) -> list[GetARPItem]:
-        return self.cli("sh iparp", list_re=self.rx_line)
+        return cast("list[GetARPItem]", self.cli("sh iparp", list_re=self.rx_line))

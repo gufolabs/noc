@@ -8,6 +8,7 @@
 # Python modules
 import re
 from itertools import compress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -137,7 +138,7 @@ class Script(BaseGetSwitchport[CiscoIOSProfile]):
                     "members": [],
                 }
             # r[port_num]["802.1Q Enabled"] = True
-        return list(r.values())
+        return cast("list[GetSwitchportItem]", list(r.values()))
 
     def parse_config(self):
         r = []
@@ -245,4 +246,4 @@ class Script(BaseGetSwitchport[CiscoIOSProfile]):
                 iface["description"] = descriptions[interface]
 
             r.append(iface)
-        return r
+        return cast("list[GetSwitchportItem]", r)

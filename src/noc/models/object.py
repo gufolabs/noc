@@ -315,7 +315,7 @@ class Object(
     @property
     def is_xcvr(self) -> bool:
         """Check if object is transceiver."""
-        return self.model.cr_context and self.model.cr_context == "XCVR"
+        return self.model.cr_context == "XCVR"
 
     def get_nested_ids(self):
         """
@@ -619,17 +619,20 @@ class Object(
         # Strange things happen
         return None, None, None
 
-    def get_genderless_connections(self, name: str) -> list[tuple[Any, Object, str]]:
+    def get_genderless_connections(self, name: str) -> list[tuple[Any, Object | None, str]]:
         """
         Get genderless connections
         """
         from .objectconnection import ObjectConnection
 
-        r = []
+        r: list[tuple[Any, Object, str]] = []
         for c in ObjectConnection.objects.filter(
             __raw__={"connection": {"$elemMatch": {"object": self.id, "name": name}}}
         ):
-            r.extend([c, x.object, x.name] for x in c.connection if x.object.id != self.id)
+            for x in c.connection:
+                if x.object is None or x.object.id == self.id or x.name is None:
+                    continue
+                r.append((c, x.object, x.name))
         return r
 
     def get_container(self) -> Object | None:
@@ -786,7 +789,7 @@ class Object(
             raise ConnectionError(msg)
         # Check for connection
         for c, ro, rname in self.get_genderless_connections(name):
-            if ro.id == remote_object.id and rname == remote_name:
+            if ro is not None and ro.id == remote_object.id and rname == remote_name:
                 c.data = data or {}
                 c.save()
                 return
@@ -1050,9 +1053,11 @@ class Object(
         """
         if hasattr(mo, "id"):
             mo = mo.id
-        return cls.objects.filter(
-            data__match={"interface": "management", "attr": "managed_object", "value": mo}
-        ).read_preference(ReadPreference.SECONDARY_PREFERRED)
+        return list(
+            cls.objects.filter(
+                data__match={"interface": "management", "attr": "managed_object", "value": mo}
+            ).read_preference(ReadPreference.SECONDARY_PREFERRED)
+        )
 
     @classmethod
     def get_cpe(cls, cpe) -> Object | None:
@@ -1061,9 +1066,11 @@ class Object(
         """
         if hasattr(cpe, "id"):
             cpe = str(cpe.id)
-        return cls.objects.filter(
-            data__match={"interface": "cpe", "attr": "cpe_id", "value": cpe}
-        ).read_preference(ReadPreference.SECONDARY_PREFERRED)
+        return (
+            cls.objects.filter(data__match={"interface": "cpe", "attr": "cpe_id", "value": cpe})
+            .read_preference(ReadPreference.SECONDARY_PREFERRED)
+            .first()
+        )
 
     def iter_managed_object_id(self) -> Iterator[int]:
         for d in Object._get_collection().aggregate(

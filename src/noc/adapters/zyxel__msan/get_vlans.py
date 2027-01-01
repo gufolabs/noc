@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -39,7 +39,7 @@ class Script(BaseGetVlans[ZyxelMSANProfile]):
                     r.append({"vlan_id": vid, "name": name})
                 else:
                     r.append({"vlan_id": vid})
-            return r
+            return cast("list[GetVlansItem]", r)
         try:
             v = self.cli("switch vlan show *")
         except self.CLISyntaxError:
@@ -57,7 +57,7 @@ class Script(BaseGetVlans[ZyxelMSANProfile]):
                     r.append({"vlan_id": vid, "name": name})
                 else:
                     r.append({"vlan_id": vid})
-            return r
+            return cast("list[GetVlansItem]", r)
         try:
             v = self.cli("lcman svlan show", cached=True)
         except self.CLISyntaxError as e:
@@ -67,4 +67,4 @@ class Script(BaseGetVlans[ZyxelMSANProfile]):
             if vid == 1:
                 continue
             r.append({"vlan_id": vid})
-        return r
+        return cast("list[GetVlansItem]", r)

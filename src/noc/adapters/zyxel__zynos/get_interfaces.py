@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -81,7 +81,7 @@ class Script(BaseGetInterfaces[ZyxelZyNOSProfile]):
         except self.CLISyntaxError:
             return set()
         return {
-            IPv4(match.group("ip"), netmask=match.group("mask")).prefix
+            IPv4(match.group("ip"), netmask=match.group("mask")).prefix_str
             for match in self.rx_rip_status.finditer(v)
             if match.group("direction").lower() != "none"
         }
@@ -185,7 +185,7 @@ class Script(BaseGetInterfaces[ZyxelZyNOSProfile]):
         ipifarr = {}
         for match in self.rx_ipif.finditer(self.cli("show ip")):
             vid = int(match.group("vid"))
-            ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix
+            ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix_str
             if vid not in ipifarr:
                 ipifarr[vid] = [ip]
             else:
@@ -223,4 +223,4 @@ class Script(BaseGetInterfaces[ZyxelZyNOSProfile]):
                 if i in ospf_addresses:
                     iface["subinterfaces"][0]["enabled_protocols"].append("OSPF")
             interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

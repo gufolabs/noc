@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -82,7 +82,7 @@ class Script(BaseGetInventory[RaisecomROSProfile]):
             }
         ]
         if self.is_rotek:
-            return r
+            return cast("list[GetInventory]", r)
         if self.is_iscom2924g:
             v = self.cli("show transceiver information port-list 1-28")
         else:
@@ -131,4 +131,4 @@ class Script(BaseGetInventory[RaisecomROSProfile]):
                     "description": description,
                 }
             )
-        return r
+        return cast("list[GetInventory]", r)

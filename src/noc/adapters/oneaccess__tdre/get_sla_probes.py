@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_sla_probes import BaseGetSLAProbes, GetSLAProbes
@@ -56,4 +56,4 @@ class Script(BaseGetSLAProbes[OneAccessTDREProfile]):
                 "target": match.group("target"),
             }
             r.append(test)
-        return r
+        return cast("list[GetSLAProbes]", r)

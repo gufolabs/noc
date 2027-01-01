@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 # NOC Modules
@@ -36,4 +37,4 @@ class Script(BaseGetMACAddressTable[HPProCurveProfile]):
                 continue
             port = self.profile.convert_interface_name(port)
             r.append({"vlan_id": vlan_id, "mac": mac, "interfaces": [port], "type": "D"})
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

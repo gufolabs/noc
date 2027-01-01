@@ -548,7 +548,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         for p in Prefix.objects.filter(vrf=self.vrf, afi=self.afi).extra(
             where=["prefix <<= %s"], params=[self.prefix]
         ):
-            np = IP.prefix(p.prefix).rebase(b, nb).prefix
+            np = IP.prefix(p.prefix).rebase(b, nb).prefix_str
             # Prefix.objects.filter(pk=p.pk).update(prefix=np, vrf=vrf)
             p.prefix = np
             p.vrf = vrf
@@ -568,7 +568,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
         for pa in PrefixAccess.objects.filter(vrf=self.vrf).extra(
             where=["prefix <<= %s"], params=[self.prefix]
         ):
-            np = IP.prefix(pa.prefix).rebase(b, nb).prefix
+            np = IP.prefix(pa.prefix).rebase(b, nb).prefix_str
             PrefixAccess.objects.filter(pk=pa.pk).update(prefix=np, vrf=vrf)
         # create permissions for covered blocks
         for pa in PrefixAccess.objects.filter(vrf=self.vrf).extra(
@@ -688,7 +688,7 @@ class Prefix(ModelIdMixin, ModelByIdMixin, ModelBiSyncMixin, FTSMixin, NOCModel,
             address_usage[parent] += count
         # Update usage cache
         for p in ipv4_prefixes:
-            ln = int(p.prefix.split("/")[1])
+            ln = int(p.prefix.split("/")[1])  # p is Prefix model instance
             size = 2 ** (32 - ln)
             if p.id in has_address and size > 2:  # Not /31 or /32
                 if p.effective_prefix_special_address == "X":

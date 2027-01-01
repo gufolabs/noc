@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -130,4 +130,4 @@ class Script(BaseGetLLDPNeighbors[HPComwareProfile]):
                     {LLDP_CAP_NAMES[x1]: x1 for x1 in LLDP_CAP_NAMES},
                 )
             result.append({"local_interface": match.group("interface"), "neighbors": [n]})
-        return result
+        return cast("list[GetLLDPNeighbors]", result)

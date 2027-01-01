@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -30,15 +30,18 @@ class Script(BaseGetARP[EdgeCoreESProfile]):
         if self.is_platform_4612:
             # return self.cli("show arp",list_re=self.rx_line_4612)
             arp = self.cli("show arp")
-            return [
-                {
-                    "ip": match.group("ip"),
-                    "mac": match.group("mac"),
-                    "interface": "Vlan " + match.group("interface"),
-                }
-                for match in self.rx_line_4612.finditer(arp)
-            ]
+            return cast(
+                "list[GetARPItem]",
+                [
+                    {
+                        "ip": match.group("ip"),
+                        "mac": match.group("mac"),
+                        "interface": "Vlan " + match.group("interface"),
+                    }
+                    for match in self.rx_line_4612.finditer(arp)
+                ],
+            )
         try:
-            return self.cli("show arp", list_re=self.rx_line)
+            return cast("list[GetARPItem]", self.cli("show arp", list_re=self.rx_line))
         except self.CLISyntaxError as e:
             raise self.NotSupportedError from e

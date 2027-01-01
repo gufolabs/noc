@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -39,7 +39,7 @@ class Script(BaseGetInterfaceStatus[CiscoSCOSProfile]):
             # ifOperStatus up(1)
             mac = MACAddressParameter().clean(m) if m else None
             r.append({"snmp_ifindex": i, "interface": n, "status": int(s) == 1, "mac": mac})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)
 
     def join_four_tables(
         self,

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -165,4 +165,4 @@ class Script(BaseGetInterfaces[MellanoxCumulusProfile]):
                     vrf["interfaces"].append(iface)
                     break
 
-        return vrfs
+        return cast("list[GetInterfaces]", vrfs)

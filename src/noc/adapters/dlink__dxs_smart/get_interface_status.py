@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -32,7 +32,7 @@ class Script(BaseGetInterfaceStatus[DLinkDxSSmartProfile]):
                     r.append({"interface": n, "status": int(s) == 1})
             else:
                 r.append({"interface": n, "status": int(s) == 1})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)
 
     def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
@@ -43,4 +43,4 @@ class Script(BaseGetInterfaceStatus[DLinkDxSSmartProfile]):
                     return [{"interface": interface, "status": p["status"]}]
             else:
                 r.append({"interface": p["port"], "status": p["status"]})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

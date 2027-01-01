@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import (
@@ -58,7 +58,7 @@ class Script(BaseGetMACAddressTable[OpticinOSProfile]):
                             "type": self.types[type.lower()],
                         }
                     )
-            return r
+            return cast("list[GetMACAddressTableItem]", r)
         r = []
         for i in self.scripts.get_interface_status():
             if not bool(i["status"]):
@@ -82,4 +82,4 @@ class Script(BaseGetMACAddressTable[OpticinOSProfile]):
                             "type": self.types[type.lower()],
                         }
                     )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

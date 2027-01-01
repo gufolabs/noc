@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -39,7 +39,7 @@ class Script(BaseGetARP[LinksysSPS2xxProfile]):
                     ip = [f"{ord(c):02x}" for c in v[3]]
                     ip = ".".join(str(int(c, 16)) for c in ip)
                     r.append({"ip": ip, "mac": mac, "interface": iface})
-                return r
+                return cast("list[GetARPItem]", r)
 
         # Fallback to CLI
         for match in self.rx_line.finditer(self.cli("show arp", cached=True)):
@@ -54,4 +54,4 @@ class Script(BaseGetARP[LinksysSPS2xxProfile]):
                         "interface": match.group("interface"),
                     }
                 )
-        return r
+        return cast("list[GetARPItem]", r)

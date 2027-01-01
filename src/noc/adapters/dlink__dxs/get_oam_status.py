@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_oam_status import BaseGetOAMStatus, GetOAMStatusItem
@@ -80,4 +81,4 @@ class Script(BaseGetOAMStatus[DLinkDxSProfile]):
                 if "Supported" in capsV:
                     caps.append("V")
                 r.append({"interface": iface, "remote_mac": mac, "caps": caps})
-        return r
+        return cast("list[GetOAMStatusItem]", r)

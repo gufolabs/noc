@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -30,4 +30,4 @@ class Script(BaseGetPortchannel[HPProCurve9xxxProfile]):
             {"interface": trunk[0], "members": trunk[2].split(), "type": trunk[1]}
             for trunk in self.rx_trunk.findall(st)
         )
-        return r
+        return cast("list[GetPortchannelItem]", r)

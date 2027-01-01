@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -104,4 +104,4 @@ class Script(BaseGetInterfaces[VyOSVyOSProfile]):
             elif match := self.rx_inet6.search(line):
                 append_to_sub("ipv6_addresses", match.group("inet6"))
                 ensure_afi("IPv6")
-        return [{"interfaces": r}]
+        return cast("list[GetInterfaces]", [{"interfaces": r}])

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -94,4 +95,4 @@ class Script(BaseGetLLDPNeighbors[QtechQSW8200Profile]):
             # Dummy stub
             r["neighbors"][0]["remote_capabilities"] = cap
             result.append(r)
-        return result
+        return cast("list[GetLLDPNeighbors]", result)

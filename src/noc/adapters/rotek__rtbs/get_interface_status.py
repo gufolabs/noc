@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -30,4 +30,4 @@ class Script(BaseGetInterfaceStatus[RotekRTBSProfile]):
                             r = [{"interface": iface, "status": int(s) == 1}]
                     else:
                         r.append({"interface": iface, "status": int(s) == 1})
-                return r
+                return cast("list[GetInterfaceStatusItem] | None", r)

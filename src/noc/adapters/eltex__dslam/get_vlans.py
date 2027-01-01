@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -28,4 +28,4 @@ class Script(BaseGetVlans[EltexDSLAMProfile]):
         except self.CLISyntaxError:
             cmd = self.cli("switch show vlan all")
         r.extend({"vlan_id": match.group("vlan_id")} for match in self.rx_vlan.finditer(cmd))
-        return r
+        return cast("list[GetVlansItem]", r)

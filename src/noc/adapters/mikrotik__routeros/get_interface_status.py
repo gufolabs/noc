@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -23,6 +23,6 @@ class Script(BaseGetInterfaceStatus[MikroTikRouterOSProfile]):
         for n, f, r in self.cli_detail("/interface print detail without-paging"):
             iface = {"interface": r["name"], "status": "R" in f}
             if (interface is not None) and (interface == r["name"]):
-                return [iface]
+                return cast("list[GetInterfaceStatusItem]", [iface])
             ifaces.append(iface)
-        return ifaces
+        return cast("list[GetInterfaceStatusItem]", ifaces)

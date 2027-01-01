@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -32,4 +33,4 @@ class Script(BaseGetARP[HPArubaProfile]):
                     "interface": port,
                 }
             )
-        return r
+        return cast("list[GetARPItem]", r)

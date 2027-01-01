@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -45,4 +45,4 @@ class Script(BaseGetVersion[DLinkDGS3100Profile]):
         # Firmware 1.00.36 do not show serial number
         if ser:
             r["attributes"]["Serial Number"] = ser.group("serial")
-        return r
+        return cast("GetVersion", r)

@@ -59,7 +59,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
     # Dict of capability -> oid to check against snmp GET
     CHECK_SNMP_GET = {}
     # Dict of capability -> oid to check against snmp GETNEXT
-    CHECK_SNMP_GETNEXT = {}
+    CHECK_SNMP_GETNEXT: dict[str, str] = {}
     CHECK_SNMP_GET_GENERIC = {
         "SNMP | MIB | HOST-RESOURCES-MIB": mib["HOST-RESOURCES-MIB::hrSystemDate", 0],
         "SNMP | MIB | NTPv4-MIB": mib["NTPv4-MIB::ntpEntStatusActiveRefSourceId", 0],
@@ -74,7 +74,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
         "Network | BGP": mib["BGP4-MIB::bgpPeerIdentifier"],
         "SNMP | OID | RFC1213-MIB::ipAddrTable": mib["RFC1213-MIB::ipAddrEntry"],
     }
-    GET_SNMP_TABLE_IDX = {}
+    GET_SNMP_TABLE_IDX: dict[str, str] = {}
     SNMP_CAPS = {SNMP_v1: "SNMP | v1", SNMP_v2c: "SNMP | v2c", SNMP_v3: "SNMP | v3"}
     # MIB Support
 
@@ -358,7 +358,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
         return None
 
     @false_on_snmp_error
-    def get_snmp_table_idx(self, oid) -> list[int]:
+    def get_snmp_table_idx(self, oid) -> list[str]:
         r = []
         for oid, value in self.snmp.getnext(oid):  # noqa: B020 - Loop variable intentionally shadows the start OID
             _, idx = oid.rsplit(".", 1)
@@ -400,7 +400,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
             self.requested = set(only)
         else:
             self.requested = None
-        caps = {}
+        caps: dict[str, Any] = {}
         if self.is_requested("snmp"):
             snmp_version = None
             if self.is_requested("snmp_v1"):
@@ -470,7 +470,7 @@ class Script(BaseGetCapabilities[GenericHostProfile]):
                 caps["SNMP"] = False
         else:
             caps["SNMP"] = False
-            for v in self.SNMP_CAPS:
+            for v in self.SNMP_CAPS.values():
                 caps[v] = False
         if self.is_requested("stp") and self.has_stp():
             caps["Network | STP"] = True

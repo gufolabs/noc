@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -115,4 +116,4 @@ class Script(BaseGetVersion[DLinkDASProfile]):
             }
         if "HW version" not in r["attributes"] and match.group("hardware").strip():
             r["attributes"]["HW version"] = match.group("hardware").strip()
-        return r
+        return cast("GetVersion", r)

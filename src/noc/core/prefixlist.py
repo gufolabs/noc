@@ -88,7 +88,7 @@ class Node:
         Fetch all remaining prefixes as a list
         """
         if self.is_final:
-            return [IPv4.from_bits(self.prefix).prefix]
+            return [IPv4.from_bits(self.prefix).prefix_str]
         r = []
         for c in self.children:
             if c is not None:

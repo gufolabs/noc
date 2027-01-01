@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -114,4 +115,4 @@ class Script(BaseGetSwitchport[QtechQSW2800Profile]):
             if len(swp["tagged"]) > 0:
                 swp["802.1Q Enabled"] = True
             result.append(swp)
-        return result
+        return cast("list[GetSwitchportItem]", result)

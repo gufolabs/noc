@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -84,7 +84,7 @@ class Script(BaseGetMACAddressTable[OSLinuxProfile]):
                     else:
                         continue
                 r.append({"vlan_id": vlan, "mac": chassis, "interfaces": [interfaces], "type": typ})
-            return r
+            return cast("list[GetMACAddressTableItem]", r)
 
         for vlan_id in vlans:
             bridge = "br" + vlan_id
@@ -117,4 +117,4 @@ class Script(BaseGetMACAddressTable[OSLinuxProfile]):
                         "type": typ,
                     }
                 )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

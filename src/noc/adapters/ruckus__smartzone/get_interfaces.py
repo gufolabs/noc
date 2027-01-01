@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.mib import mib
@@ -58,4 +61,4 @@ class Script(BaseGetInterfaces[RuckusSmartZoneProfile]):
                     "subinterfaces": [{"name": name, "mac": mac, "enabled_afi": ["BRIDGE"]}],
                 }
             )
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -79,7 +79,7 @@ class Script(BaseGetInterfaces[RaisecomRCIOSProfile]):
             if match.group("ipv6_addr"):
                 ip = match.group("ipv6_addr")
                 netmask = match.group("ipv6_mask")
-                ip = IPv6(ip, netmask=match.group("ipv6_mask")).prefix
+                ip = IPv6(ip, netmask=match.group("ipv6_mask")).prefix_str
                 ip_list = [ip]
                 s0["ipv6_addresses"] = ip_list
                 s0["enabled_afi"].append("IPv6")
@@ -96,4 +96,4 @@ class Script(BaseGetInterfaces[RaisecomRCIOSProfile]):
                         s0["tagged_vlans"] = [int(match.group("vlan_id"))]
             interfaces.append(iface)
 
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

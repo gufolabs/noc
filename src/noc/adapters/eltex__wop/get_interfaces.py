@@ -8,7 +8,7 @@
 # Python modules
 import codecs
 import enum
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -151,7 +151,7 @@ class Script(BaseGetInterfaces[EltexWOPProfile]):
                             }
                         ],
                     }
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])
 
     def get_radio_config_snmp(self):
         # Get SSID configs

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -53,19 +53,25 @@ class Script(BaseGetVlans[HuaweiVRPProfile]):
                 result.append({"vlan_id": vlan_id, "name": v.strip().rstrip("\x00")})
                 tmp_vlan.append(vlan_id)
         if result:
-            return sorted(result, key=lambda x: x["vlan_id"])
+            return cast("list[GetVlansItem]", sorted(result, key=lambda x: x["vlan_id"]))
         raise self.NotSupportedError
 
     def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         # Try CLI
         if self.is_kernelgte_5:
             vlans = self.cli("display vlan", cached=True)
-            return [
-                {"vlan_id": int(match.group("vlan_id"))}
-                for match in self.rx_vlan_line_vrp5.finditer(vlans)
-            ]
+            return cast(
+                "list[GetVlansItem]",
+                [
+                    {"vlan_id": int(match.group("vlan_id"))}
+                    for match in self.rx_vlan_line_vrp5.finditer(vlans)
+                ],
+            )
         vlans = self.cli("display vlan all", cached=True)
-        return [
-            {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
-            for match in self.rx_vlan_line_vrp3.finditer(vlans)
-        ]
+        return cast(
+            "list[GetVlansItem]",
+            [
+                {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
+                for match in self.rx_vlan_line_vrp3.finditer(vlans)
+            ],
+        )

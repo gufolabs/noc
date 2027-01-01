@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -166,4 +166,4 @@ class Script(BaseGetInterfaces[EltexMES5448Profile]):
                     ]
                     iface["subinterfaces"][0]["enabled_afi"] = ["IPv4"]
                     break
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

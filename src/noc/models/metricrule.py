@@ -62,9 +62,11 @@ class MetricRule(ModelIdMixin, DocumentByIdMixin, Document):
 
     @classmethod
     @cachetools.cached(_rule_cache, lock=rule_lock)
-    def get_rules_matcher(cls) -> tuple[tuple[tuple[str, str], frozenset[str], Callable], ...]:
+    def get_rules_matcher(
+        cls,
+    ) -> tuple[tuple[tuple[str, str], frozenset[str | None], Callable | None], ...]:
         """Build matcher based on Profile Match Rules"""
-        r = {}
+        r: dict[tuple[str, str], tuple[frozenset[str | None], Callable | None]] = {}
         for rule in MetricRule.objects.filter(is_active=True):
             for a in rule.actions:
                 if not a.is_active:
@@ -91,9 +93,9 @@ class MetricRule(ModelIdMixin, DocumentByIdMixin, Document):
             return build_matcher(expr[0])
         return build_matcher({"$or": expr})
 
-    def get_scopes(self) -> set[str]:
+    def get_scopes(self) -> set[str | None]:
         """Return used scopes on actions"""
-        scopes = set()
+        scopes: set[str | None] = set()
         for a in self.actions:
             if not a.metric_type and not a.metric_action:
                 continue
@@ -157,12 +159,14 @@ class MetricRule(ModelIdMixin, DocumentByIdMixin, Document):
         cls, ctx: dict[str, Any], scope: str | None = None
     ) -> list[tuple[str, str]]:
         """Getting rules for ctx"""
-        r = []
+        r: list[tuple[str, str]] = []
         for rule_id, scopes, matcher in cls.get_rules_matcher():
             if scope and scope not in scopes:
                 continue
+            if not matcher:
+                continue
             if matcher(ctx):
-                r.append(list(rule_id))
+                r.append(rule_id)
         return r
 
     @classmethod

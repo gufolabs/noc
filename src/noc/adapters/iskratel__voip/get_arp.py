@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -21,4 +21,7 @@ class Script(BaseGetARP[IskratelVOIPProfile]):
     rx_line = re.compile(r"^(?P<ip>\d+\.\d+\.\d+\.\d+)\s+(?P<mac>\S+)\s+\S+\s*\n", re.MULTILINE)
 
     def execute(self, **kwargs: Any) -> list[GetARPItem]:
-        return [match.groupdict() for match in self.rx_line.finditer(self.cli("show arp"))]
+        return cast(
+            "list[GetARPItem]",
+            [match.groupdict() for match in self.rx_line.finditer(self.cli("show arp"))],
+        )

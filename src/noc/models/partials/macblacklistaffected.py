@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import Any
+
 # Third-party modules
 from mongoengine.document import EmbeddedDocument
 
@@ -24,7 +27,7 @@ class MACBlacklistAffected(EmbeddedDocument):
             return f"{self.vendor.name}:{self.platform.name}"
         return self.vendor.name
 
-    def to_json(self) -> str:
+    def to_json(self) -> dict[str, Any]:  # ty: ignore[incompatible-method-override]
         r = {"vendor__code": self.vendor.code}
         if self.platform:
             r["platform__name"] = self.platform.name

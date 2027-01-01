@@ -6,7 +6,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -255,7 +255,7 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
             attributes["Patch Version"] = patch[0]
         if attributes:
             r["attributes"] = attributes.copy()
-        return r
+        return cast("GetVersion", r)
 
     def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = ""
@@ -279,4 +279,4 @@ class Script(BaseGetVersion[HuaweiVRPProfile]):
             attributes["Patch Version"] = patch[0]
         if attributes:
             r["attributes"] = attributes.copy()
-        return r
+        return cast("GetVersion", r)

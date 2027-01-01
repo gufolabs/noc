@@ -9,6 +9,7 @@
 import csv
 import datetime as dt
 import functools
+import io
 import logging
 import re
 import shutil
@@ -16,7 +17,7 @@ import time
 from collections import defaultdict
 from collections.abc import Iterable
 from contextlib import suppress
-from io import StringIO, TextIOWrapper
+from io import StringIO
 from pathlib import Path
 from typing import Any, cast
 
@@ -246,7 +247,7 @@ class BaseLoader:
             o = model.objects.filter(name=value).first()
         return o
 
-    def get_new_state(self) -> TextIOWrapper | None:
+    def get_new_state(self) -> io.TextIOBase | None:
         """
         Returns file object of new state, or None when not present
         """
@@ -258,7 +259,7 @@ class BaseLoader:
         self.new_state_path = path
         return compressor(path, "r").open()
 
-    def get_current_state(self) -> TextIOWrapper:
+    def get_current_state(self) -> io.TextIOBase:
         """
         Returns file object of current state
         """
@@ -283,7 +284,7 @@ class BaseLoader:
         return compressor(path, "r").open()
 
     def iter_jsonl(
-        self, f: TextIOWrapper, data_model: BaseModel | None = None
+        self, f: io.TextIOBase, data_model: BaseModel | None = None
     ) -> Iterable[BaseModel]:
         """
         Iterate over JSONl stream and yield model instances
@@ -854,7 +855,7 @@ class BaseLoader:
 
     def clean_reference(
         self, mappings: dict[str, str], r_model, loader_name: str, value: str | dict[str, str]
-    ) -> str | None:
+    ) -> str | dict[str, str] | None:
         if not value:
             return None
         if self.disable_mappings and not mappings:
@@ -874,7 +875,7 @@ class BaseLoader:
 
     def clean_int_reference(
         self, mappings: dict[str, str], r_model, loader_name: str, value: str
-    ) -> int | None:
+    ) -> int | str | None:
         if not value:
             return None
         if self.disable_mappings and not mappings:

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -129,7 +130,7 @@ class Script(BaseGetSpanningTree[EdgeCoreESProfile]):
         _, cfg = next(g)
         if cfg["STP_ENABLED"].lower() != "enabled":
             # No STP
-            return {"mode": "None", "instances": []}
+            return cast("GetSpanningTree", {"mode": "None", "instances": []})
 
         res = {"mode": cfg["STP_MODE"].upper(), "instances": []}
         res["instances"].append(self.parse_instance(cfg, g))
@@ -149,4 +150,4 @@ class Script(BaseGetSpanningTree[EdgeCoreESProfile]):
                 _, cfg = next(g)
                 res["instances"].append(self.parse_instance(cfg, g))
 
-        return res
+        return cast("GetSpanningTree", res)

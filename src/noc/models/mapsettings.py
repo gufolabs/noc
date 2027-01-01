@@ -9,7 +9,7 @@
 import datetime as dt
 import logging
 from contextlib import suppress
-from typing import Any, Self
+from typing import Any, Self, cast
 
 # Third-party modules
 from mongoengine.document import Document
@@ -216,14 +216,14 @@ class MapSettings(ModelIdMixin, Document):
         if kwargs:
             q |= Q(gen_type=gen_type, gen_params=kwargs)
         settings = MapSettings.objects.filter(q).first()
-        if settings:
-            logger.info("[%s|%s|%s] Using stored positions", gen_type, gen_id, kwargs)
+        if settings is None:
+            logger.info("[%s|%s|%s] Create new settings", gen_type, gen_id, kwargs)
+            settings = cls(gen_type=gen_type, gen_id=gen_id, nodes=[], links=[])
+            if kwargs:
+                settings.gen_params = kwargs.copy()
             return settings
-        logger.info("[%s|%s|%s] Create new settings", gen_type, gen_id, kwargs)
-        settings = cls(gen_type=gen_type, gen_id=gen_id, nodes=[], links=[])
-        if kwargs:
-            settings.gen_params = kwargs.copy()
-        return settings
+        logger.info("[%s|%s|%s] Using stored positions", gen_type, gen_id, kwargs)
+        return cast("Self", settings)
 
     def is_change_layout(self, topology: TopologyBase) -> bool:
         """

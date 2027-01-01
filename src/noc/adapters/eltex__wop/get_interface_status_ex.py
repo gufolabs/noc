@@ -7,7 +7,7 @@
 
 # Python modules
 import codecs
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
@@ -111,7 +111,7 @@ class Script(BaseGetInterfaceStatusEx[EltexWOPProfile]):
                     "in_speed": 100000,
                     "out_speed": 100000,
                 }
-        return list(r.values())
+        return cast("list[GetInterfaceStatusEx]", list(r.values()))
 
     def get_radio_status_snmp(self):
         r = {}

@@ -9,7 +9,7 @@
 import datetime as dt
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -229,4 +229,4 @@ class Script(BaseGetInventory[ExtremeXOSProfile]):
             if slot in fan:
                 r += fan[slot]
             r += self.get_transiever(slot=slot if ss else None)
-        return r
+        return cast("list[GetInventory]", r)

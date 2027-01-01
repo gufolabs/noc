@@ -464,7 +464,7 @@ class Script(BaseGetInterfaces[RaisecomROSProfile]):
         try:
             v = self.cli("show ip interface brief")
         except self.CLISyntaxError:
-            return [{"interfaces": list(interfaces.values())}]
+            return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])
         for match in self.rx_iface2.finditer(v):
             ifname = match.group("iface")
             i = {
@@ -490,4 +490,4 @@ class Script(BaseGetInterfaces[RaisecomROSProfile]):
                     if iname == ifname:
                         interfaces[ifname]["subinterfaces"][0]["vlan_ids"] = vlan_id
                         break
-        return [{"interfaces": list(interfaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(interfaces.values())}])

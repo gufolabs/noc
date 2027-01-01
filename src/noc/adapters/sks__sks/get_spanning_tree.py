@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -102,9 +102,9 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:
-            return {"mode": "None", "instances": []}
+            return cast("GetSpanningTree", {"mode": "None", "instances": []})
         if "Spanning tree disabled" in v:
-            return {"mode": "None", "instances": []}
+            return cast("GetSpanningTree", {"mode": "None", "instances": []})
         match = self.rx_mode1.search(v)
         if not match:
             match = self.ensure_search(self.rx_mode2, v)
@@ -195,4 +195,4 @@ class Script(BaseGetSpanningTree[SKSSKSProfile]):
                     iface["state"] = self.PORT_STATE[iface["state"]]
                     inst["interfaces"].append(iface)
             stp["instances"] = [inst]
-        return stp
+        return cast("GetSpanningTree", stp)

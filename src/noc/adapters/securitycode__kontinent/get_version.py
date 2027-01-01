@@ -5,7 +5,7 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -17,4 +17,6 @@ class Script(BaseGetVersion[SecurityCodeKontinentProfile]):
     name = "SecurityCode.Kontinent.get_version"
 
     def execute_snmp(self, **kwargs: Any) -> GetVersion:
-        return {"vendor": "SecurityCode", "version": None, "platform": "Kontinent"}
+        return cast(
+            "GetVersion", {"vendor": "SecurityCode", "version": None, "platform": "Kontinent"}
+        )

@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -91,7 +91,7 @@ class Script(BaseGetInterfaces[CiscoASAProfile]):
                 }
                 match = self.rx_ip.search(s)
                 if match:
-                    ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix
+                    ip = IPv4(match.group("ip"), netmask=match.group("mask")).prefix_str
                     sub["ipv4_addresses"] = [ip]
                     sub["enabled_afi"].append("IPv4")
                 match = self.rx_vlan.search(s)
@@ -141,7 +141,7 @@ class Script(BaseGetInterfaces[CiscoASAProfile]):
                     interfaces[-1]["subinterfaces"].append(sub)
             else:
                 continue
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])
 
     rx_int_snmp = re.compile(
         r"^Adaptive\sSecurity\sAppliance\s'(?P<interface>\S+)'\sinterface", re.IGNORECASE

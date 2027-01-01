@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -69,7 +70,7 @@ class Script(BaseGetVersion[EltexMESProfile]):
                 r["attributes"]["HW version"] = hardware
             if revision:
                 r["attributes"]["revision"] = revision
-            return r
+            return cast("GetVersion", r)
         except TimeoutError as e:
             raise self.UnexpectedResultError from e
 
@@ -138,4 +139,4 @@ class Script(BaseGetVersion[EltexMESProfile]):
             res["attributes"]["HW version"] = hardware.group("hardware")
         if revision:
             res["attributes"]["revision"] = revision
-        return res
+        return cast("GetVersion", res)

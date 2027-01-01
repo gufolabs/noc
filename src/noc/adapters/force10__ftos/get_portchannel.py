@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -44,4 +44,4 @@ class Script(BaseGetPortchannel[Force10FTOSProfile]):
             if match:
                 r[-1]["members"].append(match.group("interface"))
                 continue
-        return r
+        return cast("list[GetPortchannelItem]", r)

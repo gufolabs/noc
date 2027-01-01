@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -53,4 +54,4 @@ class Script(BaseGetLLDPNeighbors[SupertelK2XProfile]):
 
                 i["neighbors"].append(n)
                 r.append(i)
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

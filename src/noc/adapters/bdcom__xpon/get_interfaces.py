@@ -8,7 +8,7 @@
 # Python modules
 import re
 import time
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -125,4 +125,4 @@ class Script(BaseGetInterfaces[BDCOMxPONProfile]):
                 sub["vlan_ids"] = ifname[4:]
             i["subinterfaces"] = [sub]
             ifaces.append(i)
-        return [{"interfaces": ifaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": ifaces}])

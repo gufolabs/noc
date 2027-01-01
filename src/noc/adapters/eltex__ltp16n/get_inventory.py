@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -87,7 +88,7 @@ class Script(BaseGetInventory[EltexLTP16NProfile]):
         for res in r:
             if res["type"] == "CHASSIS":
                 res.update({"sensors": self.get_chassis_sensors()})
-        return r
+        return cast("list[GetInventory]", r)
 
     def get_chassis_sensors(self):
         r = []
@@ -230,4 +231,4 @@ class Script(BaseGetInventory[EltexLTP16NProfile]):
         for res in r:
             if res["type"] == "CHASSIS" and self.has_snmp():
                 res.update({"sensors": self.get_chassis_sensors()})
-        return r
+        return cast("list[GetInventory]", r)

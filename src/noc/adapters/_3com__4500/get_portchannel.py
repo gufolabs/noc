@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -51,7 +51,7 @@ class Script(BaseGetPortchannel[_3Com4500Profile]):
                     "members": members,
                 }
             )
-        return r
+        return cast("list[GetPortchannelItem]", r)
 
     def execute_cli(self, **kwargs: Any) -> list[GetPortchannelItem]:
         r = []
@@ -97,4 +97,4 @@ class Script(BaseGetPortchannel[_3Com4500Profile]):
                 {"interface": port, "type": "L" if typ == "Dynamic" else "S", "members": members}
             )
 
-        return r
+        return cast("list[GetPortchannelItem]", r)

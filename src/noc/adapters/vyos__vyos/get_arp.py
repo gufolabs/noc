@@ -8,7 +8,7 @@
 # NOC modules
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -29,4 +29,4 @@ class Script(BaseGetARP[VyOSVyOSProfile]):
         r = []
         t = parse_table(v)
         r.extend({"ip": i[0], "mac": i[2], "interface": i[1]} for i in t if i[2] != "")
-        return r
+        return cast("list[GetARPItem]", r)

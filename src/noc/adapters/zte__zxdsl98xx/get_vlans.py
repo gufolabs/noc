@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -26,4 +26,4 @@ class Script(BaseGetVlans[ZTEZXDSL98xxProfile]):
         match = self.ensure_search(self.rx_vlan, v)
         vlans = self.expand_rangelist(match.group("vlans"))
         r.extend({"vlan_id": int(i)} for i in vlans)
-        return r
+        return cast("list[GetVlansItem]", r)

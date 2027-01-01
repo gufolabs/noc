@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -50,4 +51,4 @@ class Script(BaseGetVersion[PolygonIOSProfile]):
             r["attributes"]["Boot PROM"] = bootrom
         if s:
             r["attributes"]["Serial Number"] = s
-        return r
+        return cast("GetVersion", r)

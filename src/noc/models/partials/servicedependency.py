@@ -120,4 +120,4 @@ class ServiceDependency(EmbeddedDocument):
         """port ?"""
         if self.service and self.service.id == svc.id:
             return True
-        return self.group and self.group.id in svc.effective_service_groups
+        return bool(self.group and self.group.id in svc.effective_service_groups)

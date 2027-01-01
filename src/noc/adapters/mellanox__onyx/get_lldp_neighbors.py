@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -84,4 +84,4 @@ class Script(BaseGetLLDPNeighbors[MellanoxOnyxProfile]):
                 ],
             }
             r.append(i)
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

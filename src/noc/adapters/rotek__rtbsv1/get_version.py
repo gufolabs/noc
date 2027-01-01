@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
 from noc.core.mib import mib
@@ -49,4 +52,4 @@ class Script(BaseGetVersion[RotekRTBSv1Profile]):
                 if "productName" in li[0]:
                     platform = li[1].strip().replace(" ", ".").replace('"', "").replace(",", "")
                     result["platform"] = platform
-        return result
+        return cast("GetVersion", result)

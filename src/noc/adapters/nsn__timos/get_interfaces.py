@@ -8,7 +8,7 @@
 # Python modules
 import enum
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -643,4 +643,4 @@ class Script(BaseGetInterfaces[NSNTIMOSProfile]):
                     "interfaces": list(base_ifaces.values()),
                 }
             )
-        return result
+        return cast("list[GetInterfaces]", result)

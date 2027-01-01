@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -87,10 +87,10 @@ class Script(BaseGetInterfaces[HikvisionDSKV8Profile]):
                     ip_address = IPv6(
                         addr_el.text,
                         netmask=mask_el.text,
-                    ).prefix
+                    ).prefix_str
                     sub["ipv6_addresses"] = [ip_address]
 
             iface["subinterfaces"] = [sub]
             r.append(iface)
 
-        return [{"interfaces": r}]
+        return cast("list[GetInterfaces]", [{"interfaces": r}])

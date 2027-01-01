@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -19,4 +19,4 @@ class Script(BaseGetVlans[MikroTikSwOSProfile]):
 
     def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.profile.parseBrokenJson(self.http.get("/vlan.b", cached=True, eof_mark=b"}"))
-        return [{"vlan_id": int(vlan["vid"], 16)} for vlan in vlans]
+        return cast("list[GetVlansItem]", [{"vlan_id": int(vlan["vid"], 16)} for vlan in vlans])

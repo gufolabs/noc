@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -21,19 +21,22 @@ class Script(BaseGetInterfaces[RotekBTProfile]):
     def execute_cli(self, **kwargs) -> list[GetInterfaces]:
         if self.is_4250lsr:
             v = self.http.get("/info.cgi?_", json=True, cached=True, eof_mark=b"}")
-            return [
-                {
-                    "interfaces": [
-                        {
-                            "type": "physical",
-                            "name": "eth0",
-                            "mac": v["macaddr"],
-                            "hints": ["noc::interface::role::uplink"],
-                            "subinterfaces": [],
-                        }
-                    ]
-                }
-            ]
+            return cast(
+                "list[GetInterfaces]",
+                [
+                    {
+                        "interfaces": [
+                            {
+                                "type": "physical",
+                                "name": "eth0",
+                                "mac": v["macaddr"],
+                                "hints": ["noc::interface::role::uplink"],
+                                "subinterfaces": [],
+                            }
+                        ]
+                    }
+                ],
+            )
         raise NotImplementedError
 
     def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
@@ -68,4 +71,4 @@ class Script(BaseGetInterfaces[RotekBTProfile]):
                 }
             ]
 
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

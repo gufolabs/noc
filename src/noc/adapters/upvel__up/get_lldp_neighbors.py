@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -77,4 +77,4 @@ class Script(BaseGetLLDPNeighbors[UpvelUPProfile]):
             if match.group("port_description"):
                 neighbor["remote_port_description"] = match.group("port_description").strip()
             r.append({"local_interface": match.group("port"), "neighbors": [neighbor]})
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -146,4 +147,4 @@ class Script(BaseGetInterfaces[DLinkDxSSmartProfile]):
             }
             interfaces.append(pch)
 
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

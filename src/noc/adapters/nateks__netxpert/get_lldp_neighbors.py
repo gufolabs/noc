@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -154,4 +154,4 @@ class Script(BaseGetLLDPNeighbors[NateksNetXpertProfile]):
                 n["remote_chassis_id_subtype"] = LLDP_CHASSIS_SUBTYPE_LOCAL
             i["neighbors"].append(n)
             r.append(i)
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

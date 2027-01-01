@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -24,4 +24,4 @@ class Script(BaseGetVlans[AlliedTelesisAT8000Profile]):
             {"vlan_id": match.group("vlan_id"), "name": match.group("name")}
             for match in self.profile.rx_vlan.finditer(v)
         )
-        return r
+        return cast("list[GetVlansItem]", r)

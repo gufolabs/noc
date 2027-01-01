@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -39,4 +39,4 @@ class Script(BaseGetARP[_3ComSuperStack3Profile]):
             if not interface.startswith("1:"):
                 interface = "1:" + interface
             r.append({"interface": interface, "ip": match.group("ip"), "mac": mac})
-        return r
+        return cast("list[GetARPItem]", r)

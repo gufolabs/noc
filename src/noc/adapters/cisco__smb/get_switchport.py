@@ -8,7 +8,7 @@
 # Python modules
 import re
 from time import sleep
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -149,4 +149,4 @@ class Script(BaseGetSwitchport[CiscoSMBProfile]):
                     iface["description"] = descriptions[interface]
 
             r.append(iface)
-        return r
+        return cast("list[GetSwitchportItem]", r)

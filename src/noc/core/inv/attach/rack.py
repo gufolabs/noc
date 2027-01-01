@@ -36,7 +36,7 @@ class RackSide(Enum):
     REAR = "r"
 
     @classmethod
-    def from_str(cls, s: str) -> Self:
+    def from_str(cls, s: str) -> RackSide:
         """
         Get from string.
 

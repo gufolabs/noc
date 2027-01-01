@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_oam_status import BaseGetOAMStatus, GetOAMStatusItem
@@ -49,4 +50,4 @@ class Script(BaseGetOAMStatus[HuaweiVRPProfile]):
                 except ValueError:
                     continue
                 r.append({"interface": iface, "remote_mac": mac, "caps": ["L"]})
-        return r
+        return cast("list[GetOAMStatusItem]", r)

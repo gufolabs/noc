@@ -246,14 +246,18 @@ class NotificationGroup(ModelIdMixin, ModelByNameMixin, ModelByIdMixin, Collecti
         from .partials.notificationgroupsubscription import NotificationGroupSubscription
 
         if not user:
-            return NotificationGroupSubscription.objects.filter(
+            return list(
+                NotificationGroupSubscription.objects.filter(
+                    model_id=o.get_model_id(),
+                    instance_id=str(o.id),
+                )
+            )
+        return list(
+            NotificationGroupSubscription.objects.filter(
                 model_id=o.get_model_id(),
                 instance_id=str(o.id),
+                watchers__contains=[get_subscriber_id(user)],
             )
-        return NotificationGroupSubscription.objects.filter(
-            model_id=o.get_model_id(),
-            instance_id=str(o.id),
-            watchers__contains=[get_subscriber_id(user)],
         )
 
     def get_user_subscription(self, o: Any, user: User) -> NotificationGroupSubscription | None:

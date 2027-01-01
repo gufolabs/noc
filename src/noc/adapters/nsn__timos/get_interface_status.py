@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -46,4 +46,4 @@ class Script(BaseGetInterfaceStatus[NSNTIMOSProfile]):
             }
             for match in self.rx_lag.finditer(self.cli("show lag"))
         )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

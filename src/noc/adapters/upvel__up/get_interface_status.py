@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -27,4 +27,4 @@ class Script(BaseGetInterfaceStatus[UpvelUPProfile]):
             if (interface is not None) and (interface == ifname):
                 return [{"interface": ifname, "status": status}]
             r.append({"interface": ifname, "status": status})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

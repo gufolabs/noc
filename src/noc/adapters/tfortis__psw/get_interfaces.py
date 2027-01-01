@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -100,4 +101,4 @@ class Script(BaseGetInterfaces[TFortisPSWProfile]):
                 i["subinterfaces"][0]["untagged_vlan"] = untag
             ifaces.append(i)
         # @todo: show vlan
-        return [{"interfaces": ifaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": ifaces}])

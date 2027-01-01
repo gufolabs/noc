@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -53,4 +53,4 @@ class Script(BaseGetInventory[AngtelTopazProfile]):
                             "serial": match1.group("serial"),
                         }
                     )
-        return r
+        return cast("list[GetInventory]", r)

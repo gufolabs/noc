@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -174,4 +174,4 @@ class Script(BaseGetInterfaces[AngtelTopazProfile]):
         for l in self.cli("show ipv6 interface").split("\n"):
             continue
         """
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -45,4 +45,4 @@ class Script(BasePing[EltexMESProfile]):
         stat = self.rx_stat.search(ping)
         if stat:
             r.update({"min": stat.group("min"), "avg": stat.group("avg"), "max": stat.group("max")})
-        return r
+        return cast("Ping", r)

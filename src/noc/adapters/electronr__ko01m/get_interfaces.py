@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -18,19 +18,22 @@ class Script(BaseGetInterfaces[ElectronRKO01MProfile]):
     name = "ElectronR.KO01M.get_interfaces"
 
     def execute_snmp(self, **kwargs: Any) -> list[GetInterfaces]:
-        return [
-            {
-                "interfaces": [
-                    {
-                        "type": "physical",
-                        "name": "eth0",
-                        "admin_status": True,
-                        "oper_status": True,
-                        "mac": self.snmp.get("1.3.6.1.4.1.35419.1.1.6.0"),
-                        "snmp_ifindex": 100,
-                        "hints": ["noc::interface::role::uplink"],
-                        "subinterfaces": [],
-                    }
-                ]
-            }
-        ]
+        return cast(
+            "list[GetInterfaces]",
+            [
+                {
+                    "interfaces": [
+                        {
+                            "type": "physical",
+                            "name": "eth0",
+                            "admin_status": True,
+                            "oper_status": True,
+                            "mac": self.snmp.get("1.3.6.1.4.1.35419.1.1.6.0"),
+                            "snmp_ifindex": 100,
+                            "hints": ["noc::interface::role::uplink"],
+                            "subinterfaces": [],
+                        }
+                    ]
+                }
+            ],
+        )

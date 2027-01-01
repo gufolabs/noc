@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import (
@@ -90,7 +90,7 @@ class Script(BaseGetMACAddressTable[DLinkDxSProfile]):
                     "vlan_id": vlan_id,
                 }
             )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)
 
     def execute_cli(
         self, interface=None, vlan=None, mac=None, **kwargs: Any
@@ -143,4 +143,4 @@ class Script(BaseGetMACAddressTable[DLinkDxSProfile]):
                     }[mactype],
                 }
             )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

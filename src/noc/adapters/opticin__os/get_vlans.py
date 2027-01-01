@@ -8,7 +8,7 @@
 # Python modules
 import operator
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -38,11 +38,14 @@ class Script(BaseGetVlans[OpticinOSProfile]):
         ):  # dot1qVlanStaticName
             o = oid.split(".")[-1]
             result.append({"vlan_id": int(oids[o]), "name": v.strip().rstrip("\x00")})
-        return sorted(result, key=operator.itemgetter("vlan_id"))
+        return cast("list[GetVlansItem]", sorted(result, key=operator.itemgetter("vlan_id")))
 
     def execute_cli(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
-        return [
-            {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
-            for match in self.rx_vlan_line.finditer(vlans)
-        ]
+        return cast(
+            "list[GetVlansItem]",
+            [
+                {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
+                for match in self.rx_vlan_line.finditer(vlans)
+            ],
+        )

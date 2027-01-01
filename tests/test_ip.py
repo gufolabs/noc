@@ -1106,3 +1106,39 @@ def test_is_link_local(p: str, result: bool) -> None:
 def test_is_loopback(p: str, result: bool) -> None:
     prefix = cast("Any", IP.prefix(p))
     assert prefix.is_loopback is result
+
+
+@pytest.mark.parametrize(
+    ("p", "result"),
+    [
+        (IPv4("192.168.0.5/24"), "192.168.0.5/24"),
+        (IPv4("10.0.0.1", netmask="255.255.0.0"), "10.0.0.1/16"),
+        (IPv4("192.168.0.1"), "192.168.0.1/32"),
+        (IPv6("2001:db8::5/32"), "2001:db8::5/32"),
+        (IPv6("2001:db8::1"), "2001:db8::1/128"),
+    ],
+)
+def test_ip_prefix_str(p: IPv4 | IPv6, result: str) -> None:
+    assert p.prefix_str == result
+    assert isinstance(p.prefix_str, str)
+
+
+def test_ip_prefix_str_chained() -> None:
+    assert IPv4("192.168.0.5/24").normalized.prefix_str == "192.168.0.0/24"
+    assert IPv4("192.168.0.5/24").first.prefix_str == "192.168.0.0/24"
+    assert IPv4("192.168.0.5/24").last.prefix_str == "192.168.0.255/24"
+    assert IPv4("192.168.0.5/24").set_mask().prefix_str == "192.168.0.5/32"
+
+
+def test_ip_prefix_str_rebase() -> None:
+    r = IPv4("192.168.0.130/32").rebase(IPv4("192.168.0.0/24"), IPv4("192.168.1.0/24"))
+    assert r.prefix_str == "192.168.1.130/32"
+
+
+def test_ip_prefix_is_classmethod() -> None:
+    # .prefix on an instance resolves to the bound IP.prefix() classmethod,
+    # not a string. The CIDR string is available as .prefix_str.
+    p = IPv4("192.168.0.0/24")
+    assert callable(p.prefix)
+    assert not isinstance(p.prefix, str)
+    assert p.prefix_str == str(p)

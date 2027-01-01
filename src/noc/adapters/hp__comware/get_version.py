@@ -8,6 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -71,7 +72,7 @@ class Script(BaseGetVersion[HPComwareProfile]):
                         break
         if s:
             r["attributes"]["Serial Number"] = s
-        return r
+        return cast("GetVersion", r)
 
     def execute_snmp(self, **kwargs) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)

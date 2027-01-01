@@ -33,7 +33,7 @@ class StreamConfig:
 
 @dataclass(frozen=True)
 class StreamItem:
-    name: str | None
+    name: str
     shard: str | None = None
     slot: str | None = None
     enable: bool = True  # Stream is active

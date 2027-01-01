@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -21,4 +21,4 @@ class Script(BaseGetARP[Force10FTOSProfile]):
     name = "Force10.FTOS.get_arp"
 
     def execute(self, **kwargs: Any) -> list[GetARPItem]:
-        return self.cli("show arp", list_re=rx_line)
+        return cast("list[GetARPItem]", self.cli("show arp", list_re=rx_line))

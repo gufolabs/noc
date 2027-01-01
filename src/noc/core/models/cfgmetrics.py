@@ -96,7 +96,7 @@ class MetricCollectorConfig:
             Result of calculate number of buckets by sources count.
         """
         r = sources / (m_interval / d_interval)
-        return max(1, r)
+        return int(max(1, r))
 
     def iter_collected_metrics(self, collected_interval: int, buckets: int = 1, run: int = 0):
         """

@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -32,11 +32,11 @@ class Script(BaseGetVlans[LinksysSPS2xxProfile]):
                         "1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"
                     )
                 )
-                return r
+                return cast("list[GetVlansItem]", r)
 
         # Fallback to CLI
         r.extend(
             {"vlan_id": int(match.group("vlan")), "name": match.group("name")}
             for match in self.rx_vlan.finditer(self.cli("show vlan"))
         )
-        return r
+        return cast("list[GetVlansItem]", r)

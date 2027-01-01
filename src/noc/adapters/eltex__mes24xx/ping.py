@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -41,4 +41,4 @@ class Script(BasePing[EltexMES24xxProfile]):
             cmd += " df-bit"
         ping = self.cli(cmd)
         match = self.ensure_search(self.rx_result, ping)
-        return {"success": match.group("success"), "count": match.group("count")}
+        return cast("Ping", {"success": match.group("success"), "count": match.group("count")})

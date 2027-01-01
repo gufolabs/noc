@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -55,4 +55,4 @@ class Script(BaseGetMACAddressTable[H3CVRPProfile]):
                         }[match.group("type").lower()],
                     }
                 )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

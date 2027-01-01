@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -26,4 +26,4 @@ class Script(BaseGetMACAddressTable[SikluEHProfile]):
                 # for 6.8.0 parts[-2]:
                 # component-id  fdb-id  mac-addr bridge-port  status  quota
                 r.append({"vlan_id": 1, "mac": parts[2], "interfaces": [parts[3]], "type": "D"})
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

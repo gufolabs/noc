@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -217,4 +217,4 @@ class Script(BaseGetSpanningTree[HuaweiVRPProfile]):
         if ports:
             return self.process_mstp(ports=ports)
         # No STP ports
-        return {"mode": None, "instances": []}
+        return cast("GetSpanningTree", {"mode": None, "instances": []})

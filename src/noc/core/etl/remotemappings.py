@@ -82,7 +82,7 @@ class RemoteMappingValue:
             sources=frozenset(sources),
         )
 
-    def get_object_form(self, obj: Any) -> dict[str, str]:
+    def get_object_form(self, obj: Any) -> dict[str, str | bool]:
         """Render Mapping Form"""
         return {
             "remote_system": str(self.remote_system.id),

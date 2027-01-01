@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -26,4 +26,4 @@ class Script(BaseGetARP[MellanoxCumulusProfile]):
         r = []
         v = self.cli("arp -n")
         r.extend(match.groupdict() for match in self.rx_line.finditer(v))
-        return r
+        return cast("list[GetARPItem]", r)

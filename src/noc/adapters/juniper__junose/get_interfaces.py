@@ -8,7 +8,7 @@
 # Python modules
 import copy
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -240,4 +240,4 @@ class Script(BaseGetInterfaces[JuniperJUNOSeProfile]):
             }
             for match in self.rx_vrfs.finditer(self.cli("show ip vrf"))
         )
-        return r
+        return cast("list[GetInterfaces]", r)

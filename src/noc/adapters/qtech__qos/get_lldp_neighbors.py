@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -87,4 +88,4 @@ class Script(BaseGetLLDPNeighbors[QtechQOSProfile]):
                 )
 
             result.append(r)
-        return result
+        return cast("list[GetLLDPNeighbors]", result)

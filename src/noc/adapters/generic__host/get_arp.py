@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
 from noc.core.mac import MAC
@@ -31,4 +34,4 @@ class Script(BaseGetARP[GenericHostProfile]):
                 r.append({"ip": ip, "mac": MAC(mac), "interface": ifname})
             elif ifname:
                 r.append({"ip": ip, "interface": ifname})
-        return r
+        return cast("list[GetARPItem]", r)

@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -70,7 +71,7 @@ class Script(BaseGetInventory[ECIHiFOCuSProfile]):
                     "description": "",
                 }
             )
-        return r
+        return cast("list[GetInventory]", r)
 
     def execute_cli(self, **kwargs) -> list[GetInventory]:
         # "EXISTSH ALL"
@@ -107,4 +108,4 @@ class Script(BaseGetInventory[ECIHiFOCuSProfile]):
                     "description": "",
                 }
             )
-        return r
+        return cast("list[GetInventory]", r)

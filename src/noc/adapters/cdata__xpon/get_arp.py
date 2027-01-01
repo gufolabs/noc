@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -36,4 +36,4 @@ class Script(BaseGetARP[CDataxPONProfile]):
             except self.CLISyntaxError:
                 v = self.cli("show arp entry all")
                 r.extend(match.groupdict() for match in self.rx_line2.finditer(v))
-        return r
+        return cast("list[GetARPItem]", r)

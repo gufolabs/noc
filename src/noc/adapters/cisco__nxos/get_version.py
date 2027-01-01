@@ -5,6 +5,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -48,7 +49,7 @@ class Script(BaseGetVersion[CiscoNXOSProfile]):
                 if match:
                     r["platform"] = match.group("platform")
                     break
-            return r
+            return cast("GetVersion", r)
         except (TimeoutError, SNMPError) as e:
             raise self.NotSupportedError from e
 
@@ -68,4 +69,4 @@ class Script(BaseGetVersion[CiscoNXOSProfile]):
             r["attributes"] = {}
             r["attributes"]["Serial Number"] = match.group("serial")
             break
-        return r
+        return cast("GetVersion", r)

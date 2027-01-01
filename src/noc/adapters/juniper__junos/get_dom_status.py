@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -70,7 +70,7 @@ class Script(BaseGetDOMStatus[JuniperJUNOSProfile]):
                     "optical_tx_dbm": optical_tx_dbm,
                 }
             )
-        return r
+        return cast("list[GetDOMStatusItem]", r)
 
     def execute_snmp(self, interface=None, **kwargs: Any) -> list[GetDOMStatusItem]:
         r = []
@@ -92,4 +92,4 @@ class Script(BaseGetDOMStatus[JuniperJUNOSProfile]):
                     "optical_tx_dbm": interface_dom_metrics["TxPower"],
                 }
             )
-        return r
+        return cast("list[GetDOMStatusItem]", r)

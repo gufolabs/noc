@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status_ex import BaseGetInterfaceStatusEx, GetInterfaceStatusEx
@@ -30,4 +30,4 @@ class Script(BaseGetInterfaceStatusEx[RotekBTProfile]):
         except Exception:
             result.append({"interface": "st", "admin_status": True, "oper_status": True})
 
-        return result
+        return cast("list[GetInterfaceStatusEx]", result)

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -38,4 +38,4 @@ class Script(BaseGetSwitchport[DLinkDxSProfile]):
             if untagged:
                 i["untagged"] = untagged[0]
             interfaces.append(i)
-        return interfaces
+        return cast("list[GetSwitchportItem]", interfaces)

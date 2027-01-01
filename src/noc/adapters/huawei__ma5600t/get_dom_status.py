@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -59,7 +60,7 @@ class Script(BaseGetDOMStatus[HuaweiMA5600TProfile]):
                 )
             self.cli("quit")
             self.cli("quit")
-        return r
+        return cast("list[GetDOMStatusItem]", r)
 
     def execute_snmp(self, interface=None, **kwargs) -> list[GetDOMStatusItem]:
         r = []
@@ -96,4 +97,4 @@ class Script(BaseGetDOMStatus[HuaweiMA5600TProfile]):
                     ),
                 }
             )
-        return r
+        return cast("list[GetDOMStatusItem]", r)

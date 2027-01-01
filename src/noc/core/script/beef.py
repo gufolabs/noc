@@ -9,7 +9,7 @@
 import bisect
 import codecs
 import itertools
-from io import StringIO
+from io import BytesIO
 from typing import Any, NamedTuple
 
 # Third-party modules
@@ -190,7 +190,7 @@ class Beef:
         # Python modules
         import gzip
 
-        f = StringIO()
+        f = BytesIO()
         with gzip.GzipFile(mode="wb", compresslevel=9, fileobj=f) as z:
             z.write(data)
         return f.getvalue()
@@ -207,7 +207,7 @@ class Beef:
         # Python modules
         import gzip
 
-        f = StringIO(data)
+        f = BytesIO(data)
         with gzip.GzipFile(mode="rb", compresslevel=9, fileobj=f) as z:
             return z.read()
 

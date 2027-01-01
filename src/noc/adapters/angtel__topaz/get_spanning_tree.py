@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import (
@@ -61,10 +61,10 @@ class Script(BaseGetSpanningTree[AngtelTopazProfile]):
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:
-            return {"mode": "None", "instances": []}
+            return cast("GetSpanningTree", {"mode": "None", "instances": []})
         match = self.rx_mode.search(v)
         if not match:
-            return {"mode": "None", "instances": []}
+            return cast("GetSpanningTree", {"mode": "None", "instances": []})
         mode = match.group("mode")
         stp = {"mode": mode, "instances": []}
         if mode == "MSTP":
@@ -113,4 +113,4 @@ class Script(BaseGetSpanningTree[AngtelTopazProfile]):
                     iface["edge"] = False
                     inst["interfaces"].append(iface)
             stp["instances"] = [inst]
-        return stp
+        return cast("GetSpanningTree", stp)

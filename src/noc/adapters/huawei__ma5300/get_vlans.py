@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -30,4 +30,4 @@ class Script(BaseGetVlans[HuaweiMA5300Profile]):
         match = self.ensure_search(self.rx_vlan, self.cli("show vlan\n\n", cached=True))
         vlans = match.group("vlans").strip().replace("(default)", "")
         r.extend({"vlan_id": vlan_id} for vlan_id in self.expand_rangelist(vlans))
-        return r
+        return cast("list[GetVlansItem]", r)

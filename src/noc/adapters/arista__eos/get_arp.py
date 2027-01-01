@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -34,4 +34,4 @@ class Script(BaseGetARP[AristaEOSProfile]):
             else:
                 iface = ifaces
             r.append({"ip": match.group("ip"), "mac": match.group("mac"), "interface": iface})
-        return r
+        return cast("list[GetARPItem]", r)

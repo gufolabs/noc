@@ -21,7 +21,7 @@ class Script(BaseSetSwitchport[Force10FTOSProfile]):
     def execute(
         self, configs, protect_switchport=True, protect_type=True, debug=False, **kwargs: Any
     ) -> SetSwitchport:
-        def is_access(c) -> SetSwitchport:
+        def is_access(c) -> bool:
             return "untagged" in c and ("tagged" not in c or not c["tagged"])
 
         # Get existing switchports. interface -> config

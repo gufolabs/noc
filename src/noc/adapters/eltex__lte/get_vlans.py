@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -29,4 +29,4 @@ class Script(BaseGetVlans[EltexLTEProfile]):
             if not r:
                 t = parse_table(c, allow_wrap=True, footer="dummy footer")
                 r.extend({"vlan_id": i[0], "name": i[1]} for i in t)
-        return r
+        return cast("list[GetVlansItem]", r)

@@ -8,7 +8,7 @@
 # Python modules
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -61,7 +61,7 @@ class Script(BaseGetLLDPNeighbors[RotekRTBSv1Profile]):
 
         return ports_description
 
-    def get_remote_devices_info(self) -> tuple[list[str]]:
+    def get_remote_devices_info(self) -> tuple[list[str], list[str], str]:
         """
         Get remote devices information: MAC-addresses and ports
         Returns:
@@ -116,4 +116,4 @@ class Script(BaseGetLLDPNeighbors[RotekRTBSv1Profile]):
         )
 
         result["neighbors"] = neighbors
-        return [result]
+        return cast("list[GetLLDPNeighbors]", [result])

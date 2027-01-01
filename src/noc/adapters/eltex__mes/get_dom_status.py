@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_dom_status import BaseGetDOMStatus, GetDOMStatusItem
@@ -61,4 +61,4 @@ class Script(BaseGetDOMStatus[EltexMESProfile]):
                     "optical_tx_dbm": optical_tx_dbm,
                 }
             )
-        return r
+        return cast("list[GetDOMStatusItem]", r)

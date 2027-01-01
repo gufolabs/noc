@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -40,10 +40,13 @@ class Script(BasePing[_3Com4500Profile]):
         cmd += f" {address}"
         ping = self.cli(cmd)
         result = self.ensure_search(self.rx_result, ping)
-        return {
-            "success": result.group("success"),
-            "count": result.group("count"),
-            "min": result.group("min"),
-            "avg": result.group("avg"),
-            "max": result.group("max"),
-        }
+        return cast(
+            "Ping",
+            {
+                "success": result.group("success"),
+                "count": result.group("count"),
+                "min": result.group("min"),
+                "avg": result.group("avg"),
+                "max": result.group("max"),
+            },
+        )

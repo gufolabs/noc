@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # Third-party modules
 import orjson
 
@@ -65,4 +68,4 @@ class Script(BaseGetCPE[UbiquitiControllerProfile]):
                         # "location": ap_location,
                     }
                 )
-        return r
+        return cast("list[GetCPE]", r)

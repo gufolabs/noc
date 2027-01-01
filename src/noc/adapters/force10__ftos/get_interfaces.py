@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -150,4 +150,4 @@ class Script(BaseGetInterfaces[Force10FTOSProfile]):
             if subinterfaces or "aggregated_interface" in iface:
                 interfaces.append(iface)
         # Get interfaces
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

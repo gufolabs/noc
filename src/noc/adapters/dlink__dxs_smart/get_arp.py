@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -64,7 +64,7 @@ class Script(BaseGetARP[DLinkDxSSmartProfile]):
                         "interface": match.group("interface"),
                     }
                 )
-            return r
+            return cast("list[GetARPItem]", r)
         s = self.cli("show arpentry")
         for match in self.rx_line1.finditer(s):
             if match.group("mac") != "ff:ff:ff:ff:ff:ff":
@@ -75,4 +75,4 @@ class Script(BaseGetARP[DLinkDxSSmartProfile]):
                         "interface": match.group("interface"),
                     }
                 )
-        return r
+        return cast("list[GetARPItem]", r)

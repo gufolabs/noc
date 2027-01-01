@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -37,7 +37,7 @@ class Script(BaseGetInterfaceStatus[OSFreeBSDProfile]):
                     "status": not match.group("status").startswith("no "),
                 }
                 if (interface is not None) and (interface == if_name):
-                    return [iface]
+                    return cast("list[GetInterfaceStatusItem]", [iface])
                 r.append(iface)
                 continue
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

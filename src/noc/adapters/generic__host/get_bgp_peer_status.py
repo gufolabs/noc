@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_bgp_peer_status import BaseGetBGPPeerStatus, GetBGPPeerStatus
 from noc.core.bgp import BGPState
@@ -53,4 +56,4 @@ class Script(BaseGetBGPPeerStatus[GenericHostProfile]):
             elif key == "status":
                 v = BGPState(v)
             r[peer][key] = v
-        return [x for x in r.values() if "status" in x]
+        return cast("list[GetBGPPeerStatus]", [x for x in r.values() if "status" in x])

@@ -45,7 +45,7 @@ class CIDRField(models.Field):
     def get_db_prep_value(self, value, connection, prepared: bool = False):
         # Convert value to pure network address to prevent
         # PostgreSQL exception
-        return IP.prefix(value).first.prefix
+        return IP.prefix(value).first.prefix_str
 
 
 class INETField(models.Field):

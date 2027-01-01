@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -20,4 +20,7 @@ class Script(BaseGetVlans[AlcatelOS62xxProfile]):
 
     def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         vlans = self.cli("show vlan")
-        return [{"vlan_id": int(v[0]), "name": v[1]} for v in parse_table(vlans, allow_wrap=True)]
+        return cast(
+            "list[GetVlansItem]",
+            [{"vlan_id": int(v[0]), "name": v[1]} for v in parse_table(vlans, allow_wrap=True)],
+        )

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -36,4 +36,4 @@ class Script(BasePing[PolygonIOSProfile]):
             r["min"] = min
             r["avg"] = avg
             r["max"] = max
-        return r
+        return cast("Ping", r)

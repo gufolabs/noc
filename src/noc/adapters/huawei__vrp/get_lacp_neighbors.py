@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -59,7 +59,7 @@ class Script(BaseGetLACPNeighbors[HuaweiVRPProfile]):
         except self.CLISyntaxError as e:
             raise self.NotSupportedError from e
         if "No valid trunk in the system" in v:
-            return r
+            return cast("list[GetLACPNeighbors]", r)
         pc_name = None
         for block in self.split_re.split(v):
             # print("Split %s" % self.split_re.split(v))
@@ -117,4 +117,4 @@ class Script(BaseGetLACPNeighbors[HuaweiVRPProfile]):
                     "bundle": bundle,
                 }
             )
-        return r
+        return cast("list[GetLACPNeighbors]", r)

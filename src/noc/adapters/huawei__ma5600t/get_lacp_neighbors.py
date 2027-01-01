@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -47,4 +48,4 @@ class Script(BaseGetLACPNeighbors[HuaweiMA5600TProfile]):
                     }
                 )
             r.append(lacp)
-        return r
+        return cast("list[GetLACPNeighbors]", r)

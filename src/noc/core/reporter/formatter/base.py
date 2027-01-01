@@ -66,7 +66,7 @@ class DataFormatter:
             Result of render document content. override on child class.
         """
 
-    def create_document(self) -> bytes:
+    def create_document(self) -> BytesIO:
         """
         Create document method
         Returns:

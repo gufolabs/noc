@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_ipv6_neighbor import BaseGetIPv6Neighbor, GetIPv6NeighborItem
@@ -52,4 +52,4 @@ class Script(BaseGetIPv6Neighbor[MikroTikRouterOSProfile]):
                         "state": self.s_map[r["status"]],
                     }
                 )
-        return nb
+        return cast("list[GetIPv6NeighborItem]", nb)

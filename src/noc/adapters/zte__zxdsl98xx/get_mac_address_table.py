@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -38,12 +38,15 @@ class Script(BaseGetMACAddressTable[ZTEZXDSL98xxProfile]):
         else:
             v = self.cli("show fdb")
             rx_line = self.rx_line
-        return [
-            {
-                "vlan_id": match.group("vlan_id"),
-                "mac": match.group("mac").replace(" ", ""),
-                "interfaces": [match.group("interface")],
-                "type": "D",
-            }
-            for match in rx_line.finditer(v)
-        ]
+        return cast(
+            "list[GetMACAddressTableItem]",
+            [
+                {
+                    "vlan_id": match.group("vlan_id"),
+                    "mac": match.group("mac").replace(" ", ""),
+                    "interfaces": [match.group("interface")],
+                    "type": "D",
+                }
+                for match in rx_line.finditer(v)
+            ],
+        )

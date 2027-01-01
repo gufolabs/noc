@@ -8,6 +8,7 @@
 # Python modules
 import io
 from pathlib import Path
+from typing import cast
 
 from .base import BaseCompressor
 
@@ -17,7 +18,7 @@ class PlainCompressor(BaseCompressor):
     ext = ""
 
     def open(self) -> io.TextIOBase:
-        return Path(self.path).open(self.mode)
+        return cast("io.TextIOBase", Path(self.path).open(self.mode))
 
     def close(self) -> None:
         assert self.f is not None

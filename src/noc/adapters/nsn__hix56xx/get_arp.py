@@ -8,7 +8,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -27,4 +27,4 @@ class Script(BaseGetARP[NSNhiX56xxProfile]):
         r = []
         v = self.cli("show arp")
         r.extend(match.groupdict() for match in self.rx_arp.finditer(v))
-        return r
+        return cast("list[GetARPItem]", r)

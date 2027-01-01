@@ -8,7 +8,7 @@
 # Python modules
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core import lldp
@@ -121,7 +121,7 @@ class Script(BaseGetLLDPNeighbors[GenericHostProfile]):
         r = []
         local_ports = self.get_local_iface()
         if not self.has_snmp():
-            return r
+            return cast("list[GetLLDPNeighbors]", r)
         neigh_mgmt_addresses = self.get_snmp_remote_address()
         for v in self.snmp.get_tables(
             [
@@ -198,7 +198,7 @@ class Script(BaseGetLLDPNeighbors[GenericHostProfile]):
                     "neighbors": [neigh],
                 }
             )
-        return r
+        return cast("list[GetLLDPNeighbors]", r)
 
 
 def trim_str(v: bytes | str) -> str:

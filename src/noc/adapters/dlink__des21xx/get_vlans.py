@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -30,4 +30,4 @@ class Script(BaseGetVlans[DLinkDES21xxProfile]):
             if match.group("vlanname"):
                 d["name"] = match.group("vlanname")
             r.append(d)
-        return r
+        return cast("list[GetVlansItem]", r)

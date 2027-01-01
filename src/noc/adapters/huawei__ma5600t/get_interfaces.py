@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -439,4 +439,7 @@ class Script(BaseGetInterfaces[HuaweiMA5600TProfile]):
                     }
                 self.get_svc(interfaces, slot)
         self.get_l3_interfaces(interfaces)
-        return [{"interfaces": sorted(interfaces.values(), key=lambda x: x["name"])}]
+        return cast(
+            "list[GetInterfaces]",
+            [{"interfaces": sorted(interfaces.values(), key=lambda x: x["name"])}],
+        )

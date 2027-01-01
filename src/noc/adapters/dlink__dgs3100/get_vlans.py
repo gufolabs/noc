@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -22,7 +22,10 @@ class Script(BaseGetVlans[DLinkDGS3100Profile]):
     )
 
     def execute(self, **kwargs: Any) -> list[GetVlansItem]:
-        return [
-            {"vlan_id": int(match.group("vlanid")), "name": match.group("vlanname")}
-            for match in self.rx_vlan.finditer(self.cli("show vlan"))
-        ]
+        return cast(
+            "list[GetVlansItem]",
+            [
+                {"vlan_id": int(match.group("vlanid")), "name": match.group("vlanname")}
+                for match in self.rx_vlan.finditer(self.cli("show vlan"))
+            ],
+        )

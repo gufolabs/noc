@@ -9,7 +9,7 @@
 import re
 from collections.abc import Callable, Iterable
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.adapters.dlink__dxs.profile import DGS3120, DGS3420, DGS3620, DxS_L2
@@ -687,4 +687,4 @@ class Script(BaseGetInterfaces[DLinkDxSProfile]):
                 i["subinterfaces"][0]["mac"] = mac_address
                 interfaces.append(i)
 
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

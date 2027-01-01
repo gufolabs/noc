@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -239,4 +239,4 @@ class Script(BaseGetInterfaces[DLinkDxSCiscoCLIProfile]):
             r.append(iface)
 
         # quit()
-        return [{"interfaces": r}]
+        return cast("list[GetInterfaces]", [{"interfaces": r}])

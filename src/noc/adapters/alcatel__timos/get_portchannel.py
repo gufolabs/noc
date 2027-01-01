@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -33,4 +33,4 @@ class Script(BaseGetPortchannel[AlcatelTIMOSProfile]):
             for match1 in self.rx_port.finditer(c):
                 i["members"].append(match1.group("port"))
             r.append(i)
-        return r
+        return cast("list[GetPortchannelItem]", r)

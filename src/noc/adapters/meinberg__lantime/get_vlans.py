@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -39,4 +40,4 @@ class Script(BaseGetVlans[MeinbergLANTIMEProfile]):
 
         r.extend({"vlan_id": match.group("vlan_number")} for match in self.rx_iface.finditer(vlans))
 
-        return r
+        return cast("list[GetVlansItem]", r)

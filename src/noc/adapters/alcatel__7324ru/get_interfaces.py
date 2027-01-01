@@ -8,7 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -36,7 +36,7 @@ class Script(BaseGetInterfaces[Alcatel7324RUProfile]):
         sys_mac = self.cli("sys info show")
         mac = self.rx_mac.findall(sys_mac)[0]
         vl = mgmt_vlan.splitlines()[0].split(":")[1].strip()
-        ip = [IPv4(parse_table(ipif)[0][1], netmask=parse_table(ipif)[0][2]).prefix]
+        ip = [IPv4(parse_table(ipif)[0][1], netmask=parse_table(ipif)[0][2]).prefix_str]
         i = [
             {
                 "admin_status": True,
@@ -144,4 +144,4 @@ class Script(BaseGetInterfaces[Alcatel7324RUProfile]):
                     ],
                 }
             )
-        return [{"interfaces": i}]
+        return cast("list[GetInterfaces]", [{"interfaces": i}])

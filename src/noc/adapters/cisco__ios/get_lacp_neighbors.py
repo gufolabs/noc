@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -103,4 +103,4 @@ class Script(BaseGetLACPNeighbors[CiscoIOSProfile]):
         "show lacp internal detail"
         "Local information:"
         "Partner's information:"
-        return r
+        return cast("list[GetLACPNeighbors]", r)

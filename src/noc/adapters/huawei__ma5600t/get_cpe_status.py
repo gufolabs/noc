@@ -8,6 +8,7 @@
 # Python modules
 import codecs
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_cpe_status import BaseGetCPEStatus, GetCPEStatus
@@ -93,7 +94,7 @@ class Script(BaseGetCPEStatus[HuaweiMA5600TProfile]):
                         "local_id": ont_id,
                         "global_id": serial + t["SN"][0],
                     }
-        return list(r.values())
+        return cast("list[GetCPEStatus]", list(r.values()))
 
     def execute_snmp(self, **kwargs) -> list[GetCPEStatus]:
         r = {}
@@ -118,4 +119,4 @@ class Script(BaseGetCPEStatus[HuaweiMA5600TProfile]):
             [mib["HUAWEI-XPON-MIB::hwGponDeviceOntControlRunStatus"]]
         ):
             r[ont_index]["status"] = "active" if ont_status == 1 else "inactive"
-        return list(r.values())
+        return cast("list[GetCPEStatus]", list(r.values()))

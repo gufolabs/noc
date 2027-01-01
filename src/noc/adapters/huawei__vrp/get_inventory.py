@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any, NamedTuple
+from typing import Any, NamedTuple, cast
 
 # Third-party modules
 from dateutil.parser import parse as parse_date
@@ -499,7 +499,7 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
             revision = self.capabilities.get("Chassis | HW Version")
             if revision:
                 inv["revision"] = revision
-            return [inv]
+            return cast("list[GetInventory]", [inv])
             # raise NotImplementedError("Not supported 'display elabel' command")
         if self.is_cx300:
             # Chassis without SN ex. CX300
@@ -556,4 +556,4 @@ class Script(BaseGetInventory[HuaweiVRPProfile]):
                         # Check for "201�-��-�6" -> datetime.datetime(201, 6, 13, 0, 0)
                         data["mfg_date"] = mfg_date.strftime("%Y-%m-%d")
             r.append(data)
-        return r
+        return cast("list[GetInventory]", r)

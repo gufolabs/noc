@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -37,4 +37,4 @@ class Script(BaseGetARP[f5BIGIPProfile]):
             if mac == "incomplete":
                 continue
             r.append({"ip": match.group("address"), "mac": mac, "interface": match.group("vlan")})
-        return r
+        return cast("list[GetARPItem]", r)

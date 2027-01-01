@@ -184,7 +184,7 @@ class Route:
     def m_types(self) -> frozenset[bytes]:
         return self.type
 
-    def get_match_ctx(self, msg: Message) -> dict[MessageMeta, Any]:
+    def get_match_ctx(self, msg: Message) -> dict[str, Any]:
         ctx = {}
         if msg.headers.get(MX_LABELS):
             ctx[MessageMeta.LABELS] = frozenset(

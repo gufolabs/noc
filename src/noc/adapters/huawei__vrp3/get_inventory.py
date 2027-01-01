@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -43,4 +44,4 @@ class Script(BaseGetInventory[HuaweiVRP3Profile]):
             }
             for match in self.rx_slot.finditer(v)
         )
-        return r
+        return cast("list[GetInventory]", r)

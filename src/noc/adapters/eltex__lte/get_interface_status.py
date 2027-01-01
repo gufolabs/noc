@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -27,16 +27,19 @@ class Script(BaseGetInterfaceStatus[EltexLTEProfile]):
             cmd = self.cli("show ports", cached=True)
             for match in self.rx_port.finditer(cmd):
                 if interface is not None and interface == match.group("interface"):
-                    return [
-                        {
-                            "interface": match.group("interface"),
-                            "status": match.group("status") == "up",
-                        }
-                    ]
+                    return cast(
+                        "list[GetInterfaceStatusItem]",
+                        [
+                            {
+                                "interface": match.group("interface"),
+                                "status": match.group("status") == "up",
+                            }
+                        ],
+                    )
                 r.append(
                     {
                         "interface": match.group("interface"),
                         "status": match.group("status") == "up",
                     }
                 )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

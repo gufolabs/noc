@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -32,4 +32,4 @@ class Script(BaseGetVlans[IskratelMBANProfile]):
             if match.group("name"):
                 d["name"] = match.group("name").strip()
             r.append(d)
-        return r
+        return cast("list[GetVlansItem]", r)

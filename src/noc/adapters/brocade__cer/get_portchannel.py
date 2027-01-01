@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_portchannel import BaseGetPortchannel, GetPortchannelItem
@@ -54,4 +54,4 @@ class Script(BaseGetPortchannel[BrocadeCERProfile]):
 
             r.append({"interface": trunk[0], "members": portlist, "type": trunk[1]})
 
-        return r
+        return cast("list[GetPortchannelItem]", r)

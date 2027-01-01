@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -38,4 +38,4 @@ class Script(BaseGetMACAddressTable[EltexMES5448Profile]):
             }
             for i in parse_table(self.cli(cmd))
         )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

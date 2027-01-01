@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -46,4 +46,4 @@ class Script(BaseGetMACAddressTable[BrocadeIronWareProfile]):
                 rrmac = m.replace(".", "").lower()
                 if (not interface or port == interface) and (not mac or rmac == rrmac):
                     r.append({"vlan_id": v, "mac": m, "interfaces": [port], "type": type})
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -130,4 +130,4 @@ class Script(BaseGetInterfaces[HPArubaProfile]):
                     iface["enabled_protocols"].append("LACP")
             iface["subinterfaces"].append(subiface)
             ifaces[ifname] = iface
-        return [{"interfaces": list(ifaces.values())}]
+        return cast("list[GetInterfaces]", [{"interfaces": list(ifaces.values())}])

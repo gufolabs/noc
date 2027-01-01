@@ -9,7 +9,7 @@
 # NOC modules
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -106,4 +106,4 @@ class Script(BaseGetLLDPNeighbors[MikroTikRouterOSProfile]):
                     "system-description"
                 ].strip(" \x00")
             res.append(interface)
-        return res
+        return cast("list[GetLLDPNeighbors]", res)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -107,7 +107,7 @@ class Script(BaseGetInterfaces[EltexESRProfile]):
             if ifname in stp:
                 iface["enabled_protocols"].append("STP")
             interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])
 
     def clean_iftype(self, ifname, ifindex):
         iftype = self.snmp.get(mib["IF-MIB::ifType", ifindex], cached=True)

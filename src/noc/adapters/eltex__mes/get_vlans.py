@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -28,4 +29,4 @@ class Script(BaseGetVlans[EltexMESProfile]):
                 r.append(match.groupdict())
             else:
                 r.append({"vlan_id": int(match.group("vlan_id"))})
-        return r
+        return cast("list[GetVlansItem]", r)

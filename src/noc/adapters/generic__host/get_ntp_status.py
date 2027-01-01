@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_ntp_status import BaseGetNTPStatus, GetNTPStatus
 from noc.core.interface.parameter import (
@@ -95,4 +98,4 @@ class Script(BaseGetNTPStatus[GenericHostProfile]):
             ntp_associations[current_id]["status"] = "master"
             ntp_associations[current_id]["is_synchronized"] = True
 
-        return [ntp_associations[x] for x in ntp_associations]
+        return cast("list[GetNTPStatus]", [ntp_associations[x] for x in ntp_associations])

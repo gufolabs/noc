@@ -101,4 +101,4 @@ class Script(BaseGetInterfaces[CarelinkSWGProfile]):
             ],
         }
         interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

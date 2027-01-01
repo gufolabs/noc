@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -24,12 +24,15 @@ class Script(BaseGetARP[OSFreeBSDProfile]):
 
     def execute(self, vrf=None, **kwargs: Any) -> list[GetARPItem]:
         s = self.cli("arp -an")
-        return [
-            {
-                "ip": match.group("ip"),
-                "mac": match.group("mac"),
-                "interface": match.group("interface"),
-            }
-            for match in self.rx_line.finditer(s)
-            if match.group("mac") != "FF:FF:FF:FF:FF:FF"
-        ]
+        return cast(
+            "list[GetARPItem]",
+            [
+                {
+                    "ip": match.group("ip"),
+                    "mac": match.group("mac"),
+                    "interface": match.group("interface"),
+                }
+                for match in self.rx_line.finditer(s)
+                if match.group("mac") != "FF:FF:FF:FF:FF:FF"
+            ],
+        )

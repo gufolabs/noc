@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -143,4 +143,4 @@ class Script(BaseGetInterfaces[CiscoSMBProfile]):
                 interfaces.append(interface)
 
         reply[0]["interfaces"] = interfaces
-        return reply
+        return cast("list[GetInterfaces]", reply)

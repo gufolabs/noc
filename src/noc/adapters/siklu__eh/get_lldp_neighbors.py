@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -77,7 +77,7 @@ class Script(BaseGetLLDPNeighbors[SikluEHProfile]):
             # Hack. We use port_id for chassis_id
             if "port-id" not in cfg:
                 r.append({"local_interface": name, "neighbors": []})
-                return r
+                return cast("list[GetLLDPNeighbors]", r)
             remote_chassis_id = cfg["chassis-id"]
             remote_chassis_type = self.CHASSIS_TYPES[cfg["chassis-id-subtype"]]
             if cfg["chassis-id-subtype"] == "network-addr" and is_mac(cfg["port-id"]):
@@ -104,4 +104,4 @@ class Script(BaseGetLLDPNeighbors[SikluEHProfile]):
                     break
             if not found:
                 r.append({"local_interface": name, "neighbors": [neighbor]})
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

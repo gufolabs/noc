@@ -7,7 +7,7 @@
 
 # Python modules
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -37,7 +37,7 @@ class Script(BaseGetARP[HP1905Profile]):
                     ip = [f"{ord(c):02x}" for c in v[3]]
                     ip = ".".join(str(int(c, 16)) for c in ip)
                     r.append({"ip": IPv4(ip), "mac": MAC(mac), "interface": iface})
-                return r
+                return cast("list[GetARPItem]", r)
 
         # Fallback to CLI
         msg = "Not implemented"

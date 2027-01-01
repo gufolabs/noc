@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -19,11 +19,14 @@ class Script(BaseGetInventory[DCNDCWSProfile]):
 
     def execute(self, **kwargs: Any) -> list[GetInventory]:
         v = self.scripts.get_version()
-        return [
-            {
-                "type": "CHASSIS",
-                "vendor": "DCN",
-                "part_no": [v["platform"]],
-                "serial": v["attributes"]["Serial Number"],
-            }
-        ]
+        return cast(
+            "list[GetInventory]",
+            [
+                {
+                    "type": "CHASSIS",
+                    "vendor": "DCN",
+                    "part_no": [v["platform"]],
+                    "serial": v["attributes"]["Serial Number"],
+                }
+            ],
+        )

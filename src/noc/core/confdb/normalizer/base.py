@@ -250,7 +250,7 @@ class BaseNormalizer(metaclass=BaseNormalizerMetaclass):
             address
             netmask
         """
-        return IPv4(address, netmask=netmask).prefix
+        return IPv4(address, netmask=netmask).prefix_str
 
     def __iter__(self):
         for tokens in self.tokenizer:

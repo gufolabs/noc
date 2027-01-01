@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -70,7 +70,7 @@ class Script(BaseGetSpanningTree[IskratelESCOMProfile]):
         try:
             v = self.cli("show spanning-tree detail")
         except self.CLISyntaxError:
-            return {"mode": "None", "instances": []}
+            return cast("GetSpanningTree", {"mode": "None", "instances": []})
         match = self.ensure_search(self.rx_mode, v)
         mode = match.group("mode")
         stp = {"mode": mode, "instances": []}
@@ -126,4 +126,4 @@ class Script(BaseGetSpanningTree[IskratelESCOMProfile]):
                     iface["edge"] = False
                     inst["interfaces"].append(iface)
             stp["instances"] = [inst]
-        return stp
+        return cast("GetSpanningTree", stp)

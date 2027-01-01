@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -51,10 +51,13 @@ class Script(BaseGetInterfaceStatus[DLinkDES21xxProfile]):
         except self.CLISyntaxError as e:
             raise self.NotSupportedError from e
 
-        return [
-            {
-                "interface": match.group("interface").lstrip("0"),
-                "status": match.group("status").lower() != "down",
-            }
-            for match in self.rx_link.finditer(s)
-        ]
+        return cast(
+            "list[GetInterfaceStatusItem]",
+            [
+                {
+                    "interface": match.group("interface").lstrip("0"),
+                    "status": match.group("status").lower() != "down",
+                }
+                for match in self.rx_link.finditer(s)
+            ],
+        )

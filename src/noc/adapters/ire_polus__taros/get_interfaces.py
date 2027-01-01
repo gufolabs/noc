@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ----------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
 from noc.core.ip import IPv4
@@ -58,4 +61,4 @@ class Script(BaseGetInterfaces[IREPolusTarosProfile]):
             },
         ]
 
-        return [{"interfaces": iface}]
+        return cast("list[GetInterfaces]", [{"interfaces": iface}])

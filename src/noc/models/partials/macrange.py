@@ -24,7 +24,7 @@ class MACRange(EmbeddedDocument):
 
     def __str__(self) -> str:
         if self.first_mac == self.last_mac:
-            return self.first_mac
+            return str(self.first_mac)
         return f"{self.first_mac} - {self.last_mac}"
 
     @classmethod

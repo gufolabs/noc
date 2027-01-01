@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -273,4 +273,4 @@ class Script(BaseGetSpanningTree[PlanetWGSDProfile]):
             return self.process_pvst(v, proto="RSTP", sep="###### RST ")
         if "Spanning tree enabled mode MSTP" in v:
             return self.process_mstp(v, sep="###### MST ")
-        return {"mode": "None", "instances": []}
+        return cast("GetSpanningTree", {"mode": "None", "instances": []})

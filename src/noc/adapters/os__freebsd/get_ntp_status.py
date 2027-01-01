@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_ntp_status import BaseGetNTPStatus, GetNTPStatus
@@ -27,13 +27,16 @@ class Script(BaseGetNTPStatus[OSFreeBSDProfile]):
 
     def execute(self, **kwargs: Any) -> list[GetNTPStatus]:
         s = self.cli("ntpq --command=peers -n")
-        return [
-            {
-                "address": match.group("address"),
-                "ref_id": match.group("ref_id"),
-                "stratum": match.group("stratum"),
-                "is_synchronized": match.group("status") == "*",
-                "status": self.status_map[match.group("status")],
-            }
-            for match in self.rx_line.finditer(s)
-        ]
+        return cast(
+            "list[GetNTPStatus]",
+            [
+                {
+                    "address": match.group("address"),
+                    "ref_id": match.group("ref_id"),
+                    "stratum": match.group("stratum"),
+                    "is_synchronized": match.group("status") == "*",
+                    "status": self.status_map[match.group("status")],
+                }
+                for match in self.rx_line.finditer(s)
+            ],
+        )

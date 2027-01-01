@@ -8,7 +8,7 @@
 # Python modules
 import codecs
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -128,7 +128,7 @@ class Script(BaseGetLLDPNeighbors[NSNTIMOSProfile]):
                     "neighbors": [pri],
                 }
             )
-        return r
+        return cast("list[GetLLDPNeighbors]", r)
 
     # get lldp snmp
     # Lookup from different tables if port type is `Iface alias`
@@ -234,4 +234,4 @@ class Script(BaseGetLLDPNeighbors[NSNTIMOSProfile]):
                         "neighbors": [neigh],
                     }
                 )
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

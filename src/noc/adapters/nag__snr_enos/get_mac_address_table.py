@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -45,4 +45,4 @@ class Script(BaseGetMACAddressTable[NAGSNReNOSProfile]):
             }
             for match in self.rx_line.finditer(self.cli(cmd))
         )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

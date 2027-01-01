@@ -9,7 +9,7 @@
 # NOC modules
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -50,4 +50,4 @@ class Script(BaseGetMACAddressTable[MikroTikRouterOSProfile]):
                 }
             )
 
-        return out
+        return cast("list[GetMACAddressTableItem]", out)

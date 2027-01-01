@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -65,4 +65,4 @@ class Script(BaseGetARP[CiscoSMBProfile]):
                 if not reply[ind].get("interface"):
                     reply[ind]["interface"] = interface
 
-        return reply
+        return cast("list[GetARPItem]", reply)

@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -131,4 +132,4 @@ class Script(BaseGetInterfaces[IntracomUltraLinkProfile]):
             }
         )
 
-        return [{"interfaces": ifaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": ifaces}])

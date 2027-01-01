@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -36,4 +36,4 @@ class Script(BaseGetLocalUsers[OSLinuxProfile]):
         if not r:
             msg = "Not implemented"
             raise Exception(msg)
-        return r
+        return cast("list[GetLocalUsersItem]", r)

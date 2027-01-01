@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -185,7 +185,7 @@ class Script(BaseGetLLDPNeighbors[DLinkDxSProfile]):
                     "neighbors": [neigh],
                 }
             )
-        return r
+        return cast("list[GetLLDPNeighbors]", r)
 
     def execute_cli(self, **kwargs: Any) -> list[GetLLDPNeighbors]:
         r = []
@@ -268,4 +268,4 @@ class Script(BaseGetLLDPNeighbors[DLinkDxSProfile]):
                 i["neighbors"].append(n)
             if i["neighbors"]:
                 r.append(i)
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

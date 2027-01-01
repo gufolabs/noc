@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_resolver_config import BaseGetResolverConfig, GetResolverConfig
@@ -29,4 +29,4 @@ class Script(BaseGetResolverConfig[DLinkDxSProfile]):
             match = self.rx_res.search(l.strip())
             if match:
                 r["nameservers"].append(match.group("server"))
-        return r
+        return cast("GetResolverConfig", r)

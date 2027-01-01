@@ -128,11 +128,12 @@ class Capability(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Collectio
 
     def get_references(self, v: TCapsValue, scope: str | None = None) -> list[str]:
         if self.multi and isinstance(v, list):
-            return [
-                self.type.clean_reference(x, scope)
-                for x in v
-                if self.type.clean_reference(x, scope)
-            ]
+            r: list[str] = []
+            for x in v:
+                ref = self.type.clean_reference(x, scope)
+                if ref:
+                    r.append(ref)
+            return r
         if not self.type:
             msg = f"Invalid type: {self.type}"
             raise ValueError(msg)

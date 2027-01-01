@@ -10,6 +10,7 @@ import codecs
 import re
 import time
 from contextlib import suppress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_cpe import BaseGetCPE, GetCPE
@@ -143,7 +144,7 @@ class Script(BaseGetCPE[HuaweiMA5600TProfile]):
             address = parse_result.get("ont_address", "").replace("-", "")
             if address:
                 r[ont_id]["ip"] = parse_result.get("ont_address", "").split("/")[0]
-        return list(r.values())
+        return cast("list[GetCPE]", list(r.values()))
 
     def execute_snmp(self, **kwargs) -> list[GetCPE]:
         r = {}
@@ -192,4 +193,4 @@ class Script(BaseGetCPE[HuaweiMA5600TProfile]):
             if ont_distance != -1:
                 r[ont_index]["distance"] = ont_distance
 
-        return list(r.values())
+        return cast("list[GetCPE]", list(r.values()))

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.ping import BasePing, Ping
@@ -33,10 +33,13 @@ class Script(BasePing[EdgeCoreESProfile]):
         pr = self.cli(cmd)
         m1 = self.ensure_search(self.rx_count, pr)
         m2 = self.ensure_search(self.rx_rtt, pr)
-        return {
-            "success": m1.group("success"),
-            "count": m1.group("count"),
-            "min": m2.group("min"),
-            "avg": m2.group("avg"),
-            "max": m2.group("max"),
-        }
+        return cast(
+            "Ping",
+            {
+                "success": m1.group("success"),
+                "count": m1.group("count"),
+                "min": m2.group("min"),
+                "avg": m2.group("avg"),
+                "max": m2.group("max"),
+            },
+        )

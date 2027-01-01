@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -54,4 +54,4 @@ class Script(BaseGetVersion[IskratelMBANProfile]):
         if match.group("serial") != "N/A":
             r["attributes"] = {}
             r["attributes"]["Serial Number"] = match.group("serial")
-        return r
+        return cast("GetVersion", r)

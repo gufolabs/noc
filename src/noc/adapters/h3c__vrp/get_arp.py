@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -24,4 +24,4 @@ class Script(BaseGetARP[H3CVRPProfile]):
     )
 
     def execute(self, **kwargs: Any) -> list[GetARPItem]:
-        return self.cli("display arp", list_re=self.rx_arp_line)
+        return cast("list[GetARPItem]", self.cli("display arp", list_re=self.rx_arp_line))

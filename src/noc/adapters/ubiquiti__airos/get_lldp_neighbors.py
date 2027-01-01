@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -72,4 +72,4 @@ class Script(BaseGetLLDPNeighbors[UbiquitiAirOSProfile]):
                 )
 
         result["neighbors"] = neighbors
-        return [result]
+        return cast("list[GetLLDPNeighbors]", [result])

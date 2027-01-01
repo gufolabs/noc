@@ -156,6 +156,9 @@ class DiagnosticItem(BaseModel):
                 self._handler = h(config=self.config, logger=logger)
             except TypeError as e:
                 raise AttributeError(str(e)) from e
+        if self._handler is None:
+            msg = "Diagnostic handler not initialized"
+            raise AttributeError(msg)
         return self._handler
 
     def iter_checks(
@@ -223,7 +226,7 @@ class DiagnosticItem(BaseModel):
             self.checks = updated
             # self.data = data
             self.is_dirty |= True
-        return changed, data
+        return updated or [], data
 
     def get_object_form(self) -> dict[str, Any]:
         """Displayed form"""

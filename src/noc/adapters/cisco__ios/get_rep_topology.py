@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_rep_topology import BaseGetREPTopology, GetREPTopology
@@ -36,7 +36,7 @@ class Script(BaseGetREPTopology[CiscoIOSProfile]):
             raise self.NotSupportedError from e
         r = []
         if not s.strip():
-            return r
+            return cast("list[GetREPTopology]", r)
         for rs in s.split("REP Segment "):
             if not rs:
                 continue
@@ -67,4 +67,4 @@ class Script(BaseGetREPTopology[CiscoIOSProfile]):
                 if edge:
                     rs["topology"][-1]["edge"] = edge
             r.append(rs)
-        return r
+        return cast("list[GetREPTopology]", r)

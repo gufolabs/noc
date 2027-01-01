@@ -7,7 +7,7 @@
 
 # Python modules
 import datetime as dt
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_dhcp_binding import BaseGetDHCPBinding, GetDHCPBindingItem
@@ -30,4 +30,4 @@ class Script(BaseGetDHCPBinding[MikroTikRouterOSProfile]):
                     "expiration": now,  # @todo: Calculate expiration
                 }
             )
-        return r
+        return cast("list[GetDHCPBindingItem]", r)

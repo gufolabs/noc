@@ -8,6 +8,7 @@
 # Python modules
 import re
 from itertools import compress
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_switchport import BaseGetSwitchport, GetSwitchportItem
@@ -105,7 +106,7 @@ class Script(BaseGetSwitchport[HuaweiVRPProfile]):
         # hybrid_vlans = list(self.snmp.get_tables([mib["HUAWEI-L2IF-MIB::hwL2IfHybridPortTable"]]))
 
         # x2 = list(compress(range(1, 4096), self.convert_vlan(r2)))
-        return list(r.values())
+        return cast("list[GetSwitchportItem]", list(r.values()))
 
     def execute_cli(self, **kwargs) -> list[GetSwitchportItem]:
         # Get descriptions
@@ -198,4 +199,4 @@ class Script(BaseGetSwitchport[HuaweiVRPProfile]):
                 port["description"] = description
 
             r.append(port)
-        return r
+        return cast("list[GetSwitchportItem]", r)

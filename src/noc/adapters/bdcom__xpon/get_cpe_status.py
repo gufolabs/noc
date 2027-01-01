@@ -5,6 +5,9 @@
 # See LICENSE for details
 # ---------------------------------------------------------------------
 
+# Python modules
+from typing import cast
+
 # NOC modules
 from noc.core.adapters.get_cpe_status import BaseGetCPEStatus, GetCPEStatus
 from noc.core.mac import MAC
@@ -54,7 +57,7 @@ class Script(BaseGetCPEStatus[BDCOMxPONProfile]):
                 }
                 onu["oper_status"] = self.CLI_STATUS_MAP.get(i[6], False)
                 r.append(onu)
-        return r
+        return cast("list[GetCPEStatus]", r)
 
     def execute_snmp(self, **kwargs) -> list[GetCPEStatus]:
         r = {}
@@ -97,4 +100,4 @@ class Script(BaseGetCPEStatus[BDCOMxPONProfile]):
                 if ifindex in r:
                     r[ifindex]["oper_status"] = self.SNMP_STATUS_MAP.get(value, False)
 
-        return list(r.values())
+        return cast("list[GetCPEStatus]", list(r.values()))

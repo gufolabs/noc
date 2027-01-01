@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -28,10 +28,16 @@ class Script(BaseGetInterfaceStatus[IskratelESCOMProfile]):
         r = []
         for match in self.rx_port.finditer(self.cli("show interfaces status")):
             if (interface is not None) and (interface == match.group("port")):
-                return [
-                    {"interface": match.group("port"), "status": match.group("oper_status") == "Up"}
-                ]
+                return cast(
+                    "list[GetInterfaceStatusItem]",
+                    [
+                        {
+                            "interface": match.group("port"),
+                            "status": match.group("oper_status") == "Up",
+                        }
+                    ],
+                )
             r.append(
                 {"interface": match.group("port"), "status": match.group("oper_status") == "Up"}
             )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

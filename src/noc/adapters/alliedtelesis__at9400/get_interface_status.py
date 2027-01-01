@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -34,7 +34,7 @@ class Script(BaseGetInterfaceStatus[AlliedTelesisAT9400Profile]):
                     ):
                         # ifOperStatus up(1)
                         r.append({"interface": n, "status": int(s) == 1})
-                return r
+                return cast("list[GetInterfaceStatusItem]", r)
         # Fallback to CLI
         if interface is None:
             interface = "ALL"
@@ -54,4 +54,4 @@ class Script(BaseGetInterfaceStatus[AlliedTelesisAT9400Profile]):
                 continue
             status = match.group("status")
             r.append({"interface": iface, "status": status.lower() == "up"})
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

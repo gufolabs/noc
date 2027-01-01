@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_huawei_ndp_neighbors import (
@@ -41,4 +42,4 @@ class Script(BaseGetHuaweiNDPNeighbors[HPComwareProfile]):
             if match:
                 n = match.groups()
                 data.append({"local_interface": n[0], "neighbors": [dict(zip(column, n[1:]))]})
-        return data
+        return cast("list[GetHuaweiNDPNeighbors]", data)

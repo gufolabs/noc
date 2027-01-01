@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -59,7 +59,7 @@ class Script(BaseGetInventory[ZyxelZyNOSProfile]):
             p["serial"] = serial
         objects.append(p)
         objects += self.get_transceivers()
-        return objects
+        return cast("list[GetInventory]", objects)
 
     def get_transceivers(self):
         def get_offset(offset):

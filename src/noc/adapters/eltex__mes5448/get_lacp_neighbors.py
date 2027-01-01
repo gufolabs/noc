@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lacp_neighbors import BaseGetLACPNeighbors, GetLACPNeighbors
@@ -56,4 +56,4 @@ class Script(BaseGetLACPNeighbors[EltexMES5448Profile]):
                             break
                     if found:
                         break
-        return r
+        return cast("list[GetLACPNeighbors]", r)

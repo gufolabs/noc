@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_discovery_id import BaseGetDiscoveryID, GetDiscoveryID
@@ -40,4 +40,4 @@ class Script(BaseGetDiscoveryID[GenericHostProfile]):
             with self.ignored_exceptions(x_list):
                 r = self.scripts.get_fqdn()
                 data["hostname"] = r
-        return data
+        return cast("GetDiscoveryID", data)

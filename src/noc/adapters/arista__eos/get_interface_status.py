@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -34,4 +34,4 @@ class Script(BaseGetInterfaceStatus[AristaEOSProfile]):
                         "status": match.group("status") == "connected",
                     }
                 )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

@@ -200,7 +200,7 @@ class OTNOTUController(BaseController):
             freq: Frequency and width in form of lambda discriminator.
         """
 
-        def ensure_usage(ch: Channel, ep: Endpoint) -> str:
+        def ensure_usage(ch: Channel, ep: Endpoint) -> None:
             e = DBEndpoint.objects.filter(resource=ep.as_resource()).first()
             if not e:
                 return

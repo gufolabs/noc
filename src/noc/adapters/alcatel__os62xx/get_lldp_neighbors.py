@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -70,4 +70,4 @@ class Script(BaseGetLLDPNeighbors[AlcatelOS62xxProfile]):
             if match:
                 neighbor["remote_port_description"] = match.group("descr").strip()
             r.append({"local_interface": i[0], "neighbors": [neighbor]})
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

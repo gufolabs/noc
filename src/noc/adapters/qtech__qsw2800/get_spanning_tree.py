@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -48,7 +48,7 @@ class Script(BaseGetSpanningTree[QtechQSW2800Profile]):
         # detect STP mode
         cmd = self.cli("show spanning-tree")
         if "Global MSTP is disabled" in cmd:
-            return r
+            return cast("GetSpanningTree", r)
         match = self.rx_mode.search(cmd)
         if match:
             r["mode"] = {"802.1d": "STP", "802.1w": "RSTP", "802.1s": "MSTP"}[match.group("mode")]
@@ -152,4 +152,4 @@ class Script(BaseGetSpanningTree[QtechQSW2800Profile]):
                 "MSTP": {"region": match.group("name"), "revision": match.group("rev")}
             }
 
-        return r
+        return cast("GetSpanningTree", r)

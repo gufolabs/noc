@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -30,9 +30,9 @@ class Script(BaseGetVlans[ZyxelZyNOSEEProfile]):
                     "1.3.6.1.2.1.17.7.1.4.2.1.3", "1.3.6.1.2.1.17.7.1.4.3.1.1"
                 ):
                     r.append({"vlan_id": vid, "name": name})
-                return r
+                return cast("list[GetVlansItem]", r)
         r = []
         svlan = self.cli("sys sw vlan1q svlan list")
         for match in self.rx_vlan.finditer(svlan):
             r.append({"vlan_id": int(match.group("vlanid")), "name": match.group("vlanname")})
-        return r
+        return cast("list[GetVlansItem]", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mac_address_table import BaseGetMACAddressTable, GetMACAddressTableItem
@@ -60,4 +60,4 @@ class Script(BaseGetMACAddressTable[Alstec7200Profile]):
             r.append(
                 {"vlan_id": _vlan, "mac": match.group("mac"), "interfaces": [_iface], "type": mtype}
             )
-        return r
+        return cast("list[GetMACAddressTableItem]", r)

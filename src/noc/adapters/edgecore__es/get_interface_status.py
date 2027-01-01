@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_status import BaseGetInterfaceStatus, GetInterfaceStatusItem
@@ -93,7 +93,7 @@ class Script(BaseGetInterfaceStatus[EdgeCoreESProfile]):
                     "mac": MACAddressParameter().clean(m),
                 }
             )
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)
 
     def execute_cli(self, interface=None, **kwargs: Any) -> list[GetInterfaceStatusItem]:
         r = []
@@ -146,4 +146,4 @@ class Script(BaseGetInterfaceStatus[EdgeCoreESProfile]):
                     )
                     if descr:
                         r[-1]["description"] = descr
-        return r
+        return cast("list[GetInterfaceStatusItem]", r)

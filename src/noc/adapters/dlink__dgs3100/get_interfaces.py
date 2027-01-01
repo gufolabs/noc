@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -180,4 +180,4 @@ class Script(BaseGetInterfaces[DLinkDGS3100Profile]):
                     break
             i["subinterfaces"][0]["mac"] = mac
             interfaces.append(i)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

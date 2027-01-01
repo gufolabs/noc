@@ -323,7 +323,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
         address: str,
         data: list[PurgatoriumData],
         dry_run: bool = False,
-    ) -> tuple[DiscoveredObject, list[PurgatoriumData]]:
+    ) -> tuple[DiscoveredObject | None, list[PurgatoriumData]]:
         """
         get_moved object
 
@@ -591,7 +591,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
                 )
         return q
 
-    def get_pool(self) -> Pool:
+    def get_pool(self) -> Pool | None:
         """Return Address Pool"""
         pool = self.rule.get_pool(self.address) if self.rule else None
         if not pool:
@@ -632,8 +632,10 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
                     if not isinstance(ip, IPv4) or ip.is_loopback:
                         continue
                     duplicate_keys.add(ip.d)
-        return DiscoveredObject.objects.filter(
-            Q(origin=None, id__ne=self.id) & Q(duplicate_keys__in=list(duplicate_keys)),
+        return list(
+            DiscoveredObject.objects.filter(
+                Q(origin=None, id__ne=self.id) & Q(duplicate_keys__in=list(duplicate_keys))
+            )
         )
 
     def has_remote_system(self, remote_system: RemoteSystem) -> bool:
@@ -699,7 +701,7 @@ class DiscoveredObject(ModelIdMixin, DocumentBiSyncMixin, Document):
                 )
         if not q:
             return []
-        return DiscoveredObject.objects.filter(id__ne=self.id).filter(q)
+        return list(DiscoveredObject.objects.filter(id__ne=self.id).filter(q))
 
     def sync(self, dry_run: bool = False, force: bool = False, template=None, bulk=None) -> None:
         """Sync"""

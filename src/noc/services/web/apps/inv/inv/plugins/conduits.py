@@ -121,7 +121,9 @@ class ConduitsPlugin(InvPlugin):
         if not o.point:
             return []
         layers = list(map.get_conduits_layers())
-        connected = {str(ro.id) for _, ro, _ in o.get_genderless_connections("ducts")}
+        connected = {
+            str(ro.id) for _, ro, _ in o.get_genderless_connections("ducts") if ro is not None
+        }
         if self.is_single_connection(o) and connected:
             # Connection limits exceed
             return []
@@ -158,8 +160,10 @@ class ConduitsPlugin(InvPlugin):
         conns = {t: c for c, t, _ in o.get_genderless_connections("ducts")}  # target -> conneciton
         conduits = defaultdict(list)  # target, conduits
         for c, t, _ in o.get_genderless_connections("conduits"):
+            if t is None:
+                continue
             for cc, tt, _ in t.get_genderless_connections("conduits"):
-                if tt.id != o.id:
+                if tt is not None and tt.id != o.id:
                     conduits[tt].append(t)
         left = set(conns)
         for cd in ducts:

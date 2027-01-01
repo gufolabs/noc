@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_spanning_tree import BaseGetSpanningTree, GetSpanningTree
@@ -195,10 +195,10 @@ class Script(BaseGetSpanningTree[DLinkDxSProfile]):
         try:
             c = self.cli("show stp", cached=True)
         except self.CLISyntaxError:
-            return {"mode": "None", "instances": []}
+            return cast("GetSpanningTree", {"mode": "None", "instances": []})
         match = self.rx_stp.search(c)
         if (not match) or (not match.group("mode")):
-            return {"mode": "None", "instances": []}
+            return cast("GetSpanningTree", {"mode": "None", "instances": []})
         stp = {"mode": match.group("mode"), "instances": []}
         inst = self.cli(
             "show stp instance", obj_parser=self.parse_instance, cmd_next="n", cmd_stop="q"
@@ -209,4 +209,4 @@ class Script(BaseGetSpanningTree[DLinkDxSProfile]):
         for i in c:
             inst[0]["interfaces"].append(i)
         stp["instances"] += [inst][0]
-        return stp
+        return cast("GetSpanningTree", stp)

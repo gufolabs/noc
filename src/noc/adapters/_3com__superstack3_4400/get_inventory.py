@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -19,12 +19,15 @@ class Script(BaseGetInventory[_3ComSuperStack34400Profile]):
 
     def execute(self, **kwargs: Any) -> list[GetInventory]:
         v = self.profile.get_hardware(self)
-        return [
-            {
-                "type": "CHASSIS",
-                "vendor": "3COM",
-                "part_no": v["part_no"],
-                "revision": v["hardware"],
-                "serial": v["serial"],
-            }
-        ]
+        return cast(
+            "list[GetInventory]",
+            [
+                {
+                    "type": "CHASSIS",
+                    "vendor": "3COM",
+                    "part_no": v["part_no"],
+                    "revision": v["hardware"],
+                    "serial": v["serial"],
+                }
+            ],
+        )

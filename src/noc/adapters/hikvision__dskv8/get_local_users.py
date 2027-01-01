@@ -7,7 +7,7 @@
 
 # Python modules
 from copy import copy
-from typing import Any
+from typing import Any, cast
 from xml.etree import ElementTree as ET
 
 # NOC modules
@@ -52,4 +52,4 @@ class Script(BaseGetLocalUsers[HikvisionDSKV8Profile]):
             }
             for i in users
         )
-        return r
+        return cast("list[GetLocalUsersItem]", r)

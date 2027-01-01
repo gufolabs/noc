@@ -137,7 +137,9 @@ class ProfileChecker:
             .order_by("preference")
         )
 
-    def get_rules(self) -> dict[int, dict[tuple[str, str], list[tuple[str, str, str, str, str]]]]:
+    def get_rules(
+        self,
+    ) -> dict[int, dict[tuple[str, str], list[tuple[str, str, str, Profile, str]]]]:
         """
         Load ProfileCheckRules and return a list, grouped by preferences
         [{
@@ -166,7 +168,7 @@ class ProfileChecker:
 
     def iter_rules(
         self,
-    ) -> Iterable[list[tuple[tuple[str, str], list[tuple[str, str, str, str, str]]]]]:
+    ) -> Iterable[list[tuple[tuple[str, str], list[tuple[str, str, str, Profile, str]]]]]:
         d = self.get_rules()
         for p in sorted(d):
             yield list(d[p].items())

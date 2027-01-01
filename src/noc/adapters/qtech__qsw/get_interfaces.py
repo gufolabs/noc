@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -172,18 +172,18 @@ class Script(BaseGetInterfaces[QtechQSWProfile]):
                 if ":" in ip1:
                     ip_interfaces = "ipv6_addresses"
                     enabled_afi.append("IPv6")
-                    ip1 = IPv6(ip1, netmask=match.group("mask1")).prefix
+                    ip1 = IPv6(ip1, netmask=match.group("mask1")).prefix_str
                     if ip2:
-                        ip2 = IPv6(ip2, netmask=match.group("mask2")).prefix
+                        ip2 = IPv6(ip2, netmask=match.group("mask2")).prefix_str
                         ip_list = [ip1, ip2]
                     else:
                         ip_list = [ip1]
                 else:
                     ip_interfaces = "ipv4_addresses"
                     enabled_afi.append("IPv4")
-                    ip1 = IPv4(ip1, netmask=match.group("mask1")).prefix
+                    ip1 = IPv4(ip1, netmask=match.group("mask1")).prefix_str
                     if ip2:
-                        ip2 = IPv4(ip2, netmask=match.group("mask2")).prefix
+                        ip2 = IPv4(ip2, netmask=match.group("mask2")).prefix_str
                         ip_list = [ip1, ip2]
                     else:
                         ip_list = [ip1]
@@ -219,11 +219,11 @@ class Script(BaseGetInterfaces[QtechQSWProfile]):
             if ":" in ip:
                 ip_interfaces = "ipv6_addresses"
                 enabled_afi.append("IPv6")
-                ip = IPv6(ip, netmask=match.group("mask")).prefix
+                ip = IPv6(ip, netmask=match.group("mask")).prefix_str
             else:
                 ip_interfaces = "ipv4_addresses"
                 enabled_afi.append("IPv4")
-                ip = IPv4(ip, netmask=match.group("mask")).prefix
+                ip = IPv4(ip, netmask=match.group("mask")).prefix_str
             ip_list = [ip]
             vlan = match.group("vlan")
             mac = match.group("mac")
@@ -293,4 +293,4 @@ class Script(BaseGetInterfaces[QtechQSWProfile]):
                     iface["enabled_protocols"] = ["LACP"]
             interfaces.append(iface)
 
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

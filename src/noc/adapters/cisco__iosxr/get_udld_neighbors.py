@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_udld_neighbors import BaseGetUDLDNeighbors, GetUDLDNeighbors
@@ -49,4 +49,4 @@ class Script(BaseGetUDLDNeighbors[CiscoIOSXRProfile]):
                     "state": match.group("state").upper(),
                 }
             )
-        return r
+        return cast("list[GetUDLDNeighbors]", r)

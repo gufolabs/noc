@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -88,7 +89,7 @@ class Script(BaseGetInterfaces[PlanarSDO3000Profile]):
             },
         ]
         iface += self.get_phys_ports()
-        return [{"interfaces": iface}]
+        return cast("list[GetInterfaces]", [{"interfaces": iface}])
 
     def execute_snmp(self, **kwargs) -> list[GetInterfaces]:
         cmd = self.scripts.get_chassis_id()
@@ -127,4 +128,4 @@ class Script(BaseGetInterfaces[PlanarSDO3000Profile]):
             },
         ]
         ifaces += self.get_phys_ports()
-        return [{"interfaces": ifaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": ifaces}])

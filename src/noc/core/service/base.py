@@ -703,7 +703,7 @@ class BaseService:
     async def acquire_lock(self) -> None:
         await self.dcs.acquire_lock(f"lock-{self.name}")
 
-    async def acquire_slot(self) -> None:
+    async def acquire_slot(self) -> tuple[int, int]:
         if self.pooled:
             name = f"{self.name}-{config.pool}"
         else:

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_mpls_vpn import BaseGetMPLSVPN, GetMPLSVPNItem
@@ -182,7 +182,7 @@ class Script(BaseGetMPLSVPN[HuaweiVRPProfile]):
                     block = "rt_import"
                     line_format = self.rx_rt_format
         if vpns:
-            return vpns
+            return cast("list[GetMPLSVPNItem]", vpns)
         # Second attempt
         for match in self.rx_vpn.finditer(v):
             vpn = {
@@ -196,4 +196,4 @@ class Script(BaseGetMPLSVPN[HuaweiVRPProfile]):
             if description != "No description":
                 vpn["description"] = description
             vpns.append(vpn)
-        return vpns
+        return cast("list[GetMPLSVPNItem]", vpns)

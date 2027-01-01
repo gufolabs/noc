@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -38,7 +38,7 @@ class Script(BaseGetVersion[HPArubaProfile]):
         }
         if "serial" in v:
             r["attributes"]["Serial Number"] = v["serial"]
-        return r
+        return cast("GetVersion", r)
 
     def execute_snmp(self, **kwargs) -> GetVersion:
         v = self.snmp.get(mib["SNMPv2-MIB::sysDescr", 0], cached=True)
@@ -55,4 +55,4 @@ class Script(BaseGetVersion[HPArubaProfile]):
         hw = self.snmp.get(mib["ENTITY-MIB::entPhysicalHardwareRev", 1])
         if hw:
             r["attributes"]["HW version"] = hw
-        return r
+        return cast("GetVersion", r)

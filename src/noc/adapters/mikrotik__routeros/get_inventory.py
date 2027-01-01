@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -162,4 +162,4 @@ class Script(BaseGetInventory[MikroTikRouterOSProfile]):
                         mfd = "-".join(parts)
                         x["mfg_date"] = mfd
                     i.append(x)
-        return i
+        return cast("list[GetInventory]", i)

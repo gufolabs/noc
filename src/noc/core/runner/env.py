@@ -90,7 +90,7 @@ class Environment:
             self._is_dirty = True
 
     def __iter__(self) -> Iterator[str]:
-        return self.keys()
+        return iter(self.keys())
 
     def _iter_parents(self) -> Iterable[Environment]:
         """

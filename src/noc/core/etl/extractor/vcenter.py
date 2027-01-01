@@ -389,9 +389,10 @@ class VCenterFMEventExtractor(VCenterExtractor):
             remote_id=content.about.instanceUuid,
         )
 
-    def parse_data(self, event: vim.event.Event) -> tuple[str, list[Var]]:
+    def parse_data(self, event: vim.event.Event) -> tuple[str | None, list[Var]]:
         """"""
-        message, r = None, []
+        message: str | None = None
+        r: list[Var] = []
         if event.userName:
             r.append(Var(name="username", value=event.userName))
         for p in event._propList:

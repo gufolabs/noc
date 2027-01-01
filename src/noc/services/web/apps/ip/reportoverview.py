@@ -189,7 +189,7 @@ class PrefixNode(Node):
     def __init__(self, app, prefix) -> None:
         self.prefix = prefix
         if self.prefix.afi == "4":
-            self.size = 2 ** (32 - int(self.prefix.prefix.split("/")[1]))
+            self.size = 2 ** (32 - int(self.prefix.prefix.split("/")[1]))  # Prefix model
         else:
             self.size = 0
         self.used = None

@@ -8,7 +8,7 @@
 # Python modules
 from collections.abc import Callable, Iterable
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interface_properties import (
@@ -97,7 +97,7 @@ class Script(BaseGetInterfaceProperties[GenericHostProfile]):
             if enable_oper_status and "oper_status" in v:
                 item["oper_status"] = v["oper_status"]
             result.append(item)
-        return result
+        return cast("list[GetInterfaceProperties]", result)
 
     def merge_tables(self, *args: Iterable | None) -> dict[int, dict[str, int | bool | str]]:
         """

@@ -9,7 +9,7 @@
 # Python modules
 import re
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -105,4 +105,4 @@ class Script(BaseGetInterfaces[InfiNetWANFlexXProfile]):
             if iface["name"] in ipv4_ifaces:
                 iface["subinterfaces"][0]["enabled_afi"].append("IPv4")
                 iface["subinterfaces"][0]["ipv4_addresses"] = ipv4_ifaces[iface["name"]]
-        return [{"interfaces": ifaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": ifaces}])

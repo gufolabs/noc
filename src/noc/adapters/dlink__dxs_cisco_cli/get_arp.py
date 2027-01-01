@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -23,11 +23,14 @@ class Script(BaseGetARP[DLinkDxSCiscoCLIProfile]):
     )
 
     def execute(self, **kwargs: Any) -> list[GetARPItem]:
-        return [
-            {
-                "ip": match.group("ip"),
-                "mac": match.group("mac"),
-                "interface": match.group("interface").strip(),
-            }
-            for match in self.rx_line.finditer(self.cli("show arp"))
-        ]
+        return cast(
+            "list[GetARPItem]",
+            [
+                {
+                    "ip": match.group("ip"),
+                    "mac": match.group("mac"),
+                    "interface": match.group("interface").strip(),
+                }
+                for match in self.rx_line.finditer(self.cli("show arp"))
+            ],
+        )

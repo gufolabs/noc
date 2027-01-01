@@ -70,7 +70,7 @@ class FieldData(EmbeddedDocument):
             return {"caps": {"$in": [self.capability.name]}}
         # Field matcher
         if self.condition and self.value:
-            return {self.field: {f"${self.condition}": self.value}}
+            return {str(self.field): {f"${self.condition}": self.value}}
         return {}
 
     @property

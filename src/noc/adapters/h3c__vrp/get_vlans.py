@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 # NOC Modules
@@ -25,7 +26,10 @@ class Script(BaseGetVlans[H3CVRPProfile]):
 
     def execute_cli(self, **kwargs) -> list[GetVlansItem]:
         vlans = self.cli("display vlan all")
-        return [
-            {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
-            for match in self.rx_vlan_line_vrp3.finditer(vlans)
-        ]
+        return cast(
+            "list[GetVlansItem]",
+            [
+                {"vlan_id": int(match.group("vlan_id")), "name": match.group("name")}
+                for match in self.rx_vlan_line_vrp3.finditer(vlans)
+            ],
+        )

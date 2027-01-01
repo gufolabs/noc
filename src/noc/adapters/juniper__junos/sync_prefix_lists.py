@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.sync_prefix_lists import BaseSyncPrefixLists, SyncPrefixListsItem
@@ -59,4 +59,4 @@ class Script(BaseSyncPrefixLists[JuniperJUNOSProfile]):
             with self.configure():
                 for cmd in actions:
                     self.cli(cmd)
-        return result
+        return cast("list[SyncPrefixListsItem]", result)

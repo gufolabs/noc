@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -124,7 +124,7 @@ class Script(BaseGetInterfaces[RotekRTBSProfile]):
                         iface["mac"] = MAC(mac)
                         iface["subinterfaces"][0]["mac"] = MAC(mac)
                     interfaces.append(iface)
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])
 
     def execute_cli(self, **kwargs: Any) -> list[GetInterfaces]:
         interfaces = []
@@ -229,4 +229,4 @@ class Script(BaseGetInterfaces[RotekRTBSProfile]):
                     }
                     interfaces.append(iface)
 
-        return [{"interfaces": interfaces}]
+        return cast("list[GetInterfaces]", [{"interfaces": interfaces}])

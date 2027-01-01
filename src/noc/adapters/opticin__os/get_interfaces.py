@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_interfaces import BaseGetInterfaces, GetInterfaces
@@ -86,7 +86,7 @@ class Script(BaseGetInterfaces[OpticinOSProfile]):
             match = self.rx_ip_mask.search(ls)
             if match:
                 mask = match.group("mask")
-                ip_addr.append(IPv4(ip, netmask=mask).prefix)
+                ip_addr.append(IPv4(ip, netmask=mask).prefix_str)
             match = self.rx_ip_mac.search(ls)
             if match:
                 mac_svi = MACAddressParameter().clean(match.group("mac"))
@@ -158,4 +158,4 @@ class Script(BaseGetInterfaces[OpticinOSProfile]):
             rr["interfaces"] = list(ifaces.values())
         r.append(rr)
         # Return result
-        return r
+        return cast("list[GetInterfaces]", r)

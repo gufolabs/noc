@@ -6,7 +6,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -54,7 +54,7 @@ class Script(BaseGetVersion[JuniperJUNOSProfile]):
         hw = self.snmp.get(mib["ENTITY-MIB::entPhysicalHardwareRev", 1])
         if hw:
             r["attributes"]["HW version"] = hw
-        return r
+        return cast("GetVersion", r)
 
     def execute_cli(self, **kwargs: Any) -> GetVersion:
         v = self.cli("show version")
@@ -72,4 +72,4 @@ class Script(BaseGetVersion[JuniperJUNOSProfile]):
             if match_ser:
                 r["attributes"] = {}
                 r["attributes"]["Serial Number"] = match_ser.group("serial")
-        return r
+        return cast("GetVersion", r)

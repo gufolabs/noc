@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -112,4 +113,4 @@ class Script(BaseGetVlans[CiscoIOSProfile]):
             # print port_num, ifindex, port_type, pvid
             _domain_id, vlan_id = vlan_index.split(".")
             r.append({"vlan_id": vlan_id, "name": vlan_name})
-        return r
+        return cast("list[GetVlansItem]", r)

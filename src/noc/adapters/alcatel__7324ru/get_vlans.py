@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_vlans import BaseGetVlans, GetVlansItem
@@ -29,8 +29,11 @@ class Script(BaseGetVlans[Alcatel7324RUProfile]):
 
     def execute(self, **kwargs: Any) -> list[GetVlansItem]:
         v = self.cli("switch vlan show *")
-        return [
-            {"vlan_id": int(match.group("vid")), "name": match.group("vname")}
-            for match in self.rx_vlan.finditer(v)
-            if match.group("vstatus") == "enabled"
-        ]
+        return cast(
+            "list[GetVlansItem]",
+            [
+                {"vlan_id": int(match.group("vid")), "name": match.group("vname")}
+                for match in self.rx_vlan.finditer(v)
+                if match.group("vstatus") == "enabled"
+            ],
+        )

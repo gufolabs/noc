@@ -7,6 +7,7 @@
 
 # Python modules
 import re
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -81,4 +82,4 @@ class Script(BaseGetVersion[QtechQSW8200Profile]):
             r["attributes"]["Boot PROM"] = bootprom.strip()
         if hardware and hardware.strip():
             r["attributes"]["HW version"] = hardware.strip()
-        return r
+        return cast("GetVersion", r)

@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_copper_tdr_diag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
@@ -67,4 +67,4 @@ class Script(BaseGetCopperTDRDiag[_3Com4500Profile]):
                 pairs = []
                 pairs.extend(self.parce_pair(i, status, length) for i in [1, 2, 3, 4])
                 r.append({"interface": interface, "pairs": pairs})
-        return r
+        return cast("list[GetCopperTDRDiagItem]", r)

@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------
 
 # Python modules
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_local_users import BaseGetLocalUsers, GetLocalUsersItem
@@ -29,4 +29,4 @@ class Script(BaseGetLocalUsers[DahuaDHProfile]):
                     r[line_id]["username"] = value
                 elif line[2] == "Group":
                     r[line_id]["class"] = value
-        return list(r.values())
+        return cast("list[GetLocalUsersItem]", list(r.values()))

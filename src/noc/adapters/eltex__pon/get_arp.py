@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_arp import BaseGetARP, GetARPItem
@@ -58,4 +58,4 @@ class Script(BaseGetARP[EltexPONProfile]):
                 r.append(
                     {"ip": match.group("ip"), "mac": mac, "interface": match.group("interface")}
                 )
-        return r
+        return cast("list[GetARPItem]", r)

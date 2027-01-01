@@ -18,7 +18,8 @@ class Script(BaseGetFQDN[DCNDCWLProfile]):
 
     def execute_snmp(self, **kwargs) -> str:
         # device does not support SNMP
-        return
+        msg = "device does not support SNMP"
+        raise NotImplementedError(msg)
 
     def execute_cli(self, **kwargs) -> str:
         """

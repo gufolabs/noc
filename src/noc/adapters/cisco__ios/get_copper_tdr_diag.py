@@ -8,7 +8,7 @@
 # Python modules
 import re
 import time
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_copper_tdr_diag import BaseGetCopperTDRDiag, GetCopperTDRDiagItem
@@ -125,4 +125,4 @@ class Script(BaseGetCopperTDRDiag[CiscoIOSProfile]):
                 i -= 1
 
             i += 1
-        return r
+        return cast("list[GetCopperTDRDiagItem]", r)

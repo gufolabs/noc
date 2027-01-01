@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -85,4 +85,4 @@ class Script(BaseGetInventory[DLinkDxSCiscoCLIProfile]):
                             "part_no": ["NoName | Transceiver | 10G | XFP"],
                         }
                     )
-        return r
+        return cast("list[GetInventory]", r)

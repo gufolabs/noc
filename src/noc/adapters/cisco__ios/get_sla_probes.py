@@ -8,6 +8,7 @@
 # Python modules
 import re
 from collections import defaultdict
+from typing import cast
 
 # NOC modules
 from noc.core.adapters.get_sla_probes import BaseGetSLAProbes, GetSLAProbes
@@ -106,7 +107,7 @@ class Script(BaseGetSLAProbes[CiscoIOSProfile]):
                 tag = match.group("tag").strip()
                 if tag:
                     r[-1]["description"] = tag
-        return r
+        return cast("list[GetSLAProbes]", r)
 
     probes_snmp_type_map = {
         1: "icmp-echo",

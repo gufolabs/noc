@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -81,7 +81,7 @@ class Script(BaseGetInventory[SKSSKSProfile]):
             for i in t:
                 stack[i[0]]["serial"] = i[1]
             r.extend(stack[i] for i in stack)
-            return r
+            return cast("list[GetInventory]", r)
         v = self.scripts.get_version()
         r = [
             {
@@ -129,4 +129,4 @@ class Script(BaseGetInventory[SKSSKSProfile]):
                             "serial": match1.group("serial"),
                         }
                     )
-        return r
+        return cast("list[GetInventory]", r)

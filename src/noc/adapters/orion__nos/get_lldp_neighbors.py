@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -95,7 +95,7 @@ class Script(BaseGetLLDPNeighbors[OrionNOSProfile]):
                 result.append(
                     {"local_interface": match.group("interface"), "neighbors": [neighbor]}
                 )
-            return result
+            return cast("list[GetLLDPNeighbors]", result)
 
         chassis = {}
         v = self.cli("show lldp remote")
@@ -148,4 +148,4 @@ class Script(BaseGetLLDPNeighbors[OrionNOSProfile]):
             )
             neighbor["remote_capabilities"] = caps
             result.append({"local_interface": match.group("interface"), "neighbors": [neighbor]})
-        return result
+        return cast("list[GetLLDPNeighbors]", result)

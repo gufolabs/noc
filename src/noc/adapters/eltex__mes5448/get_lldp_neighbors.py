@@ -7,7 +7,7 @@
 
 # Python modules
 import re
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_lldp_neighbors import BaseGetLLDPNeighbors, GetLLDPNeighbors
@@ -67,4 +67,4 @@ class Script(BaseGetLLDPNeighbors[EltexMES5448Profile]):
                     n["remote_port_description"] = match.group("port_description").strip()
                 iface["neighbors"].append(n)
             r.append(iface)
-        return r
+        return cast("list[GetLLDPNeighbors]", r)

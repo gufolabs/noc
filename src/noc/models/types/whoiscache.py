@@ -106,7 +106,7 @@ class WhoisCache:
         ):
             # Optimization is enabled
             return [
-                (p.prefix, p.mask, m)
+                (p.prefix_str, p.mask, m)
                 for p, m in optimize_prefix_list_maxlen(prefixes)
                 if p.mask <= max_len
             ]

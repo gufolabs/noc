@@ -8,7 +8,7 @@
 # Python modules
 import re
 from contextlib import suppress
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_version import BaseGetVersion, GetVersion
@@ -59,4 +59,4 @@ class Script(BaseGetVersion[_3ComSuperStack34500Profile]):
             match = self.rx_serial.search(v)
             if match:
                 r["attributes"]["Serial Number"] = match.group("serial")
-        return r
+        return cast("GetVersion", r)
