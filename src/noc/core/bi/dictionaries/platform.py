@@ -31,7 +31,7 @@ class Platform(DictionaryModel):
     def extract(cls, item: PlatformModel):
         return {
             "id": str(item.id),
-            "name": ch_escape(item.name),
+            "name": ch_escape(item.name or ""),
             "vendor": item.vendor.name if item.vendor else "",
-            "full_name": ch_escape(item.full_name),
+            "full_name": ch_escape(item.full_name or ""),
         }

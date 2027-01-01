@@ -389,7 +389,7 @@ class Service(
         for w in self.watchers:
             if w.effect != ObjectEffect.MAINTENANCE:
                 continue
-            mai = Maintenance.get_by_id(w.key)
+            mai = Maintenance.get_by_id(w.key) if w.key else None
             if mai and mai.is_active:
                 return True
         return False

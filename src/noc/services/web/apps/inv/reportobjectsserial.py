@@ -45,10 +45,12 @@ class ReportFilterApplication(SimpleReport):
             )
 
         # Get all managed objects by Group
-        resource_group = ResourceGroup.get_by_id(resource_group)
-        mos_list = qs.filter(
-            effective_service_groups__overlap=ResourceGroup.get_nested_ids(resource_group)
-        )
+        if not resource_group:
+            return None
+        rg = ResourceGroup.get_by_id(resource_group)
+        if rg is None:
+            return None
+        mos_list = qs.filter(effective_service_groups__overlap=ResourceGroup.get_nested_ids(rg))
 
         columns = [
             t("header-managed-objects"),

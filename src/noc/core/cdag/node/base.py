@@ -343,7 +343,7 @@ class BaseCDAGNode(metaclass=BaseCDAGNodeMetaclass):
         """
         return self.get_input_type(name) != IN_INVALID
 
-    def activate(self, tx: Transaction, name: str, value: ValueType | str) -> None:
+    def activate(self, tx: Transaction, name: str, value: Any) -> None:
         """
         Activate named input with
         Args:

@@ -7,6 +7,7 @@
 
 # Python modules
 import logging
+from enum import Enum
 from http import HTTPStatus
 from typing import Any
 
@@ -46,7 +47,7 @@ class VMAgentAPI:
 
     def __init__(self, router: APIRouter) -> None:
         self.router = router
-        self.openapi_tags = ["api", "metricscollector"]
+        self.openapi_tags: list[str | Enum] = ["api", "metricscollector"]
         self.api_name = "metricscollector"
         self.ds_queue = {}
         self.loop = get_loop()

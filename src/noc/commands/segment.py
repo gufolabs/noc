@@ -104,7 +104,12 @@ class Command(BaseCommand):
     def handle_vacuum_bulling(self, ids: list[str], *args, **kwargs) -> None:
         connect()
         for mo_id in ids:
-            mo = ManagedObject.get_by_id(mo_id)
+            try:
+                mo_pk = int(mo_id)
+            except ValueError:
+                self.print("@@@ %s is not an integer id, skipping", mo_id)
+                continue
+            mo = ManagedObject.get_by_id(mo_pk)
             if not mo:
                 self.print("@@@ %s is not found, skipping", mo_id)
                 continue

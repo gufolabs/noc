@@ -262,6 +262,8 @@ class Command(BaseCommand):
         self, alarms: list[str], profile: str | None = None, is_end: bool = False, *args, **options
     ) -> None:
         alarm = get_alarm(alarms[0])
+        if not profile:
+            self.die("Escalation profile is not specified")
         ep = EscalationProfile.get_by_id(profile)
         if not ep:
             self.die("Not found Rule for Alarm, Set static")

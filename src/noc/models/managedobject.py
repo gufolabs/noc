@@ -1949,7 +1949,8 @@ class ManagedObject(
         if not fqdn:
             return None
         if self.object_profile.resolver_handler:
-            handler = Handler.get_by_id(self.object_profile.resolver_handler)
+            resolver_handler = self.object_profile.resolver_handler
+            handler = Handler.get_by_id(str(resolver_handler.id)) if resolver_handler else None
             if handler and handler.allow_resolver:
                 return handler.get_handler()(fqdn)
             if handler and not handler.allow_resolver:
@@ -2351,7 +2352,7 @@ class ManagedObject(
         for mai_id, d in self.affected_maintenances.items():
             if d.get("time_pattern"):
                 # Restrict to time pattern
-                tp = TimePattern.get_by_id(d["time_pattern"])
+                tp = TimePattern.get_by_id(int(d["time_pattern"]))
                 if tp and not tp.match(timestamp):
                     continue
             if dt.datetime.fromisoformat(d["start"]) > timestamp:
@@ -2482,7 +2483,7 @@ class ManagedObject(
                 metrics.append(mi)
         cpe = None
         if self.cpe_id:
-            cpe = CPE.get_by_id(self.cpe_id)
+            cpe = CPE.get_by_id(str(self.cpe_id.id)) if self.cpe_id else None
         if metrics:
             logger.debug("Object metrics: %s", ",".join(m.name for m in metrics))
             yield MetricCollectorConfig(

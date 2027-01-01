@@ -492,7 +492,7 @@ class BaseService:
     async def init_api(self) -> None:
         """Initialize the FastAPI application, routers, middleware, and server."""
         # Build tags docs
-        openapi_tags = [
+        openapi_tags: list[dict[str, str]] = [
             {"name": tag, "description": self.BASE_OPENAPI_TAGS_DOCS[tag]}
             for tag in self.BASE_OPENAPI_TAGS_DOCS
         ]
@@ -551,7 +551,7 @@ class BaseService:
 
             await asgi_app(scope, receive, send_with_startup_signal)
 
-        server_options = {
+        server_options: dict[str, Any] = {
             "http": {
                 APIHTTPVersion.AUTO: HTTPModes.auto,
                 APIHTTPVersion.HTTP_1_1: HTTPModes.http1,

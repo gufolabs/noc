@@ -15,7 +15,7 @@ from .patterns import BasePattern
 @dataclass
 class SyntaxDef:
     __slots__ = ("children", "default", "gen", "multi", "name", "required", "token")
-    token: str | BasePattern
+    token: str | BasePattern | type[BasePattern]
     children: list[SyntaxDef] | None
     required: boolean
     name: str | None
@@ -25,7 +25,7 @@ class SyntaxDef:
 
 
 def DEF(
-    token: str | BasePattern,
+    token: str | BasePattern | type[BasePattern],
     children: list[SyntaxDef] | None = None,
     required: boolean = False,
     multi: boolean = False,

@@ -206,7 +206,7 @@ class PathAPI(NBIAPI):
         if object:
             if hasattr(object, "id"):
                 # object.id
-                mo = ManagedObject.get_by_id(object.id)
+                mo = ManagedObject.get_by_id(int(str(object.id)))
             elif hasattr(object, "remote_system"):
                 # object.remote_system/remote_id
                 rs = RemoteSystem.get_by_id(object.remote_system)

@@ -53,7 +53,7 @@ def moderate_trial(trial: BioSegTrial) -> None:
             trial.set_error("Target's object is not found", fatal=True)
             return
     # Get segments
-    attacker = NetworkSegment.get_by_id(trial.attacker_id)
+    attacker = NetworkSegment.get_by_id(trial.attacker_id) if trial.attacker_id else None
     if attacker_object and (not attacker or attacker.id != attacker_object.segment.id):
         attacker = attacker_object.segment
         logger.info("Attacker has been changed to %s", attacker.name)
@@ -61,7 +61,7 @@ def moderate_trial(trial: BioSegTrial) -> None:
         logger.info("Attacker is not found")
         trial.set_error("Attacker is not found", fatal=True)
         return
-    target = NetworkSegment.get_by_id(trial.target_id)
+    target = NetworkSegment.get_by_id(trial.target_id) if trial.target_id else None
     if target_object and (not target or target.id != target_object.segment.id):
         target = target_object.segment
         logger.info("Target has been changed to %s", target.name)

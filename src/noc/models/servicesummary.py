@@ -322,29 +322,29 @@ class ServiceSummary(ModelIdMixin, Document):
         return kk
 
     @classmethod
-    def get_weight(cls, summary: dict[str, dict[str, int]]) -> int:
+    def get_weight(cls, summary: dict[str, Any]) -> int:
         """
         Convert result of *get_object_summary* to alarm weight
         """
         w = 0
         subscribers = summary.get("subscriber", {})
         for s in subscribers:
-            sp = SubscriberProfile.get_by_id(s)
+            sp = SubscriberProfile.get_by_id(str(s))
             if sp and sp.weight:
                 w += sp.weight * subscribers[s]
         services = summary.get("service", {})
         for s in services:
-            sp = ServiceProfile.get_by_id(s)
+            sp = ServiceProfile.get_by_id(str(s))
             if sp and sp.weight:
                 w += sp.weight * services[s]
         objects = summary.get("object", {})
         for s in objects:
-            sp = ManagedObjectProfile.get_by_id(s)
+            sp = ManagedObjectProfile.get_by_id(int(s))
             if sp and sp.weight:
                 w += sp.weight * objects[s]
         interfaces = summary.get("interface", {})
         for s in interfaces:
-            sp = InterfaceProfile.get_by_id(s)
+            sp = InterfaceProfile.get_by_id(str(s))
             if sp and sp.weight:
                 w += sp.weight * interfaces[s]
         return w
