@@ -208,8 +208,8 @@ class ActionLog:
         action: ActionConfig,
         started_at: dt.datetime,
         one_time: bool = False,
-        user: int | None = None,
-        tt_system: str | None = None,
+        user: int | str | User | None = None,
+        tt_system: str | TTSystem | None = None,
         document_id: str | None = None,
         stub_tt_system: TTSystem | None = None,
     ) -> Self:
@@ -225,14 +225,14 @@ class ActionLog:
             document_id: External document
             stub_tt_system: TT system for test cases
         """
-        if action.assigned:
+        if user and not isinstance(user, User):
+            user = User.get_by_id(int(user))
+        elif action.assigned:
             user = User.get_by_id(int(action.assigned))
-        elif user:
-            user = User.get_by_id(int(user))  # ty: ignore[invalid-assignment]
         if stub_tt_system:
             tt_system = stub_tt_system
-        elif tt_system:
-            tt_system = TTSystem.get_by_id(str(tt_system))  # ty: ignore[invalid-assignment]
+        elif tt_system and not isinstance(tt_system, TTSystem):
+            tt_system = TTSystem.get_by_id(str(tt_system))
         ts = started_at + dt.timedelta(seconds=action.delay)
         return cls(
             action=action.action,
