@@ -80,8 +80,10 @@ class BaseReportColumn:
     multiple_series = False  # Extract return dict columns dataseries
     # {"Series1_name": dataseries1, "Series2_name": dataseries2}
 
-    def __init__(self, sync_ids: list[int] | tuple[int, ...] | None = None) -> None:
-        self.sync_ids = sync_ids  # Sorted Index list
+    def __init__(self, sync_ids: Iterable[int] | None = None) -> None:
+        self.sync_ids: list[int] | None = (
+            list(sync_ids) if sync_ids is not None else None
+        )  # Sorted Index list
         self.sync_ids_i = iter(self.sync_ids)
         self._current_id = self.next_id()
         self._value = None
