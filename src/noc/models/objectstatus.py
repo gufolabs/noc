@@ -163,7 +163,7 @@ class ObjectStatus(ModelIdMixin, Document):
             for x in coll.find({"object": {"$in": [x[0] for x in statuses]}})
         }
         for oid, status, ts_ in statuses:
-            ts: int | dt.datetime = ts_ or now
+            ts = dt.datetime.fromtimestamp(ts_, tz=dt.UTC) if isinstance(ts_, int) else (ts_ or now)
             if oid not in cs or (cs[oid]["status"] != status and cs[oid]["last"] <= ts):
                 bulk.append(
                     UpdateOne(
@@ -173,15 +173,7 @@ class ObjectStatus(ModelIdMixin, Document):
                 if status and oid in cs:
                     last = cs[oid]["last"]
                     if last is not None:
-                        outages.append(
-                            (
-                                oid,
-                                last,
-                                dt.datetime.fromtimestamp(ts, tz=dt.UTC)
-                                if isinstance(ts, int)
-                                else ts,
-                            )
-                        )
+                        outages.append((oid, last, ts))
                 cs[oid] = {"status": status, "last": ts}
             elif oid in cs and cs[oid]["last"] > ts:
                 # Oops, out-of-order update
