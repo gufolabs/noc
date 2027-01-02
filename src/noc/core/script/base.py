@@ -796,7 +796,7 @@ class BaseScript[T = dict[str, Any], P: BaseProfile = BaseProfile]:
         cmd_next: Any = None,
         cmd_stop: Any = None,
         labels: str | set[str] | None = None,
-    ) -> str:
+    ) -> Any:
         """Execute CLI command and return result. Initiate cli session
         when necessary.
 
