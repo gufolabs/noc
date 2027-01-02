@@ -232,6 +232,9 @@ class Command(BaseCommand):
         end: dt.datetime | None = None,
         register_metric: bool = False,
     ) -> Iterable[dict[str, Any]]:
+        if f_input is None:
+            msg = "No input file or device specified"
+            raise ValueError(msg)
         if ":" in f_input:
             yield from self.input_from_device(
                 f_input, metrics, start=start, end=end, register_metric=register_metric

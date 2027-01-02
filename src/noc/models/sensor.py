@@ -115,7 +115,7 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
         choices=[("P", "Profile"), ("R", "By Rule"), ("D", "Disable")],
         default="P",
     )
-    local_id = StringField()
+    local_id = StringField(required=True)
     state: State = PlainReferenceField(State)
     units: MeasurementUnits = PlainReferenceField(
         MeasurementUnits, default=MeasurementUnits.get_default_measurement_units
@@ -201,7 +201,7 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
         return self.profile.units or self.units
 
     @property
-    def mx_alias(self) -> str:
+    def mx_alias(self) -> str | None:
         if self.profile.mx_policy == "L":
             return self.label
         if self.profile.mx_policy == "A":
@@ -285,8 +285,8 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
                     continue
                 mi = MetricItem(
                     name=mt_name,
-                    field_name=mt.field_name,
-                    scope_name=mt.scope.table_name,
+                    field_name=mt.field_name or "",
+                    scope_name=mt.scope.table_name or "",
                     interval=sensor.profile.collect_interval,
                 )
                 if mi.is_run(d_interval, sensor.bi_id, 1, run):

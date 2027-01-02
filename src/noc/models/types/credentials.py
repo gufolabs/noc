@@ -22,19 +22,19 @@ from noc.core.script.scheme import (
 
 @dataclass(frozen=True)
 class Credentials:
-    user: str
-    password: str
-    super_password: str
-    snmp_ro: str
-    snmp_rw: str
-    snmp_security_level: str
-    snmp_username: str
-    snmp_ctx_name: str
-    snmp_auth_key: str
-    snmp_auth_proto: str
-    snmp_priv_key: str
-    snmp_priv_proto: str
-    snmp_rate_limit: int
+    user: str | None = None
+    password: str | None = None
+    super_password: str | None = None
+    snmp_ro: str | None = None
+    snmp_rw: str | None = None
+    snmp_security_level: str | None = None
+    snmp_username: str | None = None
+    snmp_ctx_name: str | None = None
+    snmp_auth_key: str | None = None
+    snmp_auth_proto: str | None = None
+    snmp_priv_key: str | None = None
+    snmp_priv_proto: str | None = None
+    snmp_rate_limit: int | None = None
 
     def get_snmp_credential(self) -> SNMPCredential | SNMPv3Credential | None:
         if self.snmp_security_level == "Community" and self.snmp_ro:

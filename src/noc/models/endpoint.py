@@ -82,7 +82,7 @@ class Endpoint(ModelIdMixin, Document):
         # NOC modules
         from noc.core.techdomain.profile.channel import ProfileChannelController
 
-        if not (self.resource or "").startswith("o:") or not self.channel.controller:
+        if not self.resource or not self.resource.startswith("o:") or not self.channel.controller:
             return  # Not managed
         # Resolve object
         obj, _ = from_resource(self.resource)

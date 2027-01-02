@@ -132,8 +132,8 @@ def encode(iter: Iterable[Object]) -> (InvData, EncodeResultInfo):
         ]
         o_connections: list[ObjectConnectionItem_] = [
             ObjectConnectionItem_(
-                name=c.name,  # ty: ignore[invalid-argument-type]
-                interface_name=c.interface_name,  # ty: ignore[invalid-argument-type]
+                name=c.name,
+                interface_name=c.interface_name,
             )
             for c in object.connections
         ]

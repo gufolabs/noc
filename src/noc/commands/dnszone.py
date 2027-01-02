@@ -153,6 +153,8 @@ class Command(BaseCommand):
             self.die("--zone-profile is not set")
         if not address_profile:
             self.die("--address-profile is not set")
+        if zone_profile is None:
+            self.die("--zone-profile is not set")
         zp = DNSZoneProfile.get_by_name(zone_profile)
         if not axfr and not zp:
             self.die(f"Invalid zone profile '{zone_profile}'")

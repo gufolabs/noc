@@ -46,6 +46,9 @@ class Endpoint:
     @classmethod
     def from_resource(cls: type[Self], res: str) -> Self:
         o, n = from_resource(res)
+        if n is None:
+            msg = f"Resource has no connection name: {res}"
+            raise ValueError(msg)
         return cls(object=o, name=n)
 
     @property
