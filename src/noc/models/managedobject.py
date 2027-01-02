@@ -2878,7 +2878,10 @@ class ManagedObject(
             if getattr(self, f) != value:
                 setattr(self, f, value)
                 r[f] = value
-        if credential.snmp_security_level != self.snmp_security_level:
+        if (
+            credential.snmp_security_level
+            and credential.snmp_security_level != self.snmp_security_level
+        ):
             self.snmp_security_level = credential.snmp_security_level
             r[self.snmp_security_level] = credential.snmp_security_level
         # Changed SNMP level

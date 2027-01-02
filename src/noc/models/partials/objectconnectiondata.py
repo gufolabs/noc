@@ -14,9 +14,9 @@ from mongoengine.fields import (
 
 class ObjectConnectionData(EmbeddedDocument):
     # Connection name (from model)
-    name = StringField()
+    name = StringField(required=True)
     # Bound interface
-    interface_name = StringField()
+    interface_name = StringField(required=True)
 
     def __str__(self) -> str:
         return str(self.name)

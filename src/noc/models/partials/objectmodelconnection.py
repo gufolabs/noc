@@ -28,7 +28,7 @@ from .protocolvariantitem import ProtocolVariantItem
 class ObjectModelConnection(EmbeddedDocument):
     _meta = {"strict": False, "auto_create_index": False}
 
-    name = StringField()
+    name = StringField(required=True)
     description = StringField()
     type = PlainReferenceField(ConnectionType)
     direction = StringField(choices=["i", "o", "s"])  # Inner slot  # Outer slot  # Connection
