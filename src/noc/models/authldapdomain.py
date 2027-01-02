@@ -36,7 +36,7 @@ class AuthLDAPDomain(ModelIdMixin, DocumentByNameMixin, DocumentByIdMixin, Docum
     is_active = BooleanField()
     is_default = BooleanField()
     description = StringField()
-    type = StringField(choices=[("ldap", "LDAP"), ("ad", "Active Directory")])
+    type = StringField(choices=[("ldap", "LDAP"), ("ad", "Active Directory")])  # ty: ignore[invalid-argument-type]
     # Bind root
     root = StringField()
     # Users search tree

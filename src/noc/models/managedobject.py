@@ -1125,7 +1125,7 @@ class ManagedObject(
         else:
             content: list[str] = [self.name]
         if self.trap_source_ip:
-            content.append(self.trap_source_ip)
+            content.append(str(self.trap_source_ip))
         platform = self.platform
         if platform:
             content.append(platform.name)

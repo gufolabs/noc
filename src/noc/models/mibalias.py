@@ -62,7 +62,7 @@ class MIBAlias(ModelIdMixin, CollectionMixin, Document):
         return cls.cache.get(name, name)
 
     def get_json_path(self) -> Path:
-        return safe_json_path(self.rewrite_mib)
+        return safe_json_path(self.rewrite_mib or "")
 
     def to_json(self) -> str:
         return to_json(

@@ -241,7 +241,7 @@ class VCenterManagedObjectExtractor(VCenterExtractor):
             address = self.url
         yield ManagedObject(
             id=vcenter_uuid,
-            name=self.url,
+            name=self.url,  # ty: ignore[invalid-argument-type]
             profile="VMWare.vCenter",
             address=address,
             fqdn=f"{self.url}." if is_fqdn(self.url) else None,
@@ -384,7 +384,7 @@ class VCenterFMEventExtractor(VCenterExtractor):
         if event.host:
             return RemoteObject(name=event.vm.name, remote_id=event.vm.vm._moId)
         return RemoteObject(
-            name=self.url,
+            name=self.url,  # ty: ignore[invalid-argument-type]
             address=content.sessionManager.currentSession.ipAddress,
             remote_id=content.about.instanceUuid,
         )

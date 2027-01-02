@@ -112,13 +112,14 @@ class Interface(
     name = StringField()  # Normalized via Profile.convert_interface_name
     # Optional default interface name in case the `name` can be reconfigured
     default_name = StringField()
-    type = StringField(choices=[(x, x) for x in INTERFACE_TYPES])
+    type = StringField(choices=[(x, x) for x in INTERFACE_TYPES])  # ty: ignore[invalid-argument-type]
     description = StringField(required=False)
     ifindex = IntField(required=False)
     mac = StringField(required=False)
     aggregated_interface: Interface | None = PlainReferenceField("self", required=False)
     enabled_protocols = ListField(
-        StringField(choices=[(x, x) for x in INTERFACE_PROTOCOLS]), default=[]
+        StringField(choices=[(x, x) for x in INTERFACE_PROTOCOLS]),  # ty: ignore[invalid-argument-type]
+        default=[],
     )
     profile: InterfaceProfile = PlainReferenceField(
         InterfaceProfile, default=InterfaceProfile.get_default_profile

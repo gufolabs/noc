@@ -178,7 +178,7 @@ class MetricAction(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Document):
         nodes: dict[str, NodeItem] = {}
         prefix: str = f"{prefix}-" if prefix else ""
         for num, ci in enumerate(self.compose_inputs):
-            inputs.append(InputItem(name=ci.metric_type.field_name, node=ci.metric_type.field_name))
+            inputs.append(InputItem(name=ci.metric_type.field_name, node=ci.metric_type.field_name))  # ty: ignore[invalid-argument-type]
         # Probe nodes
         if self.compose_expression:
             ci = []

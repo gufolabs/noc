@@ -29,7 +29,7 @@ class RemoteSystemAPI(DocumentResourceAPI[RemoteSystem]):
             description=item.description,
             handler=item.handler,
             environment=[EnvItem(key=ev.key, value=ev.value) for ev in item.environment],
-            enable_admdiv=item.enable_admdiv,
+            enable_admdiv=item.enable_admdiv,  # ty: ignore[invalid-argument-type]
             enable_administrativedomain=bool(item.enable_administrativedomain),
             enable_authprofile=bool(item.enable_authprofile),
             enable_container=bool(item.enable_container),
@@ -62,12 +62,12 @@ class RemoteSystemAPI(DocumentResourceAPI[RemoteSystem]):
             description=item.description,
             handler=item.handler,
             environment=item.environment,
-            enable_admdiv=item.enable_admdiv,
-            enable_administrativedomain=item.enable_administrativedomain,
-            enable_authprofile=item.enable_authprofile,
-            enable_container=item.enable_container,
-            enable_link=item.enable_link,
-            enable_managedobject=item.enable_managedobject,
+            enable_admdiv=item.enable_admdiv,  # ty: ignore[invalid-argument-type]
+            enable_administrativedomain=item.enable_administrativedomain,  # ty: ignore[invalid-argument-type]
+            enable_authprofile=item.enable_authprofile,  # ty: ignore[invalid-argument-type]
+            enable_container=item.enable_container,  # ty: ignore[invalid-argument-type]
+            enable_link=item.enable_link,  # ty: ignore[invalid-argument-type]
+            enable_managedobject=item.enable_managedobject,  # ty: ignore[invalid-argument-type]
             enable_managedobjectprofile=item.enable_managedobjectprofile,
             enable_networksegment=item.enable_networksegment,
             enable_networksegmentprofile=item.enable_networksegmentprofile,

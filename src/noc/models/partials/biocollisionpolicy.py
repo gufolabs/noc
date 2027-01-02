@@ -22,7 +22,7 @@ class BioCollisionPolicy(EmbeddedDocument):
     # Max attacker level for apply rule
     max_attacker_level = IntField(min_value=0, max_value=100, default=0)
     # Type of segment to match: persistent, floating, all
-    match_type = StringField(choices=[("p", "Persistent"), ("f", "Float"), ("*", "All")])
+    match_type = StringField(choices=[("p", "Persistent"), ("f", "Float"), ("*", "All")])  # ty: ignore[invalid-argument-type]
     # Neighbor level comparison (only with require_link)
     match_level = StringField(
         choices=[(x, x) for x in ("-", "<", "<=", "==", ">=", ">", "*")], default="-"

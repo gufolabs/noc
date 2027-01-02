@@ -15,7 +15,7 @@ from mongoengine.fields import (
 
 class SegmentTopologySettings(EmbeddedDocument):
     method = StringField(
-        choices=[
+        choices=[  # ty: ignore[invalid-argument-type]
             # Set by third-party scripts
             ("custom", "Custom ..."),
             # Call handler

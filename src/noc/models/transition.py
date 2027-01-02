@@ -144,7 +144,10 @@ class Transition(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Collectio
 
     def get_json_path(self) -> Path:
         return safe_json_path(
-            self.workflow.name, self.from_state.name, self.to_state.name, self.label or ""
+            self.workflow.name or "",
+            self.from_state.name or "",
+            self.to_state.name or "",
+            self.label or "",
         )
 
     @property

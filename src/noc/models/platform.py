@@ -159,7 +159,7 @@ class Platform(
         )
 
     def get_json_path(self) -> Path:
-        return safe_json_path(self.vendor.code[0], self.name)
+        return safe_json_path(self.vendor.code[0], self.name or "")
 
     @classmethod
     @cachetools.cached(

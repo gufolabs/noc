@@ -103,5 +103,7 @@ class Script(BaseGetLLDPNeighbors[SikluEHProfile]):
                     found = True
                     break
             if not found:
-                r.append({"local_interface": name, "neighbors": [neighbor]})
+                r.append(
+                    cast("GetLLDPNeighbors", {"local_interface": name, "neighbors": [neighbor]})
+                )
         return cast("list[GetLLDPNeighbors]", r)

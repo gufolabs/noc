@@ -176,5 +176,8 @@ class Protocol(
         # NOC modules
         from noc.core.protodcsources.base import discriminator_source_loader
 
-        ds = discriminator_source_loader.get(self.discriminator_loader)
-        return ds(self, data)
+        ds = discriminator_source_loader.get(str(self.discriminator_loader or ""))
+        if not ds:
+            msg = f"Unknown DiscriminatorLoader: {self.discriminator_loader}"
+            raise ValueError(msg)
+        return ds(self, data)  # ty: ignore[invalid-argument-type]

@@ -9,7 +9,7 @@
 import re
 from collections.abc import Callable, Iterable
 from functools import partial
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 # NOC Modules
@@ -53,10 +53,11 @@ def get_matcher(op: str, field: str, value: Any) -> Callable:
         # For caps - context is dict. Maybe add has_key matcher
         op = "$any"
     elif field == "version" and op in {"$gt", "$gte", "$lt", "$lte"}:
-        return partial(partial(match_version, value, op))
+        return partial(cast("Callable[..., Any]", match_version), value, op)
+    matcher = cast("Callable[..., Any]", matchers[op])
     if inverse:
-        return partial(match_inverse, partial(matchers[op], value, field))
-    return partial(matchers[op], value, field)
+        return partial(match_inverse, partial(matcher, value, field))
+    return partial(matcher, value, field)
 
 
 def match_ctx(cv: str, handler: Callable, ctx: dict[str, Any]) -> bool:

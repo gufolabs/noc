@@ -31,7 +31,7 @@ class DiagnosticCheck(EmbeddedDocument):
     script = StringField(required=False)
     # Check Context
     address_source = StringField(
-        choices=[
+        choices=[  # ty: ignore[invalid-argument-type]
             ("D", "Disable"),
             ("O", "Management"),
             ("C", "From Caps"),

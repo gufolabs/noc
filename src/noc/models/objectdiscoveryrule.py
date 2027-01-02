@@ -12,7 +12,7 @@ import operator
 from functools import partial
 from itertools import filterfalse
 from threading import Lock
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 import cachetools
@@ -313,7 +313,7 @@ class ObjectDiscoveryRule(ModelIdMixin, DocumentByIdMixin, CollectionMixin, Docu
                 continue
             prefix, *range = net.network.split("-")
             if not range:
-                r.append(IPv4.prefix(prefix))
+                r.append(cast("IPv4", IPv4.prefix(prefix)))
             elif len(range) == 1:
                 r += IPv4.range_to_prefixes(prefix, range[0])
             else:

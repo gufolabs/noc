@@ -75,8 +75,8 @@ class CalcifyBioSegPolicy(BaseBioSegPolicy):
                 else:
                     remote_interfaces.append(iface)
         return {
-            "interfaces": sorted(local_interfaces, key=lambda x: alnum_key(x.name)),
-            "parent_interfaces": sorted(remote_interfaces, key=lambda x: alnum_key(x.name)),
+            "interfaces": sorted(local_interfaces, key=lambda x: alnum_key(x.name or "")),
+            "parent_interfaces": sorted(remote_interfaces, key=lambda x: alnum_key(x.name or "")),
             "attacker": self.attacker,
             "target": self.target,
         }

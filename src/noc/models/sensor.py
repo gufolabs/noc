@@ -323,7 +323,7 @@ class Sensor(ModelIdMixin, DocumentByIdMixin, DocumentBiSyncMixin, Document, Lab
         shards = shards or 1
         shard_key = self.bi_id
         if bulk is None:
-            parts = defaultdict(list)
+            parts: defaultdict[int, list[dict[str, Any]]] = defaultdict(list)
         else:
             parts = bulk
         r = {

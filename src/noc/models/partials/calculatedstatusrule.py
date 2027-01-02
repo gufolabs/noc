@@ -46,7 +46,7 @@ class CalculatedStatusRule(EmbeddedDocument):
         default="S",
     )
     weight_function = StringField(
-        choices=[
+        choices=[  # ty: ignore[invalid-argument-type]
             ("C", "Count"),
             ("CP", "Percent"),
             ("MIN", "Minimal"),

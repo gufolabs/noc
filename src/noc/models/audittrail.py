@@ -42,7 +42,7 @@ class AuditTrail(ModelIdMixin, Document):
     user = StringField()
     model_id = StringField()
     object = StringField()
-    op = StringField(choices=[("C", "Create"), ("M", "Modify"), ("D", "Delete")])
+    op = StringField(choices=[("C", "Create"), ("M", "Modify"), ("D", "Delete")])  # ty: ignore[invalid-argument-type]
     changes = EmbeddedDocumentListField(FieldChange)
     expires = DateTimeField()
 

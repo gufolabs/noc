@@ -7,7 +7,7 @@
 
 # Python modules
 import codecs
-from typing import Any
+from typing import Any, cast
 
 # NOC modules
 from noc.core.adapters.get_inventory import BaseGetInventory, GetInventory
@@ -23,12 +23,15 @@ class Script(BaseGetInventory[MikroTikSwOSProfile]):
         v = self.scripts.get_version()
         serial = self.capabilities.get("Chassis | Serial Number")
         r.append(
-            {
-                "type": "CHASSIS",
-                "vendor": "MikroTik",
-                "part_no": [v["platform"]],
-                "serial": serial,
-            }
+            cast(
+                "GetInventory",
+                {
+                    "type": "CHASSIS",
+                    "vendor": "MikroTik",
+                    "part_no": [v["platform"]],
+                    "serial": serial,
+                },
+            )
         )
         sfps = self.profile.parseBrokenJson(self.http.get("/sfp.b", cached=True, eof_mark=b"}"))
         if sfps.get("vnd"):
@@ -46,16 +49,19 @@ class Script(BaseGetInventory[MikroTikSwOSProfile]):
 
                 descr = codecs.decode(sfps["typ"][i], "hex").strip()
                 r.append(
-                    {
-                        "type": "XCVR",
-                        "vendor": vendor,
-                        "serial": serial,
-                        "part_no": [part_no],
-                        "number": i,
-                        "revision": revision,
-                        "description": descr,
-                        "mfg_date": mfd,
-                    }
+                    cast(
+                        "GetInventory",
+                        {
+                            "type": "XCVR",
+                            "vendor": vendor,
+                            "serial": serial,
+                            "part_no": [part_no],
+                            "number": i,
+                            "revision": revision,
+                            "description": descr,
+                            "mfg_date": mfd,
+                        },
+                    )
                 )
         elif sfps.get("vndr"):
             vendor = codecs.decode(sfps["vndr"], "hex").decode().strip()
@@ -68,14 +74,18 @@ class Script(BaseGetInventory[MikroTikSwOSProfile]):
             parts = [year, dt[1], dt[2]]
             mfd = "-".join(parts)
             r.append(
-                {
-                    "type": "XCVR",
-                    "vendor": vendor,
-                    "serial": serial,
-                    "part_no": [part_no],
-                    "number": 1,
-                    "revision": revision,
-                    "mfg_date": mfd,
-                }
+                cast(
+                    "GetInventory",
+                    {
+                        "type": "XCVR",
+                        "vendor": vendor,
+                        "serial": serial,
+                        "part_no": [part_no],
+                        "number": 1,
+                        "revision": revision,
+                        "mfg_date": mfd,
+                    },
+                )
             )
+
         return r

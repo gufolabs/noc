@@ -10,7 +10,7 @@ import datetime as dt
 import itertools
 import logging
 from collections.abc import Iterable, Iterator
-from typing import Any
+from typing import Any, cast
 
 # Third-party modules
 import orjson
@@ -23,6 +23,7 @@ from noc.core.checkers.registry import DiagnosticCheckRegister
 from noc.core.ioloop.util import run_sync
 from noc.core.models.inputsources import InputSource
 from noc.models import is_document
+from noc.models.object import Object
 
 from .item import DiagnosticItem
 from .types import DiagnosticConfig, DiagnosticState, DiagnosticValue
@@ -465,7 +466,8 @@ class DiagnosticHub:
         if not params:
             return
         if sync_labels:
-            params.append(list(self.__object.effective_labels))
+            labels = list(cast("Object", self.__object).effective_labels or [])
+            params.append(labels)  # ty: ignore[invalid-argument-type]
             query_set += ",effective_labels=%s::varchar[]"
         params.append(self.__object.id)
         with pg_connection.cursor() as cursor:

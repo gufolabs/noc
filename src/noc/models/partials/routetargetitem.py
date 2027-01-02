@@ -23,5 +23,5 @@ class RouteTargetItem(EmbeddedDocument):
     rd = StringField()
     managed_object = ForeignKeyField(ManagedObject)
     # forwarding_instance
-    op = StringField(choices=[("both", "both"), ("import", "import"), ("export", "export")])
+    op = StringField(choices=[("both", "both"), ("import", "import"), ("export", "export")])  # ty: ignore[invalid-argument-type]
     target = StringField()

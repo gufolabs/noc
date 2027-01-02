@@ -139,7 +139,7 @@ class SNMP:
                 "limit_rps": self.rate_limit,
                 "version": GUFO_SNMP_VERSION_MAP[version],
                 "timeout": 10,
-                "tos": self.script.tos,
+                "tos": self.script.tos if self.script.tos is not None else 0,
             }
             cred = self._get_snmp_credential(version)
             if isinstance(cred, str):

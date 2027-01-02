@@ -65,7 +65,7 @@ class OIDAlias(ModelIdMixin, CollectionMixin, Document):
         return oid
 
     def get_json_path(self) -> Path:
-        return safe_json_path(self.rewrite_oid)
+        return safe_json_path(self.rewrite_oid or "")
 
     def to_json(self) -> str:
         r = {

@@ -73,7 +73,9 @@ class MetricScopeCDAGFactory(BaseCDAGFactory):
                 name=self.scope.table_name,
                 description=f"{self.scope.name} metric sender",
                 config=MetricsNodeConfig(
-                    scope=self.scope.table_name, spool=self.spool, spool_message=self.spool_message
+                    scope=self.scope.table_name,
+                    spool=self.spool,
+                    spool_message=self.spool_message,
                 ),
                 cleaners={},
                 probes=[],

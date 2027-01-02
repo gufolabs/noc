@@ -45,6 +45,6 @@ class AbductDetector:
         items: list[tuple[int | float, str]] = self.active.get(mo.id) or []
         name = interface.name
         items = [i for i in items if i[0] > ts and i[1] != name]
-        items.append((ts + mo.object_profile.abduct_detection_window, name))
+        items.append((ts + mo.object_profile.abduct_detection_window, name or ""))
         self.active[mo.id] = items
         return len(items) >= mo.object_profile.abduct_detection_threshold
